@@ -30,11 +30,39 @@
 @media(max-width:900px){.bgrid,.hgrid,.rgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.btabs{grid-template-columns:repeat(2,minmax(0,1fr))}.btab span{font-size:16px}}
 @media(max-width:420px){.wb,.hb{grid-template-columns:minmax(0,8em) minmax(0,1fr) 4.4em}}
+.trd{font-size:14.5px;color:var(--mute);background:var(--soft);border-radius:8px;padding:6px 10px;margin:6px 0}.trd b{color:var(--ink);font-weight:500}
+.lnk2{border:0;background:none;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;padding:6px 0 0;min-height:32px}
+.lchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}.lchip{border:1px solid var(--rule);background:var(--bg);border-radius:999px;padding:4px 12px;font:inherit;font-size:13.5px;color:inherit;cursor:pointer;min-height:36px}.lchip:hover,.lchip:focus-visible{border-color:var(--ink)}
+.rcard{padding:0;overflow:hidden}.rhead{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px;cursor:pointer;color:inherit;font:inherit}.rhead[aria-expanded=true]{background:var(--soft)}
+.rhead .meta{display:block;font-size:13px;color:var(--mute)}.rhead b{display:block;font-weight:500;font-size:16px;line-height:1.25;margin:2px 0}.rhead .lc{font-size:13px;color:var(--mute)}
+.rdet{padding:4px 12px 12px;font-size:15px}.rdet p{margin:6px 0}
+.g-down .rcard{border-left:3px solid var(--down)}.g-up .rcard{border-left:3px solid var(--up)}.g-both .rcard{border-left:3px solid var(--mute)}
+.pfil{display:grid;gap:8px;margin:6px 0 16px}.pfil .pill{padding:6px 12px;font-size:14px;min-height:40px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.pcard{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:14px 16px;font-size:15px}.pcard h4{font-weight:500;font-size:19px;line-height:1.2;margin:8px 0 2px}.pcard .meta{font-size:13px;color:var(--mute)}.pcard p{margin:8px 0}
+.pbad{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12.5px}
+.ty{border-radius:999px;padding:2px 10px;background:var(--soft)}.ty-price{background:color-mix(in srgb,var(--down) 18%,transparent)}.ty-money{background:color-mix(in srgb,#c79a2b 24%,transparent)}.ty-rules{background:var(--soft)}.ty-fraud{background:color-mix(in srgb,var(--up) 16%,transparent)}
+.stp{border:1px solid var(--ink);border-radius:999px;padding:1px 9px}.st-law .stp{background:var(--chip);color:var(--chipink)}.st-pledge .stp{border-style:dashed}.st-no .stp{border-color:var(--mute);color:var(--mute);text-decoration:line-through}.st-no{opacity:.86}
+.eff{border-left:3px solid var(--ink);padding-left:10px}
+.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;font-size:14px;color:var(--mute)}.pc b{display:block;color:var(--ink);font-weight:500;font-size:13.5px;margin-bottom:2px}
+@media(max-width:480px){.pc{grid-template-columns:minmax(0,1fr)}.pgrid{grid-template-columns:minmax(0,1fr)}}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}.fgrid .card{padding:16px;display:flex;flex-direction:column;gap:6px;font-size:15px}.fbig{font-size:38px;font-weight:500;line-height:1;color:var(--up)}.fgrid .lchip{align-self:flex-start;margin-top:auto}
+.cartgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:start}
+.cart .cr{display:grid;grid-template-columns:minmax(0,1fr) auto 9.5em 4.6em;gap:8px;align-items:center;padding:3px 0;border-bottom:1px dotted var(--rule)}
+.crn{border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:4px 0}.crn span{display:block}.crn small{color:var(--mute);font-size:12px}.crn:hover span{text-decoration:underline}
+.cart .t{color:var(--mute);font-size:13px;text-align:right}.crt{text-align:right}
+.qty{display:inline-flex;align-items:center;gap:6px}.qty b{min-width:1.4em;text-align:center}.qb{width:34px;height:34px;border-radius:50%;border:1px solid var(--rule);background:var(--panel);cursor:pointer;font-size:18px;line-height:1;color:inherit}.qb:hover,.qb:focus-visible{border-color:var(--ink)}
+.addrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.addrow select{max-width:min(320px,80vw)}
+.sumbox{border:1px solid var(--rule);border-radius:12px;padding:12px 14px;background:var(--panel)}
+.wb2{display:grid;grid-template-columns:minmax(0,1fr) 4.6em 4.6em;gap:8px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:15px;font-variant-numeric:tabular-nums}.wb2 small{display:block;font-size:12.5px;color:var(--mute)}.wb2 .t{color:var(--mute);text-align:right}.wb2 b{text-align:right;font-weight:500}.wb2.tt{border-bottom:0;border-top:2px solid var(--ink);font-weight:600}
+.dcart{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 4px;padding:8px 12px;border-radius:12px;background:var(--soft);font-size:15px}.dcart:empty{display:none}
+@media(max-width:900px){.cartgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.cart .cr{grid-template-columns:minmax(0,1fr) auto 4.4em}.cart .cr .t{display:none}}
 </style>
-<section id="bill"><div class="wrap">
- <div class="kicker">Open the bill</div>
+<section id="bill" class="chap"><div class="wrap">
+ <div class="kicker"><span class="cn">1</span> Your bill, line by line</div>
  <h2>Every line on the bill, and what moved it</h2>
- <p class="lede" style="max-width:44em;margin-top:10px">Each line is what an average household spent in 2019, repriced with Statistics Canada’s price index for that line. Some lines rose far faster than inflation. A few got cheaper, some by accident and some on purpose. Pick a section, then a line, to see why.</p>
+ <p class="lede" style="max-width:44em;margin-top:10px">Pick a section, then a line, to see what pushed it up or held it down. Groceries come from your own cart.</p>
  <div class="btabs" id="bTabs" role="tablist" aria-label="Sections of the bill"></div>
  <div id="bPanel" role="tabpanel">
   <p id="bLead"></p>
@@ -46,8 +74,5 @@
   </div>
   <div class="card" id="bInside"></div>
  </div>
- <h3 id="bRulesH" style="margin-top:44px;font-size:clamp(24px,3vw,32px);scroll-margin-top:80px">Rules on your bill: <span id="rbCount"></span> government decisions, sorted by what they did to prices</h3>
- <p class="mute" style="max-width:48em;margin-top:8px">Taxes, subsidies, interest rates, trade fights and regulations all show up on the bill. Some lowered prices, some raised them, and some did both depending on when you look. This board doesn’t say which were worth it; that depends on what each was for. Tap a rule to see the line it moved and the sources.</p>
- <div class="rgrid" id="bRules"></div>
  <p class="bfoot">How the bill is built: spending per household from Statistics Canada’s 2019 Survey of Household Spending (table 11-10-0222-01), divided by 12, then each line multiplied by the change in its Consumer Price Index (tables 18-10-0005-01 and 18-10-0004-01). “Now” is November 2026. Quantities stay fixed at 2019, so the bill shows price changes only, not that people now buy different things. Repairs are repriced with the homeowners’ replacement cost index, phone with telephone services, and internet starts in 2003. New-home prices come from the New Housing Price Index (18-10-0205-01).</p>
 </div></section>

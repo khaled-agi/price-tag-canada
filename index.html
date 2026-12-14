@@ -28,12 +28,20 @@ svg text{font-family:Newsreader,Georgia,serif;fill:var(--mute);font-size:13px}
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
 header .wrap{display:flex;align-items:center;gap:18px;min-height:60px;flex-wrap:wrap}
 .brand{display:flex;gap:8px;align-items:center;font-size:17px;letter-spacing:.12em;text-decoration:none;white-space:nowrap}
-nav.scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}nav a{flex:none;text-decoration:none;font-size:15px;padding:6px 12px;border:1px solid var(--rule);border-radius:999px;background:var(--panel)}
-@media(max-width:600px){nav.scroll{flex-basis:100%;padding-bottom:10px}}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}nav a{flex:none;text-decoration:none;font-size:15px;padding:6px 12px;border:1px solid var(--rule);border-radius:999px;background:var(--panel)}nav a b{font-weight:600;color:var(--up);margin-right:2px}
+.billchip{margin-left:auto;flex:none;text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999px;background:var(--chip);color:var(--chipink);white-space:nowrap;font-variant-numeric:tabular-nums}.billchip .up{color:light-dark(#ffb39f,#b5452e)}
+.cn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--up);color:#fff;font-size:13px;margin-right:6px;vertical-align:1px}
+.subtabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:22px 0 18px}
+.subtabs button{border:1px solid var(--rule);background:var(--panel);border-radius:14px;padding:10px 14px;text-align:left;cursor:pointer;min-height:56px;color:inherit;font-family:inherit}
+.subtabs button span{display:block;font-size:17px;line-height:1.2}.subtabs button small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.subtabs button[aria-selected=true]{background:var(--chip);color:var(--chipink);border-color:var(--chip)}.subtabs button[aria-selected=true] small{color:var(--chipink);opacity:.8}
+.pane{scroll-margin-top:80px}section.chap{scroll-margin-top:60px}
+@media(max-width:600px){.billchip .bl{display:none}.brand{letter-spacing:.06em;font-size:15px}.subtabs{grid-template-columns:repeat(2,minmax(0,1fr))}.subtabs button span{font-size:15.5px}.billchip{font-size:13px}}
+@media(max-width:600px){nav.scroll{flex-basis:100%;padding-bottom:10px;order:3}}
 </style>
 <header><div class="wrap">
 <a class="brand" href="#top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>PRICE TAG CANADA</a>
-<nav class="scroll" aria-label="Sections"><a href="#bill">Your bill</a><a href="#bRulesH">Rules</a><a href="#shelf">The shelf</a><a href="#all">Every price</a><a href="#why">Why prices moved</a><a href="#tariffs">Tariffs</a><a href="#till">At the till</a><a href="#spread">Your mix</a><a href="#pay">Paycheques</a><a href="#myths">Myths</a><a href="#data">About the data</a></nav>
+<nav class="scroll" aria-label="Chapters"><a href="#bill"><b>1</b> Your bill</a><a href="#moved"><b>2</b> What moved it</a><a href="#rules"><b>3</b> Rules</a><a href="#prices"><b>4</b> Any price</a><a href="#numbers"><b>5</b> Your numbers</a><a href="#myths">Myths</a><a href="#data">Data</a></nav><a class="billchip" href="#top" id="billChip" aria-label="Your monthly bill"></a>
 </div></header>
 
 <style>
@@ -116,11 +124,39 @@ nav.scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}nav 
 @media(max-width:900px){.bgrid,.hgrid,.rgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.btabs{grid-template-columns:repeat(2,minmax(0,1fr))}.btab span{font-size:16px}}
 @media(max-width:420px){.wb,.hb{grid-template-columns:minmax(0,8em) minmax(0,1fr) 4.4em}}
+.trd{font-size:14.5px;color:var(--mute);background:var(--soft);border-radius:8px;padding:6px 10px;margin:6px 0}.trd b{color:var(--ink);font-weight:500}
+.lnk2{border:0;background:none;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;padding:6px 0 0;min-height:32px}
+.lchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}.lchip{border:1px solid var(--rule);background:var(--bg);border-radius:999px;padding:4px 12px;font:inherit;font-size:13.5px;color:inherit;cursor:pointer;min-height:36px}.lchip:hover,.lchip:focus-visible{border-color:var(--ink)}
+.rcard{padding:0;overflow:hidden}.rhead{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px;cursor:pointer;color:inherit;font:inherit}.rhead[aria-expanded=true]{background:var(--soft)}
+.rhead .meta{display:block;font-size:13px;color:var(--mute)}.rhead b{display:block;font-weight:500;font-size:16px;line-height:1.25;margin:2px 0}.rhead .lc{font-size:13px;color:var(--mute)}
+.rdet{padding:4px 12px 12px;font-size:15px}.rdet p{margin:6px 0}
+.g-down .rcard{border-left:3px solid var(--down)}.g-up .rcard{border-left:3px solid var(--up)}.g-both .rcard{border-left:3px solid var(--mute)}
+.pfil{display:grid;gap:8px;margin:6px 0 16px}.pfil .pill{padding:6px 12px;font-size:14px;min-height:40px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.pcard{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:14px 16px;font-size:15px}.pcard h4{font-weight:500;font-size:19px;line-height:1.2;margin:8px 0 2px}.pcard .meta{font-size:13px;color:var(--mute)}.pcard p{margin:8px 0}
+.pbad{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12.5px}
+.ty{border-radius:999px;padding:2px 10px;background:var(--soft)}.ty-price{background:color-mix(in srgb,var(--down) 18%,transparent)}.ty-money{background:color-mix(in srgb,#c79a2b 24%,transparent)}.ty-rules{background:var(--soft)}.ty-fraud{background:color-mix(in srgb,var(--up) 16%,transparent)}
+.stp{border:1px solid var(--ink);border-radius:999px;padding:1px 9px}.st-law .stp{background:var(--chip);color:var(--chipink)}.st-pledge .stp{border-style:dashed}.st-no .stp{border-color:var(--mute);color:var(--mute);text-decoration:line-through}.st-no{opacity:.86}
+.eff{border-left:3px solid var(--ink);padding-left:10px}
+.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;font-size:14px;color:var(--mute)}.pc b{display:block;color:var(--ink);font-weight:500;font-size:13.5px;margin-bottom:2px}
+@media(max-width:480px){.pc{grid-template-columns:minmax(0,1fr)}.pgrid{grid-template-columns:minmax(0,1fr)}}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}.fgrid .card{padding:16px;display:flex;flex-direction:column;gap:6px;font-size:15px}.fbig{font-size:38px;font-weight:500;line-height:1;color:var(--up)}.fgrid .lchip{align-self:flex-start;margin-top:auto}
+.cartgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:start}
+.cart .cr{display:grid;grid-template-columns:minmax(0,1fr) auto 9.5em 4.6em;gap:8px;align-items:center;padding:3px 0;border-bottom:1px dotted var(--rule)}
+.crn{border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:4px 0}.crn span{display:block}.crn small{color:var(--mute);font-size:12px}.crn:hover span{text-decoration:underline}
+.cart .t{color:var(--mute);font-size:13px;text-align:right}.crt{text-align:right}
+.qty{display:inline-flex;align-items:center;gap:6px}.qty b{min-width:1.4em;text-align:center}.qb{width:34px;height:34px;border-radius:50%;border:1px solid var(--rule);background:var(--panel);cursor:pointer;font-size:18px;line-height:1;color:inherit}.qb:hover,.qb:focus-visible{border-color:var(--ink)}
+.addrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.addrow select{max-width:min(320px,80vw)}
+.sumbox{border:1px solid var(--rule);border-radius:12px;padding:12px 14px;background:var(--panel)}
+.wb2{display:grid;grid-template-columns:minmax(0,1fr) 4.6em 4.6em;gap:8px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:15px;font-variant-numeric:tabular-nums}.wb2 small{display:block;font-size:12.5px;color:var(--mute)}.wb2 .t{color:var(--mute);text-align:right}.wb2 b{text-align:right;font-weight:500}.wb2.tt{border-bottom:0;border-top:2px solid var(--ink);font-weight:600}
+.dcart{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 4px;padding:8px 12px;border-radius:12px;background:var(--soft);font-size:15px}.dcart:empty{display:none}
+@media(max-width:900px){.cartgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.cart .cr{grid-template-columns:minmax(0,1fr) auto 4.4em}.cart .cr .t{display:none}}
 </style>
-<section id="bill"><div class="wrap">
- <div class="kicker">Open the bill</div>
+<section id="bill" class="chap"><div class="wrap">
+ <div class="kicker"><span class="cn">1</span> Your bill, line by line</div>
  <h2>Every line on the bill, and what moved it</h2>
- <p class="lede" style="max-width:44em;margin-top:10px">Each line is what an average household spent in 2019, repriced with Statistics Canada’s price index for that line. Some lines rose far faster than inflation. A few got cheaper, some by accident and some on purpose. Pick a section, then a line, to see why.</p>
+ <p class="lede" style="max-width:44em;margin-top:10px">Pick a section, then a line, to see what pushed it up or held it down. Groceries come from your own cart.</p>
  <div class="btabs" id="bTabs" role="tablist" aria-label="Sections of the bill"></div>
  <div id="bPanel" role="tabpanel">
   <p id="bLead"></p>
@@ -132,9 +168,6 @@ nav.scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}nav 
   </div>
   <div class="card" id="bInside"></div>
  </div>
- <h3 id="bRulesH" style="margin-top:44px;font-size:clamp(24px,3vw,32px);scroll-margin-top:80px">Rules on your bill: <span id="rbCount"></span> government decisions, sorted by what they did to prices</h3>
- <p class="mute" style="max-width:48em;margin-top:8px">Taxes, subsidies, interest rates, trade fights and regulations all show up on the bill. Some lowered prices, some raised them, and some did both depending on when you look. This board doesn’t say which were worth it; that depends on what each was for. Tap a rule to see the line it moved and the sources.</p>
- <div class="rgrid" id="bRules"></div>
  <p class="bfoot">How the bill is built: spending per household from Statistics Canada’s 2019 Survey of Household Spending (table 11-10-0222-01), divided by 12, then each line multiplied by the change in its Consumer Price Index (tables 18-10-0005-01 and 18-10-0004-01). “Now” is November 2026. Quantities stay fixed at 2019, so the bill shows price changes only, not that people now buy different things. Repairs are repriced with the homeowners’ replacement cost index, phone with telephone services, and internet starts in 2003. New-home prices come from the New Housing Price Index (18-10-0205-01).</p>
 </div></section>
 
@@ -161,19 +194,7 @@ select{border:1px solid var(--rule);background:var(--panel);border-radius:999px;
 .cmp{display:grid;gap:3px;font-size:12px;color:var(--mute)}.cmp div{display:grid;grid-template-columns:5.6em minmax(0,1fr);white-space:nowrap;align-items:center;gap:6px}.bar{height:6px;border-radius:3px;background:var(--up)}.bar.c{background:var(--mute);opacity:.55}
 .note{font-size:14px;color:var(--mute);margin-top:14px}
 </style>
-<section id="shelf"><div class="wrap">
- <div class="kicker">The shelf</div>
- <h2>Pick a year. Watch the price tags move.</h2>
- <p class="mute" style="max-width:44em">Average prices across Canada for the same everyday items. Each card compares the item with the overall price level (the CPI) over the same years, so you can see which things outran inflation and which lagged. Tap a card for its full price history.</p>
- <div class="controls">
-  <div class="yr"><button class="pill" id="play" aria-label="Play years">▶ Play</button><input type="range" id="year" min="2000" max="2026" value="2026" aria-label="Year"><output id="yearOut">2026</output></div>
-  <label class="ctl">Compared with <select id="base"><option value="2000">2000</option><option value="2010">2010</option><option value="2019">2019 (pre-pandemic)</option><option value="2021">2021</option><option value="2025">2025</option></select></label>
-  <div class="seg" role="group" aria-label="Show prices as"><button class="pill" data-mode="d" aria-pressed="true">Dollars</button><button class="pill" data-mode="m" aria-pressed="false">Minutes of work</button></div>
-  <label class="ctl"><select id="sort"><option value="shelf">Shelf order</option><option value="up">Biggest increase first</option><option value="dn">Smallest increase first</option></select></label>
- </div>
- <div class="grid" id="grid"></div>
- <p class="note" id="shelfNote"></p>
-</div></section>
+
 
 <style>
 .xsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0 6px}
@@ -202,21 +223,7 @@ select{border:1px solid var(--rule);background:var(--panel);border-radius:999px;
  .xr.v2 .c1,.xh.v2 .h1{display:none}.xr.v2 .c2,.xh.v2 .h2{display:block}
 }
 </style>
-<section id="all"><div class="wrap">
- <div class="kicker">Every price</div>
- <h2>All <span class="xcount"></span> prices, not just the headline</h2>
- <p class="mute" style="max-width:46em">Statistics Canada tracks average prices for 110 grocery and household items. Here are all of them, plus gasoline, diesel and home heating oil. One inflation number hides a wide spread: some things doubled while others got cheaper. Each row compares October with October, so seasonal swings cancel out. Tap a row for the item's full price history and what moved it.</p>
- <div class="xsum" id="xSum"></div>
- <div class="controls xctl">
-  <input type="search" id="xQ" placeholder="Search: oil, rice, cheese…" aria-label="Search products">
-  <label class="ctl">Show <select id="xCat"><option value="">All categories</option></select></label>
-  <div class="seg" role="group" aria-label="Compare with"><button class="pill" data-xv="1" aria-pressed="true">Past year</button><button class="pill" data-xv="2" aria-pressed="false">Since 2017</button></div>
-  <label class="ctl">Sort <select id="xSort"><option value="cat">By aisle</option><option value="up">Biggest rise first</option><option value="dn">Biggest drop first</option><option value="az">A to Z</option><option value="price">Highest price first</option></select></label>
- </div>
- <div class="xlg"><span><i style="width:14px;height:10px;background:var(--up);border-radius:2px"></i>Price rose</span><span><i style="width:14px;height:10px;background:var(--down);border-radius:2px"></i>Price fell</span><span><i style="width:2px;height:14px;background:var(--ink);opacity:.7"></i>Overall inflation (CPI) over the same months</span></div>
- <div class="xl" role="list" id="xList"></div>
- <p class="note" id="xNote"></p>
-</div></section>
+
 
 
 <style>
@@ -247,10 +254,12 @@ select{border:1px solid var(--rule);background:var(--panel);border-radius:999px;
 @media(max-width:560px){.ir{grid-template-columns:24px minmax(0,1fr) 120px}.ir .xb{grid-column:2/-1;grid-row:2}.ir.nn{grid-template-columns:minmax(0,1fr) 120px}.ir.nn .xb{grid-column:1/-1}}
 @media(max-width:860px){.why{grid-template-columns:minmax(0,1fr)}.evs{max-height:none}}
 </style>
-<section id="why"><div class="wrap">
- <div class="kicker">Why prices moved</div>
- <h2>Behind the jumps: disease, drought, war and policy</h2>
- <p class="mute" style="max-width:46em">Prices rarely rise smoothly. Pick an item to see the documented events behind its biggest moves, from mad cow disease to the carbon tax. The shaded band on the chart shows what the price did in the months that followed, so you can judge the effect yourself.</p>
+<section id="moved" class="chap"><div class="wrap">
+ <div class="kicker"><span class="cn">2</span> What moved it</div>
+ <h2>Disease, drought, war, tariffs, fraud: the stories behind the jumps</h2>
+ <div class="subtabs" role="tablist" aria-label="What moved prices"><button role="tab" data-pane="why" aria-selected="true"><span>Item by item</span><small>events behind each price</small></button><button role="tab" data-pane="tl" aria-selected="false"><span>Timeline</span><small>65 events since 2000</small></button><button role="tab" data-pane="tariffs" aria-selected="false"><span>Tariffs & any event</span><small>before and after, item by item</small></button><button role="tab" data-pane="fraud" aria-selected="false"><span>Fraud & theft</span><small>the costs hidden in prices</small></button><button role="tab" data-pane="quiet" aria-selected="false"><span>Quiet forces</span><small>loonie, trucking, packaging</small></button></div>
+ <div class="pane" id="why" role="tabpanel">
+ <p class="mute" style="max-width:46em;margin-top:0">Pick an item. Numbered markers are documented events; the bars show what the price did after each one.</p>
  <div class="picker" id="picker" role="group" aria-label="Choose an item"></div>
  <label class="ctl" style="margin:2px 0 6px">More items with a documented cause <select id="pickMore" style="border:1px solid var(--rule);background:var(--panel);border-radius:999px;padding:8px 14px;min-height:44px;max-width:62vw"></select></label>
  <div class="why">
@@ -268,6 +277,39 @@ select{border:1px solid var(--rule);background:var(--panel);border-radius:999px;
   </div>
   <div class="evs" id="wList" aria-live="polite"></div>
  </div>
+
+</div>
+ <div class="pane" id="tl" role="tabpanel" hidden>
+ <div class="card tlw">
+  <h3>All the drivers on one timeline</h3>
+  <p class="mute" style="font-size:15px;margin-top:4px">Each dot is one event, grouped by type of cause. Tap a dot to jump to it. <span id="allCover"></span></p>
+  <svg id="tl" width="100%" height="250" role="img" aria-label="Timeline of price-driving events from 2000 to 2026 by category"></svg>
+ </div>
+
+</div>
+ <div class="pane" id="tariffs" role="tabpanel" hidden>
+
+<h3 style="font-size:26px">Did the tariffs raise your grocery bill?</h3>
+ <p class="mute" style="max-width:46em">Tariffs get blamed for a lot. Here is what actually happened to shelf prices around each Canadian tariff fight since 2018, item by item, next to overall inflation over the same months. You can pick any other event too, from bird flu to the carbon tax.</p>
+ <div class="tx">
+  <div><b>Who pays a tariff</b>The importer pays it at the border. Shoppers pay only if stores can’t find another supplier and pass the cost on.</div>
+  <div><b>Counter-tariffs hit U.S.-made goods only</b>Canada’s 2018 and 2025 counter-tariffs taxed American-made ketchup or orange juice, not the Canadian or other brands next to them on the shelf.</div>
+  <div><b>Some tariffs work indirectly</b>A tax on U.S. steel can raise the cost of a can of tomatoes, and Chinese tariffs on canola hit farmers rather than shoppers.</div>
+  <div><b>Prices rarely snap back</b>When a tariff ends, shelf prices seldom fall back. Compare the “tariff starts” and “tariff ends” views below.</div>
+ </div>
+ <div class="picker" id="lChips" role="group" aria-label="Choose a tariff event"></div>
+ <label class="ctl" style="margin:2px 0 6px">Or any other event <select id="lAny" style="border:1px solid var(--rule);background:var(--panel);border-radius:999px;padding:8px 14px;min-height:44px;max-width:70vw"></select></label>
+ <div class="lens">
+  <div class="card" id="lCard"></div>
+  <div class="card"><h3 id="lHead"></h3><p class="lsum" id="lSum"></p><div class="xlg" style="margin:0 0 8px"><span><i style="width:14px;height:10px;background:var(--up);border-radius:2px"></i>Price rose</span><span><i style="width:14px;height:10px;background:var(--down);border-radius:2px"></i>Price fell</span><span><i style="width:2px;height:14px;background:var(--ink);opacity:.7"></i>Overall inflation, same months</span></div><div class="imp" id="lList"></div>
+  <p class="note">Each row measures the item’s average price from the month before the event to the end of a fixed window. Everything else that happened in those months is included too, so read it as what happened around the event, not its exact effect. Tap a row for the item’s full history.</p></div>
+ </div>
+
+</div>
+ <div class="pane" id="fraud" role="tabpanel" hidden>
+<div id="fraudBox"></div>
+</div>
+ <div class="pane" id="quiet" role="tabpanel" hidden>
  <div class="card tlw">
   <h3>The quiet forces behind every price tag</h3>
   <p class="mute" style="font-size:15px;margin-top:4px">Not every price change has a headline event. These slower, indirect forces push on many items at once, which is why a price can rise with no single story behind it.</p>
@@ -280,24 +322,28 @@ select{border:1px solid var(--rule);background:var(--panel);border-radius:999px;
    <div><b>What everyone buys at once</b>Demand moves prices too. In the week of March 14, 2020, rice sales were 239% above normal, and when beef got expensive, shoppers switched to chicken. <span class="srcs"><a href="https://www150.statcan.gc.ca/n1/pub/62f0014m/62f0014m2020004-eng.htm" target="_blank" rel="noopener">StatCan, March 2020</a></span></div>
   </div>
  </div>
- <div class="card tlw" id="rules">
-  <h3>Laws and rules we checked</h3>
-  <p class="mute" style="font-size:15px;margin-top:4px">Governments change prices too, sometimes on purpose. Here is every law, tax and regulation we looked at. The ones with a visible effect on these prices are on the charts; tap one to see what each affected item did.</p>
-  <div class="rl">
-   <div><h4>On the charts</h4><div class="chips" id="rulesOn"></div></div>
-   <div><h4>Checked, but no clear effect on these items</h4><ul class="rno">
+
+</div>
+</div></section>
+<section id="rules" class="chap"><div class="wrap">
+ <div class="kicker"><span class="cn">3</span> Rules: passed and proposed</div>
+ <h2>What governments did to your bill, and what they are proposing now</h2>
+ <p class="lede" style="max-width:46em;margin-top:10px">Every party says it will make life cheaper. Here is what each decision did or would do, who decided, and the trade-off, side by side. We don’t score them.</p>
+ <div class="subtabs" role="tablist" aria-label="Rules"><button role="tab" data-pane="passed" aria-selected="true"><span>Passed</span><small>what already changed prices</small></button><button role="tab" data-pane="proposed" aria-selected="false"><span>Proposed</span><small>on the table now, every party</small></button><button role="tab" data-pane="checked" aria-selected="false"><span>Checked, no clear effect</span><small>rules we looked at</small></button></div>
+ <div class="pane" id="passed" role="tabpanel">
+<h3 id="bRulesH" style="font-size:22px;scroll-margin-top:80px"><span id="rbCount"></span> decisions behind the lines on your bill</h3><p class="mute" style="max-width:48em;margin-top:6px">Tap a card to see the bill line it moved, the trade-off and the sources.</p><div class="rgrid" id="bRules"></div>
+</div>
+ <div class="pane" id="proposed" role="tabpanel" hidden>
+<div id="propBox"></div>
+</div>
+ <div class="pane" id="checked" role="tabpanel" hidden>
+<p class="mute" style="max-width:46em;margin-top:0">These are real rules, but we couldn’t see an effect on the prices tracked here.</p><ul class="rno">
     <li><b>GST/HST holiday (Dec 14, 2024 to Feb 15, 2025).</b> Basic groceries such as fresh produce, most milk products, meat and eggs already carry no GST/HST; the break mostly helped prepared foods, snacks and restaurant meals, which are not in this table. <span class="srcs"><a href="https://globalnews.ca/news/10914571/canada-tax-holiday-begins/amp/" target="_blank" rel="noopener">Global News</a> · <a href="https://www.canada.ca/en/services/taxes/child-and-family-benefits/gst-hst-holiday-tax-break.html" target="_blank" rel="noopener">Canada.ca</a></span></li>
     <li><b>Minimum-wage increases.</b> Ontario’s 21% jump to $14 in 2018 raised Loblaw’s labour costs by about $190 million; CIBC analysts estimated a 0.4% price increase could cover it. Real, but too small and spread out to spot in single-item prices. <span class="srcs"><a href="https://globalnews.ca/news/3625347/loblaw-warns-that-minimum-wage-hikes-in-ontario-alberta-will-hit-its-bottom-line" target="_blank" rel="noopener">Global News</a> · <a href="https://ca.finance.yahoo.com/news/loblaw-fourth-quarter-profit-falls-charges-114649364--sector.html" target="_blank" rel="noopener">Reuters</a></span></li>
     <li><b>35% tariff on Russian goods, including fertilizer (March 2022).</b> It raised costs for Eastern Canadian farmers, but the federal government estimated the duties at about 1% of the region’s fertilizer spending; Western Canada makes its own. <span class="srcs"><a href="https://search.open.canada.ca/qpnotes/record/aafc-aac%2CAAFC-2023-QP-00092" target="_blank" rel="noopener">AAFC Question Period note</a> · <a href="https://www.cbc.ca/lite/story/1.6528857" target="_blank" rel="noopener">CBC</a></span></li>
     <li><b>Competition rules.</b> The bread price-fixing case is on the charts. The Competition Bureau’s 2023 grocery study found margins up 1 to 2 points since 2017 and recommended more competition and clearer unit pricing; that is a slow, store-wide effect rather than a one-day price change. <span class="srcs"><a href="https://www.canada.ca/en/competition-bureau/news/2023/06/competition-bureau-makes-recommendations-to-promote-competition-in-canadas-grocery-industry.html" target="_blank" rel="noopener">Competition Bureau</a></span></li>
-   </ul></div>
-  </div>
- </div>
- <div class="card tlw">
-  <h3>All the drivers on one timeline</h3>
-  <p class="mute" style="font-size:15px;margin-top:4px">Each dot is one event, grouped by type of cause. Tap a dot to jump to it. <span id="allCover"></span></p>
-  <svg id="tl" width="100%" height="250" role="img" aria-label="Timeline of price-driving events from 2000 to 2026 by category"></svg>
- </div>
+   </ul>
+</div>
 </div></section>
 
 <style>
@@ -308,6 +354,7 @@ dialog::backdrop{background:rgb(0 0 0/.35)}.dh{display:flex;justify-content:spac
 <dialog id="dlg" aria-labelledby="dTitle">
  <div class="dh"><div><div class="kicker" id="dKick"></div><h2 id="dTitle"></h2></div><button class="x" id="dClose" aria-label="Close">×</button></div>
  <div class="facts" id="dFacts"></div>
+ <div class="dcart" id="dCart"></div>
  <div class="legend" id="dLegend"></div>
  <svg id="dChart" width="100%" height="320" role="img" aria-label="Monthly price history"></svg>
  <label class="ctl" style="margin-top:8px"><input type="checkbox" id="dPub" style="width:20px;height:20px"> Also show the older survey's prices exactly as StatCan published them</label>
@@ -329,29 +376,63 @@ dialog::backdrop{background:rgb(0 0 0/.35)}.dh{display:flex;justify-content:spac
 .lsum{font-size:15px;margin:2px 0 10px}.lens .imp{max-height:620px;overflow-y:auto}
 @media(max-width:860px){.lens{grid-template-columns:minmax(0,1fr)}.lens .imp{max-height:none}}
 </style>
-<section id="tariffs"><div class="wrap">
- <div class="kicker">Tariffs and other shocks</div>
- <h2>Did the tariffs raise your grocery bill?</h2>
- <p class="mute" style="max-width:46em">Tariffs get blamed for a lot. Here is what actually happened to shelf prices around each Canadian tariff fight since 2018, item by item, next to overall inflation over the same months. You can pick any other event too, from bird flu to the carbon tax.</p>
- <div class="tx">
-  <div><b>Who pays a tariff</b>The importer pays it at the border. Shoppers pay only if stores can’t find another supplier and pass the cost on.</div>
-  <div><b>Counter-tariffs hit U.S.-made goods only</b>Canada’s 2018 and 2025 counter-tariffs taxed American-made ketchup or orange juice, not the Canadian or other brands next to them on the shelf.</div>
-  <div><b>Some tariffs work indirectly</b>A tax on U.S. steel can raise the cost of a can of tomatoes, and Chinese tariffs on canola hit farmers rather than shoppers.</div>
-  <div><b>Prices rarely snap back</b>When a tariff ends, shelf prices seldom fall back. Compare the “tariff starts” and “tariff ends” views below.</div>
- </div>
- <div class="picker" id="lChips" role="group" aria-label="Choose a tariff event"></div>
- <label class="ctl" style="margin:2px 0 6px">Or any other event <select id="lAny" style="border:1px solid var(--rule);background:var(--panel);border-radius:999px;padding:8px 14px;min-height:44px;max-width:70vw"></select></label>
- <div class="lens">
-  <div class="card" id="lCard"></div>
-  <div class="card"><h3 id="lHead"></h3><p class="lsum" id="lSum"></p><div class="xlg" style="margin:0 0 8px"><span><i style="width:14px;height:10px;background:var(--up);border-radius:2px"></i>Price rose</span><span><i style="width:14px;height:10px;background:var(--down);border-radius:2px"></i>Price fell</span><span><i style="width:2px;height:14px;background:var(--ink);opacity:.7"></i>Overall inflation, same months</span></div><div class="imp" id="lList"></div>
-  <p class="note">Each row measures the item’s average price from the month before the event to the end of a fixed window. Everything else that happened in those months is included too, so read it as what happened around the event, not its exact effect. Tap a row for the item’s full history.</p></div>
- </div>
-</div></section>
 
-<section id="till"><div class="wrap">
- <div class="kicker">At the till</div>
- <h2>What a percentage looks like on a price tag</h2>
- <p class="mute" style="max-width:44em">Type any price. Choose a rate and a number of years. Inflation compounds: each year's increase is charged on top of last year's already-higher price.</p>
+
+
+
+<style>
+.rows{display:grid;gap:6px;margin-top:20px}.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.4em;gap:12px;align-items:center;font-size:15px}
+.track{position:relative;height:18px}.track .zero{position:absolute;top:-4px;bottom:-4px;width:1px;background:var(--mute)}.track b{position:absolute;top:2px;height:14px;border-radius:4px}
+.row.all{font-weight:600}.row .v{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.8em;font-size:14px}}
+</style>
+
+
+<style>
+.pay{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px;margin-top:20px;align-items:start}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 6px;border-bottom:1px solid var(--rule);text-align:right;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{font-weight:500;color:var(--mute)}
+@media(max-width:860px){.pay{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="prices" class="chap"><div class="wrap">
+ <div class="kicker"><span class="cn">4</span> Check any price</div>
+ <h2>Look up a price. Put it in your cart.</h2>
+ <div class="subtabs" role="tablist" aria-label="Prices"><button role="tab" data-pane="shelf" aria-selected="true"><span>The shelf</span><small>18 everyday items</small></button><button role="tab" data-pane="all" aria-selected="false"><span>Every price</span><small>113 items, search and sort</small></button></div>
+ <div class="pane" id="shelf" role="tabpanel">
+
+ <p class="mute" style="max-width:44em">Pick a year and watch 18 everyday price tags move. Bars compare each item with all prices over the same years. Tap a card for its history, the events behind it, and to add it to your cart.</p>
+ <div class="controls">
+  <div class="yr"><button class="pill" id="play" aria-label="Play years">▶ Play</button><input type="range" id="year" min="2000" max="2026" value="2026" aria-label="Year"><output id="yearOut">2026</output></div>
+  <label class="ctl">Compared with <select id="base"><option value="2000">2000</option><option value="2010">2010</option><option value="2019">2019 (pre-pandemic)</option><option value="2021">2021</option><option value="2025">2025</option></select></label>
+  <div class="seg" role="group" aria-label="Show prices as"><button class="pill" data-mode="d" aria-pressed="true">Dollars</button><button class="pill" data-mode="m" aria-pressed="false">Minutes of work</button></div>
+  <label class="ctl"><select id="sort"><option value="shelf">Shelf order</option><option value="up">Biggest increase first</option><option value="dn">Smallest increase first</option></select></label>
+ </div>
+ <div class="grid" id="grid"></div>
+ <p class="note" id="shelfNote"></p>
+
+</div>
+ <div class="pane" id="all" role="tabpanel" hidden>
+
+ <p class="mute" style="max-width:46em">All <span class="xcount"></span> items StatCan prices, October to October so seasons cancel out. One inflation number hides a wide spread: some doubled, some got cheaper.</p>
+ <div class="xsum" id="xSum"></div>
+ <div class="controls xctl">
+  <input type="search" id="xQ" placeholder="Search: oil, rice, cheese…" aria-label="Search products">
+  <label class="ctl">Show <select id="xCat"><option value="">All categories</option></select></label>
+  <div class="seg" role="group" aria-label="Compare with"><button class="pill" data-xv="1" aria-pressed="true">Past year</button><button class="pill" data-xv="2" aria-pressed="false">Since 2017</button></div>
+  <label class="ctl">Sort <select id="xSort"><option value="cat">By aisle</option><option value="up">Biggest rise first</option><option value="dn">Biggest drop first</option><option value="az">A to Z</option><option value="price">Highest price first</option></select></label>
+ </div>
+ <div class="xlg"><span><i style="width:14px;height:10px;background:var(--up);border-radius:2px"></i>Price rose</span><span><i style="width:14px;height:10px;background:var(--down);border-radius:2px"></i>Price fell</span><span><i style="width:2px;height:14px;background:var(--ink);opacity:.7"></i>Overall inflation (CPI) over the same months</span></div>
+ <div class="xl" role="list" id="xList"></div>
+ <p class="note" id="xNote"></p>
+
+</div>
+</div></section>
+<section id="numbers" class="chap"><div class="wrap">
+ <div class="kicker"><span class="cn">5</span> Your numbers</div>
+ <h2>What a percentage means for you</h2>
+ <div class="subtabs" role="tablist" aria-label="Your numbers"><button role="tab" data-pane="till" aria-selected="true"><span>At the till</span><small>what 3% does to a price</small></button><button role="tab" data-pane="spread" aria-selected="false"><span>Your mix</span><small>rent vs own, drive vs bus</small></button><button role="tab" data-pane="pay" aria-selected="false"><span>Paycheques</span><small>wages vs prices</small></button></div>
+ <div class="pane" id="till" role="tabpanel">
+
+ <p class="mute" style="max-width:44em">Type a price, pick a rate. Each year’s increase lands on top of last year’s higher price.</p>
  <div class="till">
   <div class="card">
    <label class="field">Price today ($)<input type="number" id="cPrice" value="3.00" min="0" step="0.01" inputmode="decimal"></label>
@@ -370,31 +451,19 @@ dialog::backdrop{background:rgb(0 0 0/.35)}.dh{display:flex;justify-content:spac
    <p class="note">Each bar is one year's inflation. Notice that a "low" year still adds to the total: no bar below zero means no year where the price went back.</p>
   </div>
  </div>
-</div></section>
 
-<style>
-.rows{display:grid;gap:6px;margin-top:20px}.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.4em;gap:12px;align-items:center;font-size:15px}
-.track{position:relative;height:18px}.track .zero{position:absolute;top:-4px;bottom:-4px;width:1px;background:var(--mute)}.track b{position:absolute;top:2px;height:14px;border-radius:4px}
-.row.all{font-weight:600}.row .v{text-align:right;font-variant-numeric:tabular-nums}
-@media(max-width:600px){.row{grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.8em;font-size:14px}}
-</style>
-<section id="spread"><div class="wrap">
- <div class="kicker">Your mix</div>
- <h2>One number, many different price changes</h2>
- <p class="mute" style="max-width:46em">The headline rate is an average across a basket of hundreds of goods and services. Your own inflation depends on what you buy: a commuter who rents feels a different number from a homeowner who works from home.</p>
+</div>
+ <div class="pane" id="spread" role="tabpanel" hidden>
+
+  <p class="mute" style="max-width:46em">The headline rate is an average across a basket of hundreds of goods and services. Your own inflation depends on what you buy: a commuter who rents feels a different number from a homeowner who works from home.</p>
  <div class="controls"><div class="seg" role="group" aria-label="Period"><button class="pill" data-per="yoy" aria-pressed="true">Last 12 months (Nov 2025 → Nov 2026)</button><button class="pill" data-per="s2000" aria-pressed="false">Since 2000</button></div></div>
  <div class="rows" id="rows"></div>
  <p class="note">Statistics Canada CPI components, Canada, not seasonally adjusted. "Since 2000" compares the November 2026 index with the 2000 average. Cell phone plans are only indexed from 2017, so they show in the 12-month view only.</p>
-</div></section>
 
-<style>
-.pay{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px;margin-top:20px;align-items:start}
-table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 6px;border-bottom:1px solid var(--rule);text-align:right;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{font-weight:500;color:var(--mute)}
-@media(max-width:860px){.pay{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="pay"><div class="wrap">
- <div class="kicker">Paycheques</div>
- <h2 id="payTitle">Wages grew faster than prices on average, but not for everything, or everyone</h2>
+</div>
+ <div class="pane" id="pay" role="tabpanel" hidden>
+
+<h3 id="payTitle" style="font-size:24px">Wages grew faster than prices on average, but not for everything, or everyone</h3>
  <div class="pay">
   <div class="card">
    <div class="legend"><span><i class="sw" style="background:var(--down)"></i>Average hourly wage</span><span><i class="sw" style="background:var(--up)"></i>Prices (CPI)</span></div>
@@ -408,6 +477,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 6px;b
    <p class="note">An average wage hides a lot: it rises when low-paid jobs disappear (as in 2020), the median worker earns less than the average, and people on fixed incomes or pensions not tied to the CPI don't get raises at all. Housing costs, not shown here, have outrun wages in many cities.</p>
   </div>
  </div>
+
+</div>
 </div></section>
 
 <style>
@@ -674,6 +745,18 @@ const NS='http://www.w3.org/2000/svg';
 const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
 const ticks=(lo,hi,n)=>{const st=Math.pow(10,Math.floor(Math.log10((hi-lo)/n)));const m=[1,2,2.5,5,10].find(k=>(hi-lo)/(st*k)<=n)*st;const out=[];for(let v=Math.ceil(lo/m)*m;v<=hi+1e-9;v+=m)out.push(+v.toFixed(6));return out};
 
+
+/* ---------- chapters and sub-tabs ---------- */
+const smooth=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+function showPane(id){const pn=document.getElementById(id);if(!pn||!pn.classList.contains('pane'))return;const box=pn.parentElement;
+ [...box.children].filter(c=>c.classList.contains('pane')).forEach(c=>c.hidden=c!==pn);
+ box.querySelectorAll(':scope>.subtabs [data-pane]').forEach(b=>{const on=b.dataset.pane===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1})}
+function goTo(id,block){const t=document.getElementById(id);if(!t)return;const pn=t.classList.contains('pane')?t:t.closest('.pane');if(pn)showPane(pn.id);requestAnimationFrame(()=>t.scrollIntoView({behavior:smooth(),block:block||'start'}))}
+$$('.subtabs').forEach(g=>{g.querySelectorAll('[data-pane]').forEach((b,k)=>{b.id='tb-'+b.dataset.pane;b.setAttribute('aria-controls',b.dataset.pane);b.tabIndex=k?-1:0;const pn=document.getElementById(b.dataset.pane);pn&&pn.setAttribute('aria-labelledby',b.id)});
+ g.addEventListener('click',e=>{const b=e.target.closest('[data-pane]');if(b)showPane(b.dataset.pane)});
+ g.addEventListener('keydown',e=>{const bs=[...g.querySelectorAll('[data-pane]')],i=bs.findIndex(b=>b.getAttribute('aria-selected')==='true');let j=null;if(e.key==='ArrowRight')j=(i+1)%bs.length;if(e.key==='ArrowLeft')j=(i-1+bs.length)%bs.length;if(j!=null){e.preventDefault();showPane(bs[j].dataset.pane);bs[j].focus()}})});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);const t=id&&document.getElementById(id);if(t&&(t.classList.contains('pane')||t.closest('.pane'))){e.preventDefault();goTo(id);history.replaceState(null,'','#'+id)}});
+
 /* ---------- headline numbers ---------- */
 const iNov26=N-1, iNov25=N-13, iOct26=N-2, iOct25=N-14;
 const yoy=i=>cpi[i]/cpi[i-12]-1;
@@ -843,7 +926,7 @@ function openItem(id){cur=byId(id);const p=cur,li=lastIdx(p.s),fy=firstYear(p),s
   [pct(cpi[li]/cpiA(fy)-1),'All prices (CPI) over the same span']].map(([b,s])=>`<div><b>${b}</b>${s}</div>`).join('');
  $('#dPub').parentElement.style.display=p.pub?'flex':'none';$('#dPub').checked=false;
  $('#dNote').textContent=[p.note,p.q?'This chart shows one reading every three months (January, April, July and October) to keep the page light; StatCan publishes the price monthly.':'',p.link&&Math.abs(p.link-1)>0.005?`Prices before 2017 come from StatCan's older survey, multiplied by ${p.link.toFixed(3)} so both surveys match in 2017.`:''].filter(Boolean).join(' ');
- dSel=null;$('#dlg').showModal();$('#dlg').appendChild(tip);drawItem();
+ dSel=null;window.__onItem&&window.__onItem(p);$('#dlg').showModal();$('#dlg').appendChild(tip);drawItem();
 }
 const mi=m=>(+m.slice(0,4)-2000)*12+(+m.slice(5,7))-1;
 const evW=(e,p)=>typeof e.w==='object'?(e.w[p.id]??e.w._):e.w;
@@ -964,7 +1047,7 @@ function real(){
  drawReal(y0);
 }
 function drawReal(y0){
- const svg=$('#rChart');svg.innerHTML='';const W=svg.clientWidth,H=200,L=36,R=8,T=16,B=H-22;
+ const svg=$('#rChart');svg.innerHTML='';const W=svg.clientWidth,H=200,L=36,R=8,T=16,B=H-22;if(!W)return;
  const yrs=[];for(let y=y0;y<=2026;y++)yrs.push(y);
  const r=yrs.map(y=>{const a=(y-2000)*12;const e=y===2026?N-1:a+12;return cpi[e]/cpi[a]-1});
  const hi=Math.max(.04,...r)*1.12,lo=Math.min(0,...r);const y=v=>B-(B-T)*(v-lo)/(hi-lo);const bw=(W-L-R)/yrs.length;
@@ -1037,18 +1120,18 @@ $('#wList').addEventListener('click',e=>{const c=e.target.closest('[data-ev]');i
 $('#wList').addEventListener('keydown',e=>{const c=e.target.closest('[data-ev]');if(c&&(e.key==='Enter'||e.key===' ')&&!e.target.closest('a')){e.preventDefault();W.sel=c.dataset.ev;renderWhy()}});
 const CATS=['Disease','Weather & harvests','War & world events','Government policy','Trade & tariffs','Supply management','Markets & money','Competition','Costs & supply chains','Data changes'];
 function drawTL(){
- const svg=$('#tl');svg.innerHTML='';const W2=svg.clientWidth;if(!W2)return;const narrow=W2<560;const L=narrow?22:170,R=14,T=10,rh=34,H=T+rh*CATS.length+26;svg.setAttribute('height',H);
+ const svg=$('#tl');const W2=svg.clientWidth;if(!W2)return;svg.innerHTML='';const narrow=W2<560;const L=narrow?22:170,R=14,T=10,rh=34,H=T+rh*CATS.length+26;svg.setAttribute('height',H);
  const x=i=>L+(W2-L-R)*i/(N-1);
  CATS.forEach((c,r)=>{const yy=T+rh*r+rh/2;el('line',{x1:L,x2:W2-R,y1:yy,y2:yy,stroke:css('--rule')},svg);el('text',{x:narrow?L:L-10,y:narrow?yy-9:yy+4,'text-anchor':narrow?'start':'end',style:'fill:var(--ink)'},svg).textContent=c});
  for(let yy=2000;yy<=2026;yy+=narrow?10:5)el('text',{x:x((yy-2000)*12),y:H-6,'text-anchor':'middle'},svg).textContent=yy;
  const lastX={};EV.slice().sort((a,b)=>mi(a.m)-mi(b.m)).forEach(e=>{const r=CATS.indexOf(e.cat),cx=x(mi(e.m));let cy=T+rh*r+rh/2;if(lastX[r]!=null&&cx-lastX[r]<14)cy+=8;lastX[r]=cx;const on=e.id===W.sel;
   const g=el('g',{tabindex:0,role:'button','aria-label':e.t+', '+lab(mi(e.m)),style:'cursor:pointer'},svg);
   el('circle',{cx,cy,r:14,fill:'transparent'},g);el('circle',{cx,cy,r:on?8:6,fill:on?css('--up'):css('--ink'),stroke:css('--panel'),'stroke-width':2},g);
-  const go=()=>{W.pid=e.p.includes(W.pid)?W.pid:(e.p.find(canWhy)||W.pid);W.sel=e.id;renderWhy(true);$('#why').scrollIntoView({behavior:'smooth'})};
+  const go=()=>{W.pid=e.p.includes(W.pid)?W.pid:(e.p.find(canWhy)||W.pid);W.sel=e.id;renderWhy(true);goTo('why')};
   g.addEventListener('click',go);g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go()}});
   g.addEventListener('pointermove',ev=>showTip(ev,`<b>${esc(e.t)}</b><br>${lab(mi(e.m))} · affects ${(n=>n.length>6?n.slice(0,5).join(', ')+' and '+(n.length-5)+' more':n.join(', '))(e.p.map(id=>byId(id)).filter(Boolean).map(q=>esc(q.name)))}`));g.addEventListener('pointerleave',hideTip)});
 }
-const roWhy=new ResizeObserver(()=>renderWhy());roWhy.observe($('#wChart'));
+const roWhy=new ResizeObserver(()=>renderWhy());roWhy.observe($('#wChart'));new ResizeObserver(()=>drawTL()).observe($('#tl'));
 
 /* ---------- tariffs & event lens ---------- */
 const LT=[['tariff18','2018: tariff starts'],['tariff19','2019: tariff ends'],['asf19','2019: swine fever'],['chinapork19','2019: China bans pork'],['tariff25','2025: counter-tariffs'],['steel25','2025: steel and cans'],['rice23','2023: India rice ban'],['china25','2025: China and canola'],['tariffoff25','2025: tariffs lifted']];
@@ -1066,8 +1149,8 @@ function renderLens(){
  $('#lList').innerHTML=impactHTML(rows.map(o=>({r:o.r,num:null,attr:`data-id="${o.p.id}"`,title:esc(o.p.name)+(o.p.geo?' ('+esc(o.p.geo)+')':''),sub:esc(o.p.size)+' · '+lab(o.r.i0)+' → '+lab(o.r.i1)})));
 }
 const RULES=['carbon19','carbon24','carbon25','provfuel22','cleanfuel23','excise26','cdc22','cdc22b','cdc2326','tariff18','tariff19','tariff25','steel25','tariffoff25','bread07','bread11'];
-$('#rulesOn').innerHTML=RULES.map(id=>EV.find(e=>e.id===id)).filter(Boolean).map(e=>`<button class="pill" data-rule="${e.id}">${lab(mi(e.m)).replace(/^\w+ /,'')}: ${esc(e.t)}</button>`).join('');
-$('#rulesOn').addEventListener('click',e=>{const b=e.target.closest('[data-rule]');if(b){L=b.dataset.rule;renderLens();$('#tariffs').scrollIntoView({behavior:'smooth'})}});
+if($('#rulesOn'))$('#rulesOn').innerHTML=RULES.map(id=>EV.find(e=>e.id===id)).filter(Boolean).map(e=>`<button class="pill" data-rule="${e.id}">${lab(mi(e.m)).replace(/^\w+ /,'')}: ${esc(e.t)}</button>`).join('');
+$('#rulesOn')&&$('#rulesOn').addEventListener('click',e=>{const b=e.target.closest('[data-rule]');if(b){L=b.dataset.rule;renderLens();$('#tariffs').scrollIntoView({behavior:'smooth'})}});
 $('#lChips').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b){L=b.dataset.l;renderLens()}});
 $('#lAny').addEventListener('change',e=>{if(e.target.value){L=e.target.value;renderLens()}});
 $('#lList').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)openItem(b.dataset.id)});
@@ -1075,7 +1158,7 @@ renderLens();
 
 /* ---------- paycheques ---------- */
 function drawPay(){
- const svg=$('#payChart');svg.innerHTML='';const W=svg.clientWidth,H=320,L=40,R=70,T=14,B=H-26;
+ const svg=$('#payChart');svg.innerHTML='';const W=svg.clientWidth,H=320,L=40,R=70,T=14,B=H-26;if(!W)return;
  const yrs=Array.from({length:26},(_,k)=>2000+k);const w=yrs.map(y=>100*D.wages[y]/D.wages[2000]),c=yrs.map(y=>100*cpiA(y)/cpiA(2000));
  const x=k=>L+(W-L-R)*k/25,hi=Math.max(...w)*1.05,y=v=>B-(B-T)*(v-90)/(hi-90);
  for(const t of ticks(100,hi,5)){el('line',{x1:L,x2:W-R,y1:y(t),y2:y(t),stroke:css('--rule')},svg);el('text',{x:L-6,y:y(t)+4,'text-anchor':'end'},svg).textContent=t}
@@ -1154,6 +1237,38 @@ const DRV={
  phone:[{k:'cell',d:'down',r:'Competition',y:'2019–2024',t:'Price targets and a stronger fourth carrier',x:'Ottawa set targets to cut cellphone plan prices, and approved Rogers buying Shaw only alongside the sale of Freedom Mobile to Quebecor. Plan prices fell 18.2% in 2023, and cellular prices fell 26% in the year after the deals were approved.',s:[['ISED: Progress on reducing cellphone data plan prices','https://www.canada.ca/en/innovation-science-economic-development/news/2021/11/government-of-canada-continues-to-show-progress-on-reducing-prices-for-cellphone-data-plans.html'],['ISED: Prices for telecom services continue to decline','https://www.canada.ca/en/innovation-science-economic-development/news/2024/04/prices-for-telecom-services-continue-to-decline.html']]},
   {k:'cellintl',d:'both',y:'2024',t:'Cheaper, but not cheap',x:'The same government study found Canadian prices falling but still high compared with peer countries.',s:[['The Wire Report: Prices fall, remain high internationally','https://www.thewirereport.ca/2024/05/01/canadian-telecom-prices-fall-remain-high-internationally-ised-report/']]}],
  net:[{k:'net23',d:'down',y:'2023',t:'Home internet gets cheaper',x:'Home internet prices fell across all speed tiers in 2023, according to the government’s annual price study.',s:[['Cartt: ISED annual telecom price study','https://cartt.ca/?p=380618']]}]};
+DRV.groc.push({k:'shrink',d:'up',y:'2022–2026',t:'Theft at the store',x:'The Retail Council of Canada says theft from grocery stores is nearing $10 billion a year and growing, driven by economic pressure and organized crime. Retailers say the losses and the cost of locks and guards end up in prices.',s:[['CTV News: Grocery thefts nearing $10B a year','https://vancouverisland.ctvnews.ca/canada/article/grocery-sector-thefts-nearing-10-b-annually-retail-council-of-canada/'],['Global News: “You and I pay for theft”','https://globalnews.ca/news/9356335/grocery-shoplifting-rising-inflation-canada']]});
+DRV.cins.splice(1,0,{k:'insfraud',d:'up',y:'Ongoing',t:'Insurance fraud',x:'Staged crashes and padded claims add more than $1 billion a year to Canadian insurance premiums, the Insurance Bureau of Canada estimates. An older estimate put Ontario’s auto fraud at up to $236 per policy a year.',s:[['Insurance Bureau of Canada: Common insurance fraud scams','https://www.ibc.ca/news-insights/news/ibc-spot-these-five-common-insurance-fraud-scams'],['Insurance Journal: Ontario fraud estimates (KPMG, 2010 data)','https://insurancejournal.com/news/international/2017/03/02/443411.htm']]});
+const FIN=['Finance Canada: Return of fuel charge proceeds','https://www.canada.ca/en/department-finance/programs/tax-policy/tax-credit-payment-rates-return-fuel-charge-proceeds-farmers-2024-25-2025-26.html'];
+const CBEMP=['Competition Bureau: Agreement with Empire on property controls','https://www.canada.ca/en/competition-bureau/news/2026/09/competition-bureau-reaches-agreement-with-sobeys-parent-company-empire-to-address-grocery-property-controls.html'];
+/* who decided each rule, and its trade-off */
+const TR={
+ grocmargin:['Competition Bureau (federal watchdog)','Since the study, Loblaw and Walmart pledged to drop property controls that keep rivals out, Sobeys’ parent signed a binding agreement in 2026, and a voluntary Grocery Code took effect in January 2026.',[CBEMP]],
+ cdc22:['Canadian Dairy Commission (federal agency)','The farm price of milk is set by formula from farmers’ costs. Supporters value stable supply and farm incomes; critics say shoppers pay more than in an open market.'],
+ tariff25:['Federal government','Meant to pressure Washington to drop its tariffs. Most were lifted on September 1, 2025, but shelf prices mostly stayed up.'],
+ tariffoff25:['Federal government','Lowered costs for importers; tariffs on U.S. steel, aluminum and autos stayed.'],
+ gsthol:['Federal government','Two months of relief, then the tax came back. The NDP wants it permanent for essentials; basic groceries already carried no GST.'],
+ pop23:['Federal government (immigration levels)','Newcomers filled jobs and paid taxes, but homes weren’t built fast enough to house them.'],
+ pop25:['Federal government (immigration levels)','Lower targets eased rents but slow population and job growth. The Rentals.ca and Urbanation report expects demand to pick up again by 2028.',[['CTV News: Asking rents fall to $2,008','https://www.ctvnews.ca/business/article/average-national-asking-rents-fall-to-2008-after-largest-drop-in-five-years-report/']]],
+ rate20:['Bank of Canada (independent of government)','Kept credit flowing in the pandemic; also helped fuel the 2021 housing boom.'],
+ rate23:['Bank of Canada (independent of government)','The Bank says inflation was back at its 2% target in 2024, but anyone renewing a mortgage paid much more.',[['Bank of Canada: Annual Report 2024','https://www.bankofcanada.ca/publications/annual-reports-quarterly-financial-reports/annual-report-2024/monetary-policy/']]],
+ rate25:['Bank of Canada (independent of government)','Cheaper new loans; people renewing 2020–21 mortgages still pay more.'],
+ ptax24:['City council (Toronto shown)','Pays for services and transit; Toronto’s mayor said the hike would restore some city services. Owners pay it directly, renters through rent.'],
+ sofa21:['Federal trade authorities','Shields Canadian furniture makers from imports judged to be unfairly priced; buyers pay more for those sofas.'],
+ fairhydro:['Ontario government (2017)','Lower bills right away, paid for partly by borrowing that costs more later.'],
+ dcpay:['Provincial utilities and regulators','Charging data centres more protects household rates; it may also change where data centres choose to build.'],
+ carbongas:['Federal government (2019–2025)','Meant to cut emissions. About 90% of the money went back to households as quarterly rebates, which don’t show up in prices.',[FIN]],
+ carbon19:['Federal government (2019–2025)','Meant to cut emissions. About 90% of the money went back to households as quarterly rebates, which don’t show up in prices.',[FIN]],
+ carbon24:['Federal government (2019–2025)','Meant to cut emissions. About 90% of the money went back to households as quarterly rebates, which don’t show up in prices.',[FIN]],
+ carbongas25:['Federal government (2025)','The quarterly rebates ended with it. Industrial carbon pricing and the Clean Fuel Regulations stayed; Conservatives want those gone too.',[['Conservative Party: Scrap hidden food taxes','https://www.conservative.ca/liberal-hidden-food-taxes-explained/']]],
+ carbon25:['Federal government (2025)','The quarterly rebates ended with it. Industrial carbon pricing and the Clean Fuel Regulations stayed; Conservatives want those gone too.',[['Conservative Party: Scrap hidden food taxes','https://www.conservative.ca/liberal-hidden-food-taxes-explained/']]],
+ provfuel22:['Provincial governments','Cheaper fuel at the pump; less provincial money for roads and services.'],
+ cleanfuel23:['Federal government (regulation)','Cuts fuel emissions. Ottawa’s own estimate, cited by the Parliamentary Budget Officer, is up to 17¢ a litre on gasoline by 2030, and the PBO found it costs lower-income households the most. Other parties said that analysis ignored the cost of climate change.',[['PBO: Distributional analysis of the Clean Fuel Regulations','https://www.pbo-dpb.ca/en/publications/RP-2324-004-S-distributional-analysis-clean-fuel-regulations-analyse-distributive-reglement-combustibles-propres'],['CBC: Budget watchdog on fuel regulations','https://amp.cbc.ca/lite/story/1.6848273']]],
+ excise26:['Federal government (2026)','About 10¢ a litre off for now; it costs federal revenue and comes back in two steps in 2027. Conservatives wanted the GST on fuel suspended too.',[['CTV News: Poilievre calls for suspending all federal fuel taxes','https://www.ctvnews.ca/politics/article/poilievre-calls-for-suspension-of-all-federal-fuel-taxes-for-rest-of-2026/']]],
+ care10:['Federal and provincial governments','Parents pay far less; taxpayers cover it, up to $30 billion over five years.'],
+ cell:['Federal government (ISED)','Prices fell a lot, but are still high compared with peer countries.'],
+ water:['City councils','Fixing pipes now costs more today but avoids breaks and bigger bills later.'],
+ fthb:['Federal government (2025)','Helps first-time buyers of new homes only. Conservatives would extend it to all buyers up to $1.3 million; Ontario opened its HST relief to all buyers for a year.']};
 /* rules that are not a single bill line: shown on the rules board, they open the Home panel */
 const EXTRA=[{k:'fthb',line:'house',d:'down',r:'Tax',y:'2025',t:'No GST on a first new home',x:'First-time buyers pay no GST on a new home up to $1 million, saving up to $50,000, with partial relief up to $1.5 million. It is a rebate to the buyer, so it lowers what they pay without changing the builder’s price.',s:[['Finance Canada: GST relief for first-time home buyers','https://www.canada.ca/en/department-finance/news/2025/05/gst-relief-for-first-time-home-buyers-on-new-homes-valued-up-to-15-million.html'],['Canada Revenue Agency: First-time home buyers’ GST/HST rebate','https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/first-time-home-buyers-gst-hst-rebate.html']]}];
 const LEAD={food:'Food has risen faster than prices overall. The jump came in 2022 and 2023, and none of it came back.',
@@ -1164,14 +1279,29 @@ const YRS=[[2000,'2000'],[2010,'2010'],[2019,'2019'],[2021,'2021'],[2025,'Last y
 let BY=2019,BT='home',BL=null;
 const NOW=B.nowLabel;
 const iv=(l,y)=>l.idx[y]??l.idx[l.y0];
-const thenV=(l,y)=>l.m19*iv(l,y)/l.idx[2019], nowV=l=>l.m19*l.now/l.idx[2019];
+/* grocery cart: priced at StatCan shelf averages, it feeds the Groceries line */
+const GL=B.lines.find(l=>l.id==='groc');
+const CART0={milk:12,eggs:3,bread:4,butter:1,beef:2,chicken:2,bananas:3,apples:2,potatoes:1,pasta:3,pb:1,coffee:2,soup:4,bacon:1};
+let CART=null;try{CART=JSON.parse(localStorage.getItem('ptc-cart'))}catch(e){}
+if(!CART||typeof CART!=='object'||Array.isArray(CART))CART={...CART0};
+const saveCart=()=>{try{localStorage.setItem('ptc-cart',JSON.stringify(CART))}catch(e){}};
+const NOCART=new Set(['gas','f6','f7']);
+const fcpi=y=>GL.idx[y];
+const pNow=p=>p.s[lastIdx(p.s)];
+const pAt=(p,y)=>{const v=ann(p.s,y);return v!=null?v:pNow(p)*fcpi(y)/GL.now};
+const isEst=(p,y)=>ann(p.s,y)==null;
+const cartSum=(c,f)=>Object.entries(c).reduce((t,[id,q])=>{const p=byId(id);return p&&q>0?t+q*f(p):t},0);
+const REST19=GL.m19-cartSum(CART0,p=>pAt(p,2019));
+const restAt=y=>REST19*fcpi(y)/fcpi(2019),restNow=()=>REST19*GL.now/fcpi(2019);
+const thenV=(l,y)=>l.id==='groc'?cartSum(CART,p=>pAt(p,y))+restAt(y):l.m19*iv(l,y)/l.idx[2019];
+const nowV=l=>l.id==='groc'?cartSum(CART,pNow)+restNow():l.m19*l.now/l.idx[2019];
 const cpiY=y=>B.cpi.idx[y], cpiChg=y=>B.cpi.now/cpiY(y)-1;
 const m0=v=>'$'+Math.round(v).toLocaleString('en-CA');
 const yl=y=>y===2025?'2025':String(y);
 const lines=k=>B.lines.filter(l=>l.sec===k);
 const tot=(arr,f)=>arr.reduce((s,l)=>s+f(l),0);
 const byL=id=>B.lines.find(l=>l.id===id);
-function drv(o){if(o.ev){const e=EV.find(x=>x.id===o.ev);if(!e)return null;return {...o,k:o.ev,y:e.m.slice(0,4),t:e.t,x:summ(e.d),s:e.s,cat:e.cat,shelf:o.hide?null:e.id}}return o}
+function drv(o){let r=o;if(o.ev){const e=EV.find(x=>x.id===o.ev);if(!e)return null;r={...o,k:o.ev,y:e.m.slice(0,4),t:e.t,x:summ(e.d),s:e.s,cat:e.cat,shelf:o.hide?null:e.id}}const T=TR[r.k];return T?{...r,who:T[0],tr:T[1],ts:T[2]||[]}:r}
 /* hero receipt */
 $('#bYr').innerHTML=YRS.map(([y,l])=>`<button class="pill" data-by="${y}" aria-pressed="${y===BY}">${l}</button>`).join('');
 let anim=null;
@@ -1185,7 +1315,8 @@ function renderHero(){
  const from=anim?anim.v:ta,t0=performance.now(),dur=matchMedia('(prefers-reduced-motion: reduce)').matches?0:700;cancelAnimationFrame(anim&&anim.f);anim={v:from};
  const step=t=>{const k=dur?Math.min(1,(t-t0)/dur):1,v=from+(tb-from)*(1-Math.pow(1-k,3));anim.v=v;$('#bNow').textContent=m0(v);if(k<1)anim.f=requestAnimationFrame(step)};anim.f=requestAnimationFrame(step);
  $('#bChg').innerHTML=`<span class="up">${pct(c)}</span> same month of living · all prices ${pct(cpiChg(BY))}`;
- $('#bFoot').innerHTML=`Same home, same food, same trips.<br>It costs <b>${m0(tb-ta)} more a month</b> than in ${yl(BY)}.`;
+ $('#bFoot').innerHTML=`Same home, same food, same trips.<br>It costs <b>${m0(tb-ta)} more a month</b> than in ${yl(BY)}.<br><button class="lnk2" data-sec="food" data-line="groc" data-cart="1">Groceries come from your cart: edit it ›</button>`;
+ $('#billChip').innerHTML=`<span class="bl">Your bill </span><b>${m0(tb)}</b><span class="bl">/mo</span> <span class="up">${pct(c)}</span>`;$('#billChip').title=`Typical household month vs ${yl(BY)}`;
  /* where the extra went */
  const ds=S.map(s=>({...s,d:s.b-s.a})).sort((a,b)=>b.d-a.d);
  const cheap=B.lines.map(l=>({l,d:nowV(l)-thenV(l,BY)})).filter(o=>o.d<-0.5).sort((a,b)=>a.d-b.d);
@@ -1196,8 +1327,8 @@ function renderHero(){
  renderBill();
 }
 $('#bYr').addEventListener('click',e=>{const b=e.target.closest('[data-by]');if(b){BY=+b.dataset.by;renderHero()}});
-function goSec(k,line){BT=k;BL=line||null;renderBill();$('#bill').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
-['#bRows','#bWhere'].forEach(s=>$(s).addEventListener('click',e=>{const b=e.target.closest('[data-sec]');if(b)goSec(b.dataset.sec,b.dataset.line)}));
+function goSec(k,line,tgt){BT=k;BL=line||null;renderBill();goTo(tgt||'bill')}
+['#bRows','#bWhere','#bFoot'].forEach(s=>$(s).addEventListener('click',e=>{const b=e.target.closest('[data-sec]');if(!b)return;goSec(b.dataset.sec,b.dataset.line,b.dataset.cart?'bInside':null)}));
 /* tabs */
 function renderTabs(){
  $('#bTabs').innerHTML=SEC.map(([k,n,short])=>{const ls=lines(k),a=tot(ls,l=>thenV(l,BY)),b=tot(ls,nowV);
@@ -1215,7 +1346,8 @@ function renderBill(){
 }
 $('#bLines').addEventListener('click',e=>{const b=e.target.closest('[data-line]');if(b){BL=b.dataset.line;renderBill();if(innerWidth<900)$('#bStory').scrollIntoView({behavior:'smooth',block:'start'})}});
 const GROUP=[['up','▲','Pushed it up'],['down','▼','Held it down'],['both','↕','Cut both ways']];
-const drvHTML=o=>`<div class="drv d-${o.d}"><div class="meta">${esc(o.y)}${o.r?` · <span class="rtag">Rule: ${esc(o.r)}</span>`:o.cat?' · '+esc(o.cat):''}</div><h4>${esc(o.t)}</h4><p>${esc(o.x)}</p><div class="srcs">Sources: ${o.s.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' · ')}</div>${o.shelf?`<button class="lnk" data-lens="${o.shelf}">See what it did to shelf prices ↓</button>`:''}</div>`;
+const srcL=a=>a.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' · ');
+const drvHTML=o=>`<div class="drv d-${o.d}"><div class="meta">${esc(o.y)}${o.r?` · <span class="rtag">Rule: ${esc(o.r)}</span>`:o.cat?' · '+esc(o.cat):''}</div><h4>${esc(o.t)}</h4><p>${esc(o.x)}</p>${o.who?`<p class="trd"><b>Who decided:</b> ${esc(o.who)}. <b>Trade-off:</b> ${esc(o.tr)}</p>`:''}<div class="srcs">Sources: ${srcL([...o.s,...(o.ts||[])])}</div>${o.shelf?`<button class="lnk" data-lens="${o.shelf}">See what it did to shelf prices ↓</button>`:''}</div>`;
 function renderStory(){
  const l=byL(BL),ta=thenV(l,BY),tb=nowV(l),c=tb/ta-1,cc=cpiChg(BY);
  const dd=(DRV[l.id]||[]).map(drv).filter(Boolean);
@@ -1224,7 +1356,7 @@ function renderStory(){
  drawLine(l);
  $('#bDrv').innerHTML=dd.length?GROUP.map(([d,ar,h])=>{const g=dd.filter(o=>o.d===d);return g.length?`<div class="dg g-${d}"><h4><span aria-hidden="true">${ar}</span> ${h}</h4>${g.map(drvHTML).join('')}</div>`:''}).join(''):'<p class="mute">No single documented event explains this line.</p>';
 }
-$('#bDrv').addEventListener('click',e=>{const b=e.target.closest('[data-lens]');if(b){L=b.dataset.lens;renderLens();$('#tariffs').scrollIntoView({behavior:'smooth'})}});
+$('#bDrv').addEventListener('click',e=>{const b=e.target.closest('[data-lens]');if(b){L=b.dataset.lens;renderLens();goTo('tariffs')}});
 function drawLine(l){
  const svg=$('#bChart');svg.innerHTML='';const W=svg.clientWidth,H=+svg.getAttribute('height'),Lm=44,R=92,T=12,Bm=H-24;if(!W)return;
  const yrs=Object.keys(l.idx).map(Number).filter(y=>y>=2000).sort((a,b)=>a-b),y0=yrs[0],base=iv(l,BY),cb=cpiY(Math.max(BY,y0));
@@ -1256,11 +1388,21 @@ const H=B.house,hv=(k,y)=>H[k].idx[y],hc=(k,y)=>H[k].now/hv(k,y)-1;
 function renderInside(){
  const box=$('#bInside');
  if(BT==='food'){
-  const RC=['milk','bread','eggs','butter','beef','chicken','bananas','apples','potatoes','pasta','pb','coffee'],iNow=(2026-2000)*12+9;
-  const rows=RC.map(id=>D.products.find(p=>p.id===id)).map(p=>({p,a:ann(p.s,BY),b:p.s[iNow]}));const ta=tot(rows,r=>r.a),tb=tot(rows,r=>r.b);
-  box.innerHTML=`<h3>What’s in the bag</h3><p class="mute" style="font-size:15px;margin:4px 0 12px">One of each, at the Canadian average shelf price: ${yl(BY)} vs October 2026. Tap an item for its full history and the events behind it.</p>
-  <div class="paper bag">${rows.map(r=>`<button class="rr" data-id="${r.p.id}"><span>${esc(r.p.name.toUpperCase())} <span class="t">${esc(r.p.size)}</span></span><span class="t">${money(r.a)}</span><span>${money(r.b)}</span></button>`).join('')}<div class="rtot"><span>TOTAL</span><span>${money(ta)}</span><b>${money(tb)}</b></div><div class="rchg"><span class="${tb>=ta?'up':'dn'}">${pct(tb/ta-1)}</span> for the same bag</div></div>
-  <p style="margin-top:12px"><a href="#all">See all 113 prices ↓</a> · <a href="#why">Why each one moved ↓</a></p>`;
+  const rows=Object.entries(CART).filter(([id,q])=>q>0&&byId(id)).map(([id,q])=>{const p=byId(id);return {p,q,a:pAt(p,BY),b:pNow(p),e:isEst(p,BY)}});
+  const ca=tot(rows,r=>r.q*r.a),cb=tot(rows,r=>r.q*r.b),ra=restAt(BY),rb=restNow(),gl=byL('groc');
+  const opts=XR.filter(p=>!NOCART.has(p.id)).slice().sort((a,b)=>a.cat.localeCompare(b.cat)||a.name.localeCompare(b.name));
+  const grp={};opts.forEach(p=>{(grp[p.cat]=grp[p.cat]||[]).push(p)});
+  box.innerHTML=`<div class="cartgrid"><div><h3>Your monthly grocery cart</h3><p class="mute" style="font-size:15px;margin:4px 0 12px">This cart <b>is</b> the Groceries line on your bill. Change a quantity and watch the bill at the top change. Prices are StatCan’s average shelf prices: ${yl(BY)} vs October 2026.</p>
+  <div class="paper cart">${rows.map(r=>`<div class="cr"><button class="crn" data-id="${r.p.id}"><span>${esc(r.p.name)}</span><small>${esc(r.p.size)}</small></button><span class="qty"><button class="qb" data-q="-1" data-cid="${r.p.id}" aria-label="One less ${esc(r.p.name)}">−</button><b>${r.q}</b><button class="qb" data-q="1" data-cid="${r.p.id}" aria-label="One more ${esc(r.p.name)}">+</button></span><span class="t">${money(r.a)}${r.e?'*':''} → ${money(r.b)}</span><span class="crt">${money(r.q*r.b)}</span></div>`).join('')||'<p class="mute">Your cart is empty.</p>'}
+  <div class="rtot"><span>CART</span><span>${money(ca)}</span><b>${money(cb)}</b></div></div>
+  <div class="addrow"><label class="ctl">Add an item <select id="cartAdd"><option value="">Choose one of ${opts.length}…</option>${Object.keys(grp).map(c=>`<optgroup label="${esc(c)}">${grp[c].map(p=>`<option value="${p.id}">${esc(p.name)} (${esc(p.size)})</option>`).join('')}</optgroup>`).join('')}</select></label><button class="pill" id="cartReset">Reset to a typical cart</button></div>
+  ${rows.some(r=>r.e)?`<p class="note">* No StatCan average for that item in ${yl(BY)}; estimated from today’s price and the food price index.</p>`:''}</div>
+  <div><h3>How it adds up</h3><div class="sumbox">
+   <div class="wb2"><span>Your cart</span><span class="t">${m0(ca)}</span><b>${m0(cb)}</b></div>
+   <div class="wb2"><span>Everything else you buy at the grocery store<small>moves with StatCan’s food price index</small></span><span class="t">${m0(ra)}</span><b>${m0(rb)}</b></div>
+   <div class="wb2 tt"><span>Groceries line on your bill</span><span class="t">${m0(ca+ra)}</span><b>${m0(cb+rb)}</b></div>
+   <p class="note">The rest is what an average household spent on food from stores in 2019 ($${Math.round(GL.m19)} a month) minus the typical cart. Your cart replaces the typical one.</p>
+   <p style="margin-top:10px"><a href="#all">Look up all 113 prices ↓</a> · <a href="#why">Why each one moved ↓</a></p></div></div></div>`;
  }else if(BT==='home'){
   const yH=Math.max(BY,2000),c1=hc('N2',yH),c2=hc('N3',yH),c0=hc('N1',yH),mx=Math.max(Math.abs(c1),Math.abs(c2),Math.abs(c0));
   const hb=(n,s,c)=>`<div class="hb"><span class="wl">${n}<small>${s}</small></span><span class="wt"><i style="width:${(Math.abs(c)/mx*100).toFixed(1)}%;background:var(--${c>=0?'up':'down'})"></i></span><span class="wv ${c>=0?'up':'dn'}">${pct(c)}</span></div>`;
@@ -1282,19 +1424,79 @@ function renderInside(){
   <div class="stats" style="margin-top:0;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${['care','phone','car','cins'].map(t).join('')}</div>`;
  }
 }
-$('#bInside').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)openItem(b.dataset.id)});
+function setQ(id,d){CART[id]=Math.max(0,(CART[id]||0)+d);if(!CART[id])delete CART[id];saveCart();renderHero();renderFraud()}
+$('#bInside').addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(q){const id=q.dataset.cid,d=+q.dataset.q;setQ(id,d);const n=$(`#bInside [data-cid="${id}"][data-q="${d}"]`)||$('#cartAdd');n&&n.focus();return}
+ if(e.target.closest('#cartReset')){CART={...CART0};saveCart();renderHero();renderFraud();$('#cartReset').focus();return}
+ const b=e.target.closest('[data-id]');if(b)openItem(b.dataset.id)});
+$('#bInside').addEventListener('change',e=>{if(e.target.id==='cartAdd'&&e.target.value){setQ(e.target.value,1);$('#cartAdd')&&$('#cartAdd').focus()}});
+window.__onItem=p=>{const box=$('#dCart');if(!box)return;if(!p||NOCART.has(p.id)){box.innerHTML='';return}const q=CART[p.id]||0;box.dataset.id=p.id;
+ box.innerHTML=`<span>In your monthly grocery cart</span><span class="qty"><button class="qb" data-dq="-1" aria-label="One less">−</button><b>${q}</b><button class="qb" data-dq="1" aria-label="One more">+</button></span><span class="mute">${q?'It’s in the Groceries line of your bill.':'Add it to put it on your bill.'}</span>`};
+$('#dCart')&&$('#dCart').addEventListener('click',e=>{const b=e.target.closest('[data-dq]');if(!b)return;const id=$('#dCart').dataset.id;setQ(id,+b.dataset.dq);window.__onItem(byId(id));$(`#dCart [data-dq="${b.dataset.dq}"]`).focus()});
 /* rules board: every government decision behind a line, sorted by direction */
 const RB=new Map();
 B.lines.forEach(l=>(DRV[l.id]||[]).forEach(o0=>{if(!o0.r)return;const o=drv(o0);if(!o)return;const k=o.k;if(!RB.has(k))RB.set(k,{...o,lines:[]});RB.get(k).lines.push(l)}));
-EXTRA.forEach(o=>RB.set(o.k,{...o,lines:[{id:'house',name:'Buying a new home',sec:'home'}]}));
+EXTRA.forEach(o=>RB.set(o.k,{...drv(o),lines:[{id:'house',name:'Buying a new home',sec:'home'}]}));
 const RCOL=[['down','▼','Brought prices down'],['up','▲','Pushed prices up'],['both','↕','Cut both ways']];
+const lineBtn=l=>`<button class="lchip" data-sec="${l.sec}" data-line="${l.id==='house'?'':l.id}">${esc(l.name)} on your bill ↑</button>`;
 $('#bRules').innerHTML=RCOL.map(([d,ar,h])=>{const g=[...RB.values()].filter(o=>o.d===d).sort((a,b)=>a.y.localeCompare(b.y));
- return `<div class="rcol g-${d}"><h4><span aria-hidden="true">${ar}</span> ${h} <small>${g.length}</small></h4>${g.map(o=>`<button class="rcard" data-sec="${o.lines[0].sec}" data-line="${o.lines[0].id==='house'?'':o.lines[0].id}" data-k="${o.k}"><span class="meta">${esc(o.y)} · ${esc(o.r)}</span><b>${esc(o.t)}</b><span class="lc">${o.lines.map(l=>esc(l.name)).join(' · ')}</span></button>`).join('')}</div>`}).join('');
-$('#bRules').addEventListener('click',e=>{const b=e.target.closest('.rcard');if(!b)return;BT=b.dataset.sec;BL=b.dataset.line||null;renderBill();
- const tgt=b.dataset.line?$('#bStory'):$('#bInside');tgt.scrollIntoView({behavior:'smooth',block:'start'});
- const c=[...$$('#bDrv .drv,#bInside .drv')].find(x=>x.querySelector('h4')&&x.querySelector('h4').textContent===b.querySelector('b').textContent);if(c){c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1600)}});
+ return `<div class="rcol g-${d}"><h4><span aria-hidden="true">${ar}</span> ${h} <small>${g.length}</small></h4>${g.map(o=>`<div class="rcard" data-k="${o.k}"><button class="rhead" aria-expanded="false"><span class="meta">${esc(o.y)} · ${esc(o.who||o.r)}</span><b>${esc(o.t)}</b><span class="lc">${o.lines.map(l=>esc(l.name)).join(' · ')}</span></button><div class="rdet" hidden><p>${esc(o.x)}</p>${o.tr?`<p class="trd"><b>Trade-off:</b> ${esc(o.tr)}</p>`:''}<div class="srcs">Sources: ${srcL([...o.s,...(o.ts||[])])}</div><div class="lchips">${o.lines.map(lineBtn).join('')}</div></div></div>`).join('')}</div>`}).join('');
+$('#bRules').addEventListener('click',e=>{const lc=e.target.closest('.lchip');if(lc){goSec(lc.dataset.sec,lc.dataset.line||null,lc.dataset.line?'bStory':'bInside');return}
+ const h=e.target.closest('.rhead');if(!h)return;const d=h.nextElementSibling,op=h.getAttribute('aria-expanded')!=='true';h.setAttribute('aria-expanded',op);d.hidden=!op});
 $('#rbCount').textContent=RB.size;
-renderHero();
+
+/* proposals: what is on the table, from every side */
+const ST={law:'In force',pass:'Passed',consult:'Being drafted',prop:'Proposed',pledge:'Pledge',no:'Rejected or not adopted'};
+const TY={price:'Cuts a price',money:'Gives money back',rules:'Changes market rules',fraud:'Fights fraud'};
+const WHO=[['all','Everyone'],['fed','Federal government'],['opp','Opposition parties'],['prov','Provinces'],['reg','Watchdogs & industry']];
+const SECF=[['all','Any part of the bill'],['food','Groceries'],['home','Home'],['energy','Energy'],['move','Getting around'],['fraud','Fraud']];
+const PR=[
+ {g:'fed',who:'Federal government (Liberal)',st:'pass',sl:'Passed Parliament; awaiting royal assent (Dec 8, 2026)',ty:'money',sec:['food','home'],t:'Bill C-42: a 50% bigger grocery benefit',x:'Raises the Canada Groceries and Essentials Benefit by 50% for 2026–27, paid in early 2027: up to $339 for a single person and $679 for a couple with two children, $4.1 billion in all. It also extends the ban on foreign buyers of existing homes to 2029.',eff:'Doesn’t lower prices. It gives lower- and modest-income households money to pay them.',pro:'Ottawa says it reaches over 12 million people and lifts 120,000 out of poverty in 2027.',con:'Conservatives say it continues spending that drove costs up; the NDP calls it too small and too late; the Bloc supports it but says one-time cheques don’t fix food insecurity.',s:[['Finance Canada: Plan to ease grocery costs','https://www.canada.ca/en/department-finance/news/2026/11/government-of-canada-tables-plan-to-ease-grocery-costs-support-homeownership-and-encourage-new-home-construction.html'],['openparliament.ca: Bill C-42','https://openparliament.ca/bills/45-1/C-42/']]},
+ {g:'fed',who:'Federal government',st:'consult',sl:'Consultation; first bank rules drafted (2026)',ty:'fraud',sec:['fraud'],t:'National Anti-Fraud Strategy',x:'Would require banks, phone companies and online platforms to prevent, detect and disrupt scams, alongside a new Financial Crimes Agency.',eff:'Aims to cut scam losses: $704 million reported in 2025, with only 5% to 10% of frauds reported.',pro:'Ottawa calls it Canada’s first whole-of-government fraud strategy.',con:'The Commons finance committee voted down amendments that would have made banks repay fraud victims unless the customer was grossly negligent.',s:[['Finance Canada: Anti-Fraud Strategy consultation','https://www.canada.ca/en/department-finance/news/2026/03/government-of-canada-launches-consultations-on-first-ever-national-anti-fraud-strategy.html'],['Money.ca: Banks, fraud and Budget 2026','https://money.ca/news/canada-big-6-banks-fraud-protection-ottawa-budget-2026'],['Competition Bureau: $704 million lost in 2025','https://www.canada.ca/en/competition-bureau/news/2026/03/fraud-prevention-month-to-bring-hidden-crime-into-the-spotlight.html']]},
+ {g:'fed',who:'Federal government',st:'prop',sl:'Budget 2026 proposal',ty:'price',sec:['energy','home'],t:'A million home energy retrofits',x:'Budget 2026 proposes support for 1 million energy-efficient home retrofits to cut monthly energy bills, plus mortgage-insurance changes for “missing middle” housing.',eff:'Lowers energy use in homes that get retrofitted; doesn’t change the price of power or gas.',s:[['Finance Canada: Budget 2026','https://www.canada.ca/en/department-finance/news/2026/11/government-of-canada-releases-budget-2026-masters-of-our-destiny.html']]},
+ {g:'fed',who:'Liberal MP (private member’s bill)',st:'prop',sl:'In committee since April 2026',ty:'rules',sec:['food'],t:'Bill C-226: clearer grocery prices',x:'Would set a national framework for food price transparency, such as unit prices that make products easy to compare.',eff:'Doesn’t set prices; helps shoppers compare them.',pro:'The sponsor says shoppers can’t make good choices if they can’t compare prices.',con:'Conservatives say it adds bureaucracy and costs that get passed on; the Bloc says Quebec already has these rules.',s:[['openparliament.ca: Bill C-226','https://openparliament.ca/bills/45-1/C-226/?page=2']]},
+ {g:'opp',who:'Conservative Party',st:'no',sl:'Commons motion, not adopted',ty:'price',sec:['food','energy'],t:'Scrap the “hidden food taxes”',x:'Remove the industrial carbon price on farm inputs and food processors, the Clean Fuel Regulations and federal packaging rules.',eff:'The fuel rules could add up to 17¢ a litre to gasoline by 2030 (Ottawa’s estimate, cited by the PBO). The food-price effect of industrial carbon pricing is disputed.',pro:'Conservatives say these costs are baked into every step from farm to shelf.',con:'The Canadian Climate Institute estimates industrial carbon pricing adds at most about 0.1% to food prices; the government calls the food-tax claim imaginary.',s:[['Conservative Party: Hidden food taxes explained','https://www.conservative.ca/liberal-hidden-food-taxes-explained/'],['PBO: Clean Fuel Regulations','https://www.pbo-dpb.ca/en/publications/RP-2324-004-S-distributional-analysis-clean-fuel-regulations-analyse-distributive-reglement-combustibles-propres'],['Canadian Climate Institute: Industrial carbon pricing and groceries','https://climateinstitute.ca/?p=36419']]},
+ {g:'opp',who:'Conservative Party',st:'no',sl:'Proposed 2026; Ottawa paused only the excise tax',ty:'price',sec:['energy'],t:'No federal tax on gas and diesel',x:'Suspend the excise tax and the GST on fuel for the rest of 2026, and end the Clean Fuel Regulations for good.',eff:'About 25¢ a litre off, by the party’s estimate.',pro:'Conservatives say cheaper diesel would also lower the cost of trucking food.',con:'The government paused only the excise tax, about 10¢ a litre, and it returns in 2027; the other taxes fund federal programs.',s:[['CTV News: Poilievre calls for suspending all federal fuel taxes','https://www.ctvnews.ca/politics/article/poilievre-calls-for-suspension-of-all-federal-fuel-taxes-for-rest-of-2026/']]},
+ {g:'opp',who:'Conservative Party',st:'pledge',sl:'Pledge',ty:'price',sec:['home'],t:'No GST on any new home under $1.3 million',x:'Extend the GST break from first-time buyers to all buyers, up to $1.3 million, and drop GST on new rental construction.',eff:'Up to $65,000 off a new home, the party says.',pro:'The party says it would lead to about 36,000 more homes a year.',con:'Ottawa’s version covers first-time buyers up to $1 million (up to $50,000). As with any sales-tax cut, how much reaches buyers depends on builders’ prices.',s:[['Conservative Party: Axe GST on new homes under $1.3 million','https://www.conservative.ca/poilievre-to-axe-gst-on-new-homes-under-1-3-million/'],['Finance Canada: GST relief for first-time buyers','https://www.canada.ca/en/department-finance/news/2025/05/gst-relief-for-first-time-home-buyers-on-new-homes-valued-up-to-15-million.html']]},
+ {g:'opp',who:'NDP (federal)',st:'pledge',sl:'Pledge',ty:'price',sec:['food'],t:'Take GST off daily essentials for good',x:'Make the 2024–25 GST holiday permanent for everyday essentials.',eff:'The NDP points to grocery inflation picking up after the tax break ended in February 2025.',con:'Basic groceries such as produce, milk, meat and eggs already carry no GST; the holiday mostly covered prepared food, snacks and restaurant meals.',s:[['NDP: Scrapping GST works to drive down prices','https://www.ndp.ca/news/grocery-price-surge-shows-scrapping-gst-works-drive-down-prices'],['Global News: What the tax holiday covers','https://globalnews.ca/news/10914571/canada-tax-holiday-begins/amp/']]},
+ {g:'prov',who:'Ontario NDP',st:'no',sl:'Defeated May 27, 2026 (39–68)',ty:'price',sec:['food'],t:'Ontario Bill 113: no HST on any food',x:'Remove the HST from all food and non-alcoholic drinks, and ban grocers’ lease deals that block competitors.',eff:'Mostly affects prepared and taxable foods, since basic groceries are already untaxed.',pro:'The NDP says a cooked chicken shouldn’t be taxed when a raw one isn’t.',con:'The governing Progressive Conservatives voted it down.',s:[['Legislative Assembly of Ontario: Bill 113','https://www.ola.org/en/legislative-business/bills/parliament-44/session-1/bill-113'],['Legislative Assembly of Ontario: Second-reading vote','https://www.ola.org/en/legislative-business/votes-search/parliament-44/session-1/bill-113-fair-prices-tax-free-groceries-act-2026-vote-second-reading']]},
+ {g:'prov',who:'BC NDP',st:'no',sl:'Not adopted: the party lost the Oct 2026 election',ty:'price',sec:['food','energy'],t:'B.C. “price guard” on staples and gas',x:'Cap big grocers’ margins on milk, eggs, butter, cheese and poultry, and have the utilities regulator set a weekly maximum price at the pump.',eff:'Up to $700 a year on groceries for a family, the party said.',con:'The Retail Council of Canada said it ignores the real cost drivers: transport, energy, labour and regulation.',s:[['Daily Hive: Eby’s grocery plan','https://dailyhive.com/vancouver/david-eby-grocery-prices-bc'],['CFJC / Canadian Press: Retail Council response','https://cfjctoday.com/?p=1126366'],['BNN Bloomberg: B.C. Conservatives win majority','https://www.bnnbloomberg.ca/business/politics/2026/10/25/bc-conservatives-win-majority-government-ctv-news-declares/']]},
+ {g:'prov',who:'Ontario government (PC)',st:'law',sl:'In force since July 1, 2026',ty:'price',sec:['move'],t:'Ontario: pick-your-own accident benefits',x:'Nine accident benefits that were built into every auto policy became optional; medical, rehab and attendant care stay mandatory.',eff:'Declining all optional benefits may save about $75 to $100 a year, one brokerage estimates.',pro:'The province says people with workplace or disability coverage shouldn’t pay twice.',con:'Critics warn that drivers who opt out could be underinsured after a crash.',s:[['BNN Bloomberg: What you need to know','https://www.bnnbloomberg.ca/business/economics/2026/06/30/new-ontario-rules-for-auto-insurance-are-set-to-kick-in-heres-what-you-need-to-know/'],['Allstate: Changes coming to Ontario auto insurance','https://www.allstate.ca/resources/on-the-road/big-changes-coming-to-auto-insurance-in-ontario'],['Global News: Critics worry about underinsurance','https://globalnews.ca/news/11580681/ontario-new-insurance-changes-auto']]},
+ {g:'prov',who:'Ontario and federal governments',st:'law',sl:'Law; temporary, one year',ty:'price',sec:['home'],t:'Ontario: up to $130,000 off a new home',x:'For one year, all buyers, not only first-timers, get the full 13% HST back on new homes up to $1 million, with partial relief up to $1.85 million.',eff:'Up to $130,000 per home.',pro:'Ontario says tariffs and uncertainty were slowing home building.',con:'In debate, the opposition cited an early look finding 78% of new-home prices the same or higher once the rebate came in.',s:[['Ontario: HST relief on new homes','https://www.ontario.ca/page/housing-innovation'],['Osler: Ontario’s new HST rebate','https://www.osler.com/en/insights/updates/ontarios-new-hst-rebate-key-details/'],['Ontario Hansard, May 7, 2026','https://www.ola.org/en/legislative-business/house-documents/parliament-44/session-1/2026-05-07/hansard']]},
+ {g:'reg',who:'Grocery industry, backed by governments',st:'law',sl:'In force since Jan 1, 2026',ty:'rules',sec:['food'],t:'Grocery Code of Conduct',x:'Sets rules for how grocers treat their suppliers, with an adjudicator who can name companies that break them. All five big grocers signed on.',eff:'Not designed to cut shelf prices directly; an agri-food economist warns not to expect instant drops.',pro:'Supporters expect fairer, steadier supply deals; it received 14 complaints in its first year.',con:'It is voluntary, and suppliers say they hesitate to complain for fear of losing business.',s:[['Agriculture Canada: Question Period note','https://search.open.canada.ca/qpnotes/record/aafc-aac%2CAAFC-2026-QP-00011'],['University of Guelph: Don’t expect instant price drops','https://www.uoguelph.ca/news/archive/2026/01/dont-expect-instant-price-drops-from-canadas-grocery-code-of-conduct-opinion/'],['CTV News: Suppliers hesitant to raise concerns','https://www.ctvnews.ca/canada/article/retailers-suppliers-hesitant-to-raise-concerns-grocery-code-report-finds']]},
+ {g:'reg',who:'Competition Bureau',st:'law',sl:'Agreement with Empire (Sept 2026); probes continue',ty:'rules',sec:['food'],t:'Ending grocery “property controls”',x:'Grocers used land and lease rules to stop rivals from opening nearby. Loblaw and Walmart pledged to drop them, and Sobeys’ parent Empire signed a binding agreement in September 2026.',eff:'More room for new competitors over time; no immediate price effect.',pro:'The Bureau says weak competition means higher prices, lower quality and less choice.',s:[CBEMP,['Competition Bureau: Investigation into Sobeys’ property controls','https://www.canada.ca/en/competition-bureau/news/2026/06/competition-bureau-advances-investigation-into-sobeys-use-of-property-controls-across-canada.html']]}];
+let PF={g:'all',sec:'all'};
+function renderProps(){
+ const L=PR.filter(o=>(PF.g==='all'||o.g===PF.g)&&(PF.sec==='all'||o.sec.includes(PF.sec)));
+ const cnt=k=>PR.filter(o=>o.st===k).length;
+ $('#propBox').innerHTML=`<p class="mute" style="max-width:48em;margin-top:0">${PR.length} measures: ${cnt('law')} in force, ${cnt('pass')} passed, ${cnt('prop')+cnt('consult')} under way, ${cnt('pledge')} pledges, ${cnt('no')} rejected or not adopted. Most don’t change prices at all: some hand money back, some change the rules of the market. The label on each card says which.</p>
+ <div class="pfil"><div class="seg" role="group" aria-label="Who proposed it">${WHO.map(([k,l])=>`<button class="pill" data-pg="${k}" aria-pressed="${PF.g===k}">${l}</button>`).join('')}</div>
+ <div class="seg" role="group" aria-label="Part of the bill">${SECF.map(([k,l])=>`<button class="pill" data-ps="${k}" aria-pressed="${PF.sec===k}">${l}</button>`).join('')}</div></div>
+ <div class="pgrid">${L.map(o=>`<article class="pcard st-${o.st}"><div class="pbad"><span class="ty ty-${o.ty}">${TY[o.ty]}</span><span class="stp">${ST[o.st]}</span></div><h4>${esc(o.t)}</h4><div class="meta">${esc(o.who)} · ${esc(o.sl)}</div><p>${esc(o.x)}</p><p class="eff"><b>On your bill:</b> ${esc(o.eff)}</p>${o.pro||o.con?`<div class="pc">${o.pro?`<div><b>Supporters say</b>${esc(o.pro)}</div>`:''}${o.con?`<div><b>Critics say</b>${esc(o.con)}</div>`:''}</div>`:''}<div class="lchips">${o.sec.filter(k=>k!=='fraud').map(k=>`<button class="lchip" data-sec="${k}">${esc(SEC.find(z=>z[0]===k)[2])} on your bill ↑</button>`).join('')}${o.sec.includes('fraud')?'<button class="lchip" data-goto="fraud">Fraud and theft ↑</button>':''}</div><div class="srcs">Sources: ${srcL(o.s)}</div></article>`).join('')||'<p class="mute">Nothing matches both filters.</p>'}</div>`;
+}
+$('#propBox').addEventListener('click',e=>{const g=e.target.closest('[data-pg]'),c=e.target.closest('[data-ps]'),lc=e.target.closest('.lchip');
+ if(g){PF.g=g.dataset.pg;renderProps();$(`#propBox [data-pg="${PF.g}"]`).focus()}else if(c){PF.sec=c.dataset.ps;renderProps();$(`#propBox [data-ps="${PF.sec}"]`).focus()}
+ else if(lc){if(lc.dataset.goto)goTo(lc.dataset.goto);else goSec(lc.dataset.sec,null)}});
+renderProps();
+
+/* fraud and theft hidden in prices */
+function renderFraud(){
+ const g=nowV(byL('groc'));
+ const bars=[['Grocery store theft','groc','food',g*0.018,`1.8% of your Groceries line (${m0(g)}), if all of it were passed on`],['Auto insurance fraud (Ontario)','cins','move',236/12,'up to $236 a policy a year (2010 estimate)'],['Car theft (Ontario)','cins','move',130/12,'about $130 a year on the average premium']];
+ const mx=Math.max(...bars.map(b=>b[3]));
+ $('#fraudBox').innerHTML=`<h3 style="font-size:24px">The fraud and theft you pay for without seeing it</h3>
+ <p class="mute" style="max-width:46em;margin-top:6px">Fraud never shows up as a line on a receipt. It hides inside insurance premiums and store prices. These are rough industry and police estimates, from different years, so treat them as orders of magnitude.</p>
+ <div class="fgrid">
+  <div class="card"><b class="fbig">$1B+</b><span>a year added to Canadian insurance premiums by fraud: staged crashes, padded claims, fake injuries.</span><div class="srcs"><a href="https://www.ibc.ca/news-insights/news/ibc-spot-these-five-common-insurance-fraud-scams" target="_blank" rel="noopener">Insurance Bureau of Canada</a></div><button class="lchip" data-sec="move" data-line="cins">Car insurance on your bill ↑</button></div>
+  <div class="card"><b class="fbig">$130</b><span>a year that car theft adds to the average Ontario auto premium; Ontario theft claims rose 524% from 2018 to 2023.</span><div class="srcs"><a href="https://www.ibc.ca/news-insights/in-focus/top-five-reasons-auto-insurance-premiums-have-increased" target="_blank" rel="noopener">IBC</a> · <a href="https://globalnews.ca/news/10500497/auto-theft-ibc-insurance-claims/amp" target="_blank" rel="noopener">Global News</a></div><button class="lchip" data-sec="move" data-line="cins">Car insurance on your bill ↑</button></div>
+  <div class="card"><b class="fbig">~$10B</b><span>a year lost to theft by Canada’s grocery stores, the Retail Council says; across retail, theft is about 1.8% of revenue, and stores say it ends up in prices.</span><div class="srcs"><a href="https://vancouverisland.ctvnews.ca/canada/article/grocery-sector-thefts-nearing-10-b-annually-retail-council-of-canada/" target="_blank" rel="noopener">CTV News</a> · <a href="https://guelph.ctvnews.ca/business/article/widespread-theft-costing-canadas-retail-industry-dearly-experts" target="_blank" rel="noopener">CTV News: 1.8% of revenue</a></div><button class="lchip" data-sec="food" data-line="groc">Groceries on your bill ↑</button></div>
+  <div class="card"><b class="fbig">$704M</b><span>reported lost to scams in 2025, a record. Only 5% to 10% of fraud is reported, so the real total is far higher. These losses hit victims directly rather than prices.</span><div class="srcs"><a href="https://www.canada.ca/en/competition-bureau/news/2026/03/fraud-prevention-month-to-bring-hidden-crime-into-the-spotlight.html" target="_blank" rel="noopener">Competition Bureau / Canadian Anti-Fraud Centre</a></div><button class="lchip" data-goto="proposed">What’s proposed ↓</button></div>
+ </div>
+ <div class="card" style="margin-top:16px"><h4 style="font-weight:500;font-size:18px;margin:0 0 4px">What it could add to a month on your bill</h4><p class="mute" style="font-size:14.5px;margin:0 0 8px">Upper-bound estimates for an Ontario household with one car, if every cost were passed on. Your groceries figure follows your cart.</p>
+ ${bars.map(([n,l,sc,v,how])=>`<button class="wb" data-sec="${sc}" data-line="${l}"><span class="wl">${n}<small style="display:block;color:var(--mute);font-size:12.5px">${how}</small></span><span class="wt"><i style="width:${(v/mx*100).toFixed(1)}%;background:var(--up)"></i></span><span class="wv up">up to ${m0(v)}</span></button>`).join('')}</div>`;
+}
+$('#fraudBox').addEventListener('click',e=>{const b=e.target.closest('[data-sec],[data-goto]');if(!b)return;if(b.dataset.goto)goTo(b.dataset.goto);else goSec(b.dataset.sec,b.dataset.line)});
+renderHero();renderFraud();
+if(location.hash){const id=location.hash.slice(1);if(document.getElementById(id))setTimeout(()=>goTo(id),60)}
 }
 
 }

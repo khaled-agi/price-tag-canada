@@ -28,12 +28,20 @@ svg text{font-family:Newsreader,Georgia,serif;fill:var(--mute);font-size:13px}
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
 header .wrap{display:flex;align-items:center;gap:18px;min-height:60px;flex-wrap:wrap}
 .brand{display:flex;gap:8px;align-items:center;font-size:17px;letter-spacing:.12em;text-decoration:none;white-space:nowrap}
-nav.scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}nav a{flex:none;text-decoration:none;font-size:15px;padding:6px 12px;border:1px solid var(--rule);border-radius:999px;background:var(--panel)}
-@media(max-width:600px){nav.scroll{flex-basis:100%;padding-bottom:10px}}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}nav a{flex:none;text-decoration:none;font-size:15px;padding:6px 12px;border:1px solid var(--rule);border-radius:999px;background:var(--panel)}nav a b{font-weight:600;color:var(--up);margin-right:2px}
+.billchip{margin-left:auto;flex:none;text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999px;background:var(--chip);color:var(--chipink);white-space:nowrap;font-variant-numeric:tabular-nums}.billchip .up{color:light-dark(#ffb39f,#b5452e)}
+.cn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--up);color:#fff;font-size:13px;margin-right:6px;vertical-align:1px}
+.subtabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:22px 0 18px}
+.subtabs button{border:1px solid var(--rule);background:var(--panel);border-radius:14px;padding:10px 14px;text-align:left;cursor:pointer;min-height:56px;color:inherit;font-family:inherit}
+.subtabs button span{display:block;font-size:17px;line-height:1.2}.subtabs button small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.subtabs button[aria-selected=true]{background:var(--chip);color:var(--chipink);border-color:var(--chip)}.subtabs button[aria-selected=true] small{color:var(--chipink);opacity:.8}
+.pane{scroll-margin-top:80px}section.chap{scroll-margin-top:60px}
+@media(max-width:600px){.billchip .bl{display:none}.brand{letter-spacing:.06em;font-size:15px}.subtabs{grid-template-columns:repeat(2,minmax(0,1fr))}.subtabs button span{font-size:15.5px}.billchip{font-size:13px}}
+@media(max-width:600px){nav.scroll{flex-basis:100%;padding-bottom:10px;order:3}}
 </style>
 <header><div class="wrap">
 <a class="brand" href="#top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>PRICE TAG CANADA</a>
-<nav class="scroll" aria-label="Sections"><a href="#bill">Your bill</a><a href="#bRulesH">Rules</a><a href="#shelf">The shelf</a><a href="#all">Every price</a><a href="#why">Why prices moved</a><a href="#tariffs">Tariffs</a><a href="#till">At the till</a><a href="#spread">Your mix</a><a href="#pay">Paycheques</a><a href="#myths">Myths</a><a href="#data">About the data</a></nav>
+<nav class="scroll" aria-label="Chapters"><a href="#bill"><b>1</b> Your bill</a><a href="#moved"><b>2</b> What moved it</a><a href="#rules"><b>3</b> Rules</a><a href="#prices"><b>4</b> Any price</a><a href="#numbers"><b>5</b> Your numbers</a><a href="#myths">Myths</a><a href="#data">Data</a></nav><a class="billchip" href="#top" id="billChip" aria-label="Your monthly bill"></a>
 </div></header>
 
 <style>
@@ -108,19 +116,7 @@ select{border:1px solid var(--rule);background:var(--panel);border-radius:999px;
 .cmp{display:grid;gap:3px;font-size:12px;color:var(--mute)}.cmp div{display:grid;grid-template-columns:5.6em minmax(0,1fr);white-space:nowrap;align-items:center;gap:6px}.bar{height:6px;border-radius:3px;background:var(--up)}.bar.c{background:var(--mute);opacity:.55}
 .note{font-size:14px;color:var(--mute);margin-top:14px}
 </style>
-<section id="shelf"><div class="wrap">
- <div class="kicker">The shelf</div>
- <h2>Pick a year. Watch the price tags move.</h2>
- <p class="mute" style="max-width:44em">Average prices across Canada for the same everyday items. Each card compares the item with the overall price level (the CPI) over the same years, so you can see which things outran inflation and which lagged. Tap a card for its full price history.</p>
- <div class="controls">
-  <div class="yr"><button class="pill" id="play" aria-label="Play years">▶ Play</button><input type="range" id="year" min="2000" max="2026" value="2026" aria-label="Year"><output id="yearOut">2026</output></div>
-  <label class="ctl">Compared with <select id="base"><option value="2000">2000</option><option value="2010">2010</option><option value="2019">2019 (pre-pandemic)</option><option value="2021">2021</option><option value="2025">2025</option></select></label>
-  <div class="seg" role="group" aria-label="Show prices as"><button class="pill" data-mode="d" aria-pressed="true">Dollars</button><button class="pill" data-mode="m" aria-pressed="false">Minutes of work</button></div>
-  <label class="ctl"><select id="sort"><option value="shelf">Shelf order</option><option value="up">Biggest increase first</option><option value="dn">Smallest increase first</option></select></label>
- </div>
- <div class="grid" id="grid"></div>
- <p class="note" id="shelfNote"></p>
-</div></section>
+
 
 <style>
 .xsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0 6px}
@@ -149,21 +145,7 @@ select{border:1px solid var(--rule);background:var(--panel);border-radius:999px;
  .xr.v2 .c1,.xh.v2 .h1{display:none}.xr.v2 .c2,.xh.v2 .h2{display:block}
 }
 </style>
-<section id="all"><div class="wrap">
- <div class="kicker">Every price</div>
- <h2>All <span class="xcount"></span> prices, not just the headline</h2>
- <p class="mute" style="max-width:46em">Statistics Canada tracks average prices for 110 grocery and household items. Here are all of them, plus gasoline, diesel and home heating oil. One inflation number hides a wide spread: some things doubled while others got cheaper. Each row compares October with October, so seasonal swings cancel out. Tap a row for the item's full price history and what moved it.</p>
- <div class="xsum" id="xSum"></div>
- <div class="controls xctl">
-  <input type="search" id="xQ" placeholder="Search: oil, rice, cheese…" aria-label="Search products">
-  <label class="ctl">Show <select id="xCat"><option value="">All categories</option></select></label>
-  <div class="seg" role="group" aria-label="Compare with"><button class="pill" data-xv="1" aria-pressed="true">Past year</button><button class="pill" data-xv="2" aria-pressed="false">Since 2017</button></div>
-  <label class="ctl">Sort <select id="xSort"><option value="cat">By aisle</option><option value="up">Biggest rise first</option><option value="dn">Biggest drop first</option><option value="az">A to Z</option><option value="price">Highest price first</option></select></label>
- </div>
- <div class="xlg"><span><i style="width:14px;height:10px;background:var(--up);border-radius:2px"></i>Price rose</span><span><i style="width:14px;height:10px;background:var(--down);border-radius:2px"></i>Price fell</span><span><i style="width:2px;height:14px;background:var(--ink);opacity:.7"></i>Overall inflation (CPI) over the same months</span></div>
- <div class="xl" role="list" id="xList"></div>
- <p class="note" id="xNote"></p>
-</div></section>
+
 
 
 <style>
@@ -194,10 +176,12 @@ select{border:1px solid var(--rule);background:var(--panel);border-radius:999px;
 @media(max-width:560px){.ir{grid-template-columns:24px minmax(0,1fr) 120px}.ir .xb{grid-column:2/-1;grid-row:2}.ir.nn{grid-template-columns:minmax(0,1fr) 120px}.ir.nn .xb{grid-column:1/-1}}
 @media(max-width:860px){.why{grid-template-columns:minmax(0,1fr)}.evs{max-height:none}}
 </style>
-<section id="why"><div class="wrap">
- <div class="kicker">Why prices moved</div>
- <h2>Behind the jumps: disease, drought, war and policy</h2>
- <p class="mute" style="max-width:46em">Prices rarely rise smoothly. Pick an item to see the documented events behind its biggest moves, from mad cow disease to the carbon tax. The shaded band on the chart shows what the price did in the months that followed, so you can judge the effect yourself.</p>
+<section id="moved" class="chap"><div class="wrap">
+ <div class="kicker"><span class="cn">2</span> What moved it</div>
+ <h2>Disease, drought, war, tariffs, fraud: the stories behind the jumps</h2>
+ <div class="subtabs" role="tablist" aria-label="What moved prices"><button role="tab" data-pane="why" aria-selected="true"><span>Item by item</span><small>events behind each price</small></button><button role="tab" data-pane="tl" aria-selected="false"><span>Timeline</span><small>65 events since 2000</small></button><button role="tab" data-pane="tariffs" aria-selected="false"><span>Tariffs & any event</span><small>before and after, item by item</small></button><button role="tab" data-pane="fraud" aria-selected="false"><span>Fraud & theft</span><small>the costs hidden in prices</small></button><button role="tab" data-pane="quiet" aria-selected="false"><span>Quiet forces</span><small>loonie, trucking, packaging</small></button></div>
+ <div class="pane" id="why" role="tabpanel">
+ <p class="mute" style="max-width:46em;margin-top:0">Pick an item. Numbered markers are documented events; the bars show what the price did after each one.</p>
  <div class="picker" id="picker" role="group" aria-label="Choose an item"></div>
  <label class="ctl" style="margin:2px 0 6px">More items with a documented cause <select id="pickMore" style="border:1px solid var(--rule);background:var(--panel);border-radius:999px;padding:8px 14px;min-height:44px;max-width:62vw"></select></label>
  <div class="why">
@@ -215,6 +199,39 @@ select{border:1px solid var(--rule);background:var(--panel);border-radius:999px;
   </div>
   <div class="evs" id="wList" aria-live="polite"></div>
  </div>
+
+</div>
+ <div class="pane" id="tl" role="tabpanel" hidden>
+ <div class="card tlw">
+  <h3>All the drivers on one timeline</h3>
+  <p class="mute" style="font-size:15px;margin-top:4px">Each dot is one event, grouped by type of cause. Tap a dot to jump to it. <span id="allCover"></span></p>
+  <svg id="tl" width="100%" height="250" role="img" aria-label="Timeline of price-driving events from 2000 to 2026 by category"></svg>
+ </div>
+
+</div>
+ <div class="pane" id="tariffs" role="tabpanel" hidden>
+
+<h3 style="font-size:26px">Did the tariffs raise your grocery bill?</h3>
+ <p class="mute" style="max-width:46em">Tariffs get blamed for a lot. Here is what actually happened to shelf prices around each Canadian tariff fight since 2018, item by item, next to overall inflation over the same months. You can pick any other event too, from bird flu to the carbon tax.</p>
+ <div class="tx">
+  <div><b>Who pays a tariff</b>The importer pays it at the border. Shoppers pay only if stores can’t find another supplier and pass the cost on.</div>
+  <div><b>Counter-tariffs hit U.S.-made goods only</b>Canada’s 2018 and 2025 counter-tariffs taxed American-made ketchup or orange juice, not the Canadian or other brands next to them on the shelf.</div>
+  <div><b>Some tariffs work indirectly</b>A tax on U.S. steel can raise the cost of a can of tomatoes, and Chinese tariffs on canola hit farmers rather than shoppers.</div>
+  <div><b>Prices rarely snap back</b>When a tariff ends, shelf prices seldom fall back. Compare the “tariff starts” and “tariff ends” views below.</div>
+ </div>
+ <div class="picker" id="lChips" role="group" aria-label="Choose a tariff event"></div>
+ <label class="ctl" style="margin:2px 0 6px">Or any other event <select id="lAny" style="border:1px solid var(--rule);background:var(--panel);border-radius:999px;padding:8px 14px;min-height:44px;max-width:70vw"></select></label>
+ <div class="lens">
+  <div class="card" id="lCard"></div>
+  <div class="card"><h3 id="lHead"></h3><p class="lsum" id="lSum"></p><div class="xlg" style="margin:0 0 8px"><span><i style="width:14px;height:10px;background:var(--up);border-radius:2px"></i>Price rose</span><span><i style="width:14px;height:10px;background:var(--down);border-radius:2px"></i>Price fell</span><span><i style="width:2px;height:14px;background:var(--ink);opacity:.7"></i>Overall inflation, same months</span></div><div class="imp" id="lList"></div>
+  <p class="note">Each row measures the item’s average price from the month before the event to the end of a fixed window. Everything else that happened in those months is included too, so read it as what happened around the event, not its exact effect. Tap a row for the item’s full history.</p></div>
+ </div>
+
+</div>
+ <div class="pane" id="fraud" role="tabpanel" hidden>
+<div id="fraudBox"></div>
+</div>
+ <div class="pane" id="quiet" role="tabpanel" hidden>
  <div class="card tlw">
   <h3>The quiet forces behind every price tag</h3>
   <p class="mute" style="font-size:15px;margin-top:4px">Not every price change has a headline event. These slower, indirect forces push on many items at once, which is why a price can rise with no single story behind it.</p>
@@ -227,24 +244,28 @@ select{border:1px solid var(--rule);background:var(--panel);border-radius:999px;
    <div><b>What everyone buys at once</b>Demand moves prices too. In the week of March 14, 2020, rice sales were 239% above normal, and when beef got expensive, shoppers switched to chicken. <span class="srcs"><a href="https://www150.statcan.gc.ca/n1/pub/62f0014m/62f0014m2020004-eng.htm" target="_blank" rel="noopener">StatCan, March 2020</a></span></div>
   </div>
  </div>
- <div class="card tlw" id="rules">
-  <h3>Laws and rules we checked</h3>
-  <p class="mute" style="font-size:15px;margin-top:4px">Governments change prices too, sometimes on purpose. Here is every law, tax and regulation we looked at. The ones with a visible effect on these prices are on the charts; tap one to see what each affected item did.</p>
-  <div class="rl">
-   <div><h4>On the charts</h4><div class="chips" id="rulesOn"></div></div>
-   <div><h4>Checked, but no clear effect on these items</h4><ul class="rno">
+
+</div>
+</div></section>
+<section id="rules" class="chap"><div class="wrap">
+ <div class="kicker"><span class="cn">3</span> Rules: passed and proposed</div>
+ <h2>What governments did to your bill, and what they are proposing now</h2>
+ <p class="lede" style="max-width:46em;margin-top:10px">Every party says it will make life cheaper. Here is what each decision did or would do, who decided, and the trade-off, side by side. We don’t score them.</p>
+ <div class="subtabs" role="tablist" aria-label="Rules"><button role="tab" data-pane="passed" aria-selected="true"><span>Passed</span><small>what already changed prices</small></button><button role="tab" data-pane="proposed" aria-selected="false"><span>Proposed</span><small>on the table now, every party</small></button><button role="tab" data-pane="checked" aria-selected="false"><span>Checked, no clear effect</span><small>rules we looked at</small></button></div>
+ <div class="pane" id="passed" role="tabpanel">
+<h3 id="bRulesH" style="font-size:22px;scroll-margin-top:80px"><span id="rbCount"></span> decisions behind the lines on your bill</h3><p class="mute" style="max-width:48em;margin-top:6px">Tap a card to see the bill line it moved, the trade-off and the sources.</p><div class="rgrid" id="bRules"></div>
+</div>
+ <div class="pane" id="proposed" role="tabpanel" hidden>
+<div id="propBox"></div>
+</div>
+ <div class="pane" id="checked" role="tabpanel" hidden>
+<p class="mute" style="max-width:46em;margin-top:0">These are real rules, but we couldn’t see an effect on the prices tracked here.</p><ul class="rno">
     <li><b>GST/HST holiday (Dec 14, 2024 to Feb 15, 2025).</b> Basic groceries such as fresh produce, most milk products, meat and eggs already carry no GST/HST; the break mostly helped prepared foods, snacks and restaurant meals, which are not in this table. <span class="srcs"><a href="https://globalnews.ca/news/10914571/canada-tax-holiday-begins/amp/" target="_blank" rel="noopener">Global News</a> · <a href="https://www.canada.ca/en/services/taxes/child-and-family-benefits/gst-hst-holiday-tax-break.html" target="_blank" rel="noopener">Canada.ca</a></span></li>
     <li><b>Minimum-wage increases.</b> Ontario’s 21% jump to $14 in 2018 raised Loblaw’s labour costs by about $190 million; CIBC analysts estimated a 0.4% price increase could cover it. Real, but too small and spread out to spot in single-item prices. <span class="srcs"><a href="https://globalnews.ca/news/3625347/loblaw-warns-that-minimum-wage-hikes-in-ontario-alberta-will-hit-its-bottom-line" target="_blank" rel="noopener">Global News</a> · <a href="https://ca.finance.yahoo.com/news/loblaw-fourth-quarter-profit-falls-charges-114649364--sector.html" target="_blank" rel="noopener">Reuters</a></span></li>
     <li><b>35% tariff on Russian goods, including fertilizer (March 2022).</b> It raised costs for Eastern Canadian farmers, but the federal government estimated the duties at about 1% of the region’s fertilizer spending; Western Canada makes its own. <span class="srcs"><a href="https://search.open.canada.ca/qpnotes/record/aafc-aac%2CAAFC-2023-QP-00092" target="_blank" rel="noopener">AAFC Question Period note</a> · <a href="https://www.cbc.ca/lite/story/1.6528857" target="_blank" rel="noopener">CBC</a></span></li>
     <li><b>Competition rules.</b> The bread price-fixing case is on the charts. The Competition Bureau’s 2023 grocery study found margins up 1 to 2 points since 2017 and recommended more competition and clearer unit pricing; that is a slow, store-wide effect rather than a one-day price change. <span class="srcs"><a href="https://www.canada.ca/en/competition-bureau/news/2023/06/competition-bureau-makes-recommendations-to-promote-competition-in-canadas-grocery-industry.html" target="_blank" rel="noopener">Competition Bureau</a></span></li>
-   </ul></div>
-  </div>
- </div>
- <div class="card tlw">
-  <h3>All the drivers on one timeline</h3>
-  <p class="mute" style="font-size:15px;margin-top:4px">Each dot is one event, grouped by type of cause. Tap a dot to jump to it. <span id="allCover"></span></p>
-  <svg id="tl" width="100%" height="250" role="img" aria-label="Timeline of price-driving events from 2000 to 2026 by category"></svg>
- </div>
+   </ul>
+</div>
 </div></section>
 
 <style>
@@ -255,6 +276,7 @@ dialog::backdrop{background:rgb(0 0 0/.35)}.dh{display:flex;justify-content:spac
 <dialog id="dlg" aria-labelledby="dTitle">
  <div class="dh"><div><div class="kicker" id="dKick"></div><h2 id="dTitle"></h2></div><button class="x" id="dClose" aria-label="Close">×</button></div>
  <div class="facts" id="dFacts"></div>
+ <div class="dcart" id="dCart"></div>
  <div class="legend" id="dLegend"></div>
  <svg id="dChart" width="100%" height="320" role="img" aria-label="Monthly price history"></svg>
  <label class="ctl" style="margin-top:8px"><input type="checkbox" id="dPub" style="width:20px;height:20px"> Also show the older survey's prices exactly as StatCan published them</label>
@@ -276,29 +298,63 @@ dialog::backdrop{background:rgb(0 0 0/.35)}.dh{display:flex;justify-content:spac
 .lsum{font-size:15px;margin:2px 0 10px}.lens .imp{max-height:620px;overflow-y:auto}
 @media(max-width:860px){.lens{grid-template-columns:minmax(0,1fr)}.lens .imp{max-height:none}}
 </style>
-<section id="tariffs"><div class="wrap">
- <div class="kicker">Tariffs and other shocks</div>
- <h2>Did the tariffs raise your grocery bill?</h2>
- <p class="mute" style="max-width:46em">Tariffs get blamed for a lot. Here is what actually happened to shelf prices around each Canadian tariff fight since 2018, item by item, next to overall inflation over the same months. You can pick any other event too, from bird flu to the carbon tax.</p>
- <div class="tx">
-  <div><b>Who pays a tariff</b>The importer pays it at the border. Shoppers pay only if stores can’t find another supplier and pass the cost on.</div>
-  <div><b>Counter-tariffs hit U.S.-made goods only</b>Canada’s 2018 and 2025 counter-tariffs taxed American-made ketchup or orange juice, not the Canadian or other brands next to them on the shelf.</div>
-  <div><b>Some tariffs work indirectly</b>A tax on U.S. steel can raise the cost of a can of tomatoes, and Chinese tariffs on canola hit farmers rather than shoppers.</div>
-  <div><b>Prices rarely snap back</b>When a tariff ends, shelf prices seldom fall back. Compare the “tariff starts” and “tariff ends” views below.</div>
- </div>
- <div class="picker" id="lChips" role="group" aria-label="Choose a tariff event"></div>
- <label class="ctl" style="margin:2px 0 6px">Or any other event <select id="lAny" style="border:1px solid var(--rule);background:var(--panel);border-radius:999px;padding:8px 14px;min-height:44px;max-width:70vw"></select></label>
- <div class="lens">
-  <div class="card" id="lCard"></div>
-  <div class="card"><h3 id="lHead"></h3><p class="lsum" id="lSum"></p><div class="xlg" style="margin:0 0 8px"><span><i style="width:14px;height:10px;background:var(--up);border-radius:2px"></i>Price rose</span><span><i style="width:14px;height:10px;background:var(--down);border-radius:2px"></i>Price fell</span><span><i style="width:2px;height:14px;background:var(--ink);opacity:.7"></i>Overall inflation, same months</span></div><div class="imp" id="lList"></div>
-  <p class="note">Each row measures the item’s average price from the month before the event to the end of a fixed window. Everything else that happened in those months is included too, so read it as what happened around the event, not its exact effect. Tap a row for the item’s full history.</p></div>
- </div>
-</div></section>
 
-<section id="till"><div class="wrap">
- <div class="kicker">At the till</div>
- <h2>What a percentage looks like on a price tag</h2>
- <p class="mute" style="max-width:44em">Type any price. Choose a rate and a number of years. Inflation compounds: each year's increase is charged on top of last year's already-higher price.</p>
+
+
+
+<style>
+.rows{display:grid;gap:6px;margin-top:20px}.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.4em;gap:12px;align-items:center;font-size:15px}
+.track{position:relative;height:18px}.track .zero{position:absolute;top:-4px;bottom:-4px;width:1px;background:var(--mute)}.track b{position:absolute;top:2px;height:14px;border-radius:4px}
+.row.all{font-weight:600}.row .v{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.8em;font-size:14px}}
+</style>
+
+
+<style>
+.pay{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px;margin-top:20px;align-items:start}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 6px;border-bottom:1px solid var(--rule);text-align:right;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{font-weight:500;color:var(--mute)}
+@media(max-width:860px){.pay{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="prices" class="chap"><div class="wrap">
+ <div class="kicker"><span class="cn">4</span> Check any price</div>
+ <h2>Look up a price. Put it in your cart.</h2>
+ <div class="subtabs" role="tablist" aria-label="Prices"><button role="tab" data-pane="shelf" aria-selected="true"><span>The shelf</span><small>18 everyday items</small></button><button role="tab" data-pane="all" aria-selected="false"><span>Every price</span><small>113 items, search and sort</small></button></div>
+ <div class="pane" id="shelf" role="tabpanel">
+
+ <p class="mute" style="max-width:44em">Pick a year and watch 18 everyday price tags move. Bars compare each item with all prices over the same years. Tap a card for its history, the events behind it, and to add it to your cart.</p>
+ <div class="controls">
+  <div class="yr"><button class="pill" id="play" aria-label="Play years">▶ Play</button><input type="range" id="year" min="2000" max="2026" value="2026" aria-label="Year"><output id="yearOut">2026</output></div>
+  <label class="ctl">Compared with <select id="base"><option value="2000">2000</option><option value="2010">2010</option><option value="2019">2019 (pre-pandemic)</option><option value="2021">2021</option><option value="2025">2025</option></select></label>
+  <div class="seg" role="group" aria-label="Show prices as"><button class="pill" data-mode="d" aria-pressed="true">Dollars</button><button class="pill" data-mode="m" aria-pressed="false">Minutes of work</button></div>
+  <label class="ctl"><select id="sort"><option value="shelf">Shelf order</option><option value="up">Biggest increase first</option><option value="dn">Smallest increase first</option></select></label>
+ </div>
+ <div class="grid" id="grid"></div>
+ <p class="note" id="shelfNote"></p>
+
+</div>
+ <div class="pane" id="all" role="tabpanel" hidden>
+
+ <p class="mute" style="max-width:46em">All <span class="xcount"></span> items StatCan prices, October to October so seasons cancel out. One inflation number hides a wide spread: some doubled, some got cheaper.</p>
+ <div class="xsum" id="xSum"></div>
+ <div class="controls xctl">
+  <input type="search" id="xQ" placeholder="Search: oil, rice, cheese…" aria-label="Search products">
+  <label class="ctl">Show <select id="xCat"><option value="">All categories</option></select></label>
+  <div class="seg" role="group" aria-label="Compare with"><button class="pill" data-xv="1" aria-pressed="true">Past year</button><button class="pill" data-xv="2" aria-pressed="false">Since 2017</button></div>
+  <label class="ctl">Sort <select id="xSort"><option value="cat">By aisle</option><option value="up">Biggest rise first</option><option value="dn">Biggest drop first</option><option value="az">A to Z</option><option value="price">Highest price first</option></select></label>
+ </div>
+ <div class="xlg"><span><i style="width:14px;height:10px;background:var(--up);border-radius:2px"></i>Price rose</span><span><i style="width:14px;height:10px;background:var(--down);border-radius:2px"></i>Price fell</span><span><i style="width:2px;height:14px;background:var(--ink);opacity:.7"></i>Overall inflation (CPI) over the same months</span></div>
+ <div class="xl" role="list" id="xList"></div>
+ <p class="note" id="xNote"></p>
+
+</div>
+</div></section>
+<section id="numbers" class="chap"><div class="wrap">
+ <div class="kicker"><span class="cn">5</span> Your numbers</div>
+ <h2>What a percentage means for you</h2>
+ <div class="subtabs" role="tablist" aria-label="Your numbers"><button role="tab" data-pane="till" aria-selected="true"><span>At the till</span><small>what 3% does to a price</small></button><button role="tab" data-pane="spread" aria-selected="false"><span>Your mix</span><small>rent vs own, drive vs bus</small></button><button role="tab" data-pane="pay" aria-selected="false"><span>Paycheques</span><small>wages vs prices</small></button></div>
+ <div class="pane" id="till" role="tabpanel">
+
+ <p class="mute" style="max-width:44em">Type a price, pick a rate. Each year’s increase lands on top of last year’s higher price.</p>
  <div class="till">
   <div class="card">
    <label class="field">Price today ($)<input type="number" id="cPrice" value="3.00" min="0" step="0.01" inputmode="decimal"></label>
@@ -317,31 +373,19 @@ dialog::backdrop{background:rgb(0 0 0/.35)}.dh{display:flex;justify-content:spac
    <p class="note">Each bar is one year's inflation. Notice that a "low" year still adds to the total: no bar below zero means no year where the price went back.</p>
   </div>
  </div>
-</div></section>
 
-<style>
-.rows{display:grid;gap:6px;margin-top:20px}.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.4em;gap:12px;align-items:center;font-size:15px}
-.track{position:relative;height:18px}.track .zero{position:absolute;top:-4px;bottom:-4px;width:1px;background:var(--mute)}.track b{position:absolute;top:2px;height:14px;border-radius:4px}
-.row.all{font-weight:600}.row .v{text-align:right;font-variant-numeric:tabular-nums}
-@media(max-width:600px){.row{grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.8em;font-size:14px}}
-</style>
-<section id="spread"><div class="wrap">
- <div class="kicker">Your mix</div>
- <h2>One number, many different price changes</h2>
- <p class="mute" style="max-width:46em">The headline rate is an average across a basket of hundreds of goods and services. Your own inflation depends on what you buy: a commuter who rents feels a different number from a homeowner who works from home.</p>
+</div>
+ <div class="pane" id="spread" role="tabpanel" hidden>
+
+  <p class="mute" style="max-width:46em">The headline rate is an average across a basket of hundreds of goods and services. Your own inflation depends on what you buy: a commuter who rents feels a different number from a homeowner who works from home.</p>
  <div class="controls"><div class="seg" role="group" aria-label="Period"><button class="pill" data-per="yoy" aria-pressed="true">Last 12 months (Nov 2025 → Nov 2026)</button><button class="pill" data-per="s2000" aria-pressed="false">Since 2000</button></div></div>
  <div class="rows" id="rows"></div>
  <p class="note">Statistics Canada CPI components, Canada, not seasonally adjusted. "Since 2000" compares the November 2026 index with the 2000 average. Cell phone plans are only indexed from 2017, so they show in the 12-month view only.</p>
-</div></section>
 
-<style>
-.pay{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px;margin-top:20px;align-items:start}
-table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 6px;border-bottom:1px solid var(--rule);text-align:right;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{font-weight:500;color:var(--mute)}
-@media(max-width:860px){.pay{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="pay"><div class="wrap">
- <div class="kicker">Paycheques</div>
- <h2 id="payTitle">Wages grew faster than prices on average, but not for everything, or everyone</h2>
+</div>
+ <div class="pane" id="pay" role="tabpanel" hidden>
+
+<h3 id="payTitle" style="font-size:24px">Wages grew faster than prices on average, but not for everything, or everyone</h3>
  <div class="pay">
   <div class="card">
    <div class="legend"><span><i class="sw" style="background:var(--down)"></i>Average hourly wage</span><span><i class="sw" style="background:var(--up)"></i>Prices (CPI)</span></div>
@@ -355,6 +399,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 6px;b
    <p class="note">An average wage hides a lot: it rises when low-paid jobs disappear (as in 2020), the median worker earns less than the average, and people on fixed incomes or pensions not tied to the CPI don't get raises at all. Housing costs, not shown here, have outrun wages in many cities.</p>
   </div>
  </div>
+
+</div>
 </div></section>
 
 <style>
@@ -416,6 +462,18 @@ const hideTip=()=>tip.style.display='none';
 const NS='http://www.w3.org/2000/svg';
 const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
 const ticks=(lo,hi,n)=>{const st=Math.pow(10,Math.floor(Math.log10((hi-lo)/n)));const m=[1,2,2.5,5,10].find(k=>(hi-lo)/(st*k)<=n)*st;const out=[];for(let v=Math.ceil(lo/m)*m;v<=hi+1e-9;v+=m)out.push(+v.toFixed(6));return out};
+
+
+/* ---------- chapters and sub-tabs ---------- */
+const smooth=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+function showPane(id){const pn=document.getElementById(id);if(!pn||!pn.classList.contains('pane'))return;const box=pn.parentElement;
+ [...box.children].filter(c=>c.classList.contains('pane')).forEach(c=>c.hidden=c!==pn);
+ box.querySelectorAll(':scope>.subtabs [data-pane]').forEach(b=>{const on=b.dataset.pane===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1})}
+function goTo(id,block){const t=document.getElementById(id);if(!t)return;const pn=t.classList.contains('pane')?t:t.closest('.pane');if(pn)showPane(pn.id);requestAnimationFrame(()=>t.scrollIntoView({behavior:smooth(),block:block||'start'}))}
+$$('.subtabs').forEach(g=>{g.querySelectorAll('[data-pane]').forEach((b,k)=>{b.id='tb-'+b.dataset.pane;b.setAttribute('aria-controls',b.dataset.pane);b.tabIndex=k?-1:0;const pn=document.getElementById(b.dataset.pane);pn&&pn.setAttribute('aria-labelledby',b.id)});
+ g.addEventListener('click',e=>{const b=e.target.closest('[data-pane]');if(b)showPane(b.dataset.pane)});
+ g.addEventListener('keydown',e=>{const bs=[...g.querySelectorAll('[data-pane]')],i=bs.findIndex(b=>b.getAttribute('aria-selected')==='true');let j=null;if(e.key==='ArrowRight')j=(i+1)%bs.length;if(e.key==='ArrowLeft')j=(i-1+bs.length)%bs.length;if(j!=null){e.preventDefault();showPane(bs[j].dataset.pane);bs[j].focus()}})});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);const t=id&&document.getElementById(id);if(t&&(t.classList.contains('pane')||t.closest('.pane'))){e.preventDefault();goTo(id);history.replaceState(null,'','#'+id)}});
 
 /* ---------- headline numbers ---------- */
 const iNov26=N-1, iNov25=N-13, iOct26=N-2, iOct25=N-14;
@@ -586,7 +644,7 @@ function openItem(id){cur=byId(id);const p=cur,li=lastIdx(p.s),fy=firstYear(p),s
   [pct(cpi[li]/cpiA(fy)-1),'All prices (CPI) over the same span']].map(([b,s])=>`<div><b>${b}</b>${s}</div>`).join('');
  $('#dPub').parentElement.style.display=p.pub?'flex':'none';$('#dPub').checked=false;
  $('#dNote').textContent=[p.note,p.q?'This chart shows one reading every three months (January, April, July and October) to keep the page light; StatCan publishes the price monthly.':'',p.link&&Math.abs(p.link-1)>0.005?`Prices before 2017 come from StatCan's older survey, multiplied by ${p.link.toFixed(3)} so both surveys match in 2017.`:''].filter(Boolean).join(' ');
- dSel=null;$('#dlg').showModal();$('#dlg').appendChild(tip);drawItem();
+ dSel=null;window.__onItem&&window.__onItem(p);$('#dlg').showModal();$('#dlg').appendChild(tip);drawItem();
 }
 const mi=m=>(+m.slice(0,4)-2000)*12+(+m.slice(5,7))-1;
 const evW=(e,p)=>typeof e.w==='object'?(e.w[p.id]??e.w._):e.w;
@@ -707,7 +765,7 @@ function real(){
  drawReal(y0);
 }
 function drawReal(y0){
- const svg=$('#rChart');svg.innerHTML='';const W=svg.clientWidth,H=200,L=36,R=8,T=16,B=H-22;
+ const svg=$('#rChart');svg.innerHTML='';const W=svg.clientWidth,H=200,L=36,R=8,T=16,B=H-22;if(!W)return;
  const yrs=[];for(let y=y0;y<=2026;y++)yrs.push(y);
  const r=yrs.map(y=>{const a=(y-2000)*12;const e=y===2026?N-1:a+12;return cpi[e]/cpi[a]-1});
  const hi=Math.max(.04,...r)*1.12,lo=Math.min(0,...r);const y=v=>B-(B-T)*(v-lo)/(hi-lo);const bw=(W-L-R)/yrs.length;
@@ -780,18 +838,18 @@ $('#wList').addEventListener('click',e=>{const c=e.target.closest('[data-ev]');i
 $('#wList').addEventListener('keydown',e=>{const c=e.target.closest('[data-ev]');if(c&&(e.key==='Enter'||e.key===' ')&&!e.target.closest('a')){e.preventDefault();W.sel=c.dataset.ev;renderWhy()}});
 const CATS=['Disease','Weather & harvests','War & world events','Government policy','Trade & tariffs','Supply management','Markets & money','Competition','Costs & supply chains','Data changes'];
 function drawTL(){
- const svg=$('#tl');svg.innerHTML='';const W2=svg.clientWidth;if(!W2)return;const narrow=W2<560;const L=narrow?22:170,R=14,T=10,rh=34,H=T+rh*CATS.length+26;svg.setAttribute('height',H);
+ const svg=$('#tl');const W2=svg.clientWidth;if(!W2)return;svg.innerHTML='';const narrow=W2<560;const L=narrow?22:170,R=14,T=10,rh=34,H=T+rh*CATS.length+26;svg.setAttribute('height',H);
  const x=i=>L+(W2-L-R)*i/(N-1);
  CATS.forEach((c,r)=>{const yy=T+rh*r+rh/2;el('line',{x1:L,x2:W2-R,y1:yy,y2:yy,stroke:css('--rule')},svg);el('text',{x:narrow?L:L-10,y:narrow?yy-9:yy+4,'text-anchor':narrow?'start':'end',style:'fill:var(--ink)'},svg).textContent=c});
  for(let yy=2000;yy<=2026;yy+=narrow?10:5)el('text',{x:x((yy-2000)*12),y:H-6,'text-anchor':'middle'},svg).textContent=yy;
  const lastX={};EV.slice().sort((a,b)=>mi(a.m)-mi(b.m)).forEach(e=>{const r=CATS.indexOf(e.cat),cx=x(mi(e.m));let cy=T+rh*r+rh/2;if(lastX[r]!=null&&cx-lastX[r]<14)cy+=8;lastX[r]=cx;const on=e.id===W.sel;
   const g=el('g',{tabindex:0,role:'button','aria-label':e.t+', '+lab(mi(e.m)),style:'cursor:pointer'},svg);
   el('circle',{cx,cy,r:14,fill:'transparent'},g);el('circle',{cx,cy,r:on?8:6,fill:on?css('--up'):css('--ink'),stroke:css('--panel'),'stroke-width':2},g);
-  const go=()=>{W.pid=e.p.includes(W.pid)?W.pid:(e.p.find(canWhy)||W.pid);W.sel=e.id;renderWhy(true);$('#why').scrollIntoView({behavior:'smooth'})};
+  const go=()=>{W.pid=e.p.includes(W.pid)?W.pid:(e.p.find(canWhy)||W.pid);W.sel=e.id;renderWhy(true);goTo('why')};
   g.addEventListener('click',go);g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go()}});
   g.addEventListener('pointermove',ev=>showTip(ev,`<b>${esc(e.t)}</b><br>${lab(mi(e.m))} · affects ${(n=>n.length>6?n.slice(0,5).join(', ')+' and '+(n.length-5)+' more':n.join(', '))(e.p.map(id=>byId(id)).filter(Boolean).map(q=>esc(q.name)))}`));g.addEventListener('pointerleave',hideTip)});
 }
-const roWhy=new ResizeObserver(()=>renderWhy());roWhy.observe($('#wChart'));
+const roWhy=new ResizeObserver(()=>renderWhy());roWhy.observe($('#wChart'));new ResizeObserver(()=>drawTL()).observe($('#tl'));
 
 /* ---------- tariffs & event lens ---------- */
 const LT=[['tariff18','2018: tariff starts'],['tariff19','2019: tariff ends'],['asf19','2019: swine fever'],['chinapork19','2019: China bans pork'],['tariff25','2025: counter-tariffs'],['steel25','2025: steel and cans'],['rice23','2023: India rice ban'],['china25','2025: China and canola'],['tariffoff25','2025: tariffs lifted']];
@@ -809,8 +867,8 @@ function renderLens(){
  $('#lList').innerHTML=impactHTML(rows.map(o=>({r:o.r,num:null,attr:`data-id="${o.p.id}"`,title:esc(o.p.name)+(o.p.geo?' ('+esc(o.p.geo)+')':''),sub:esc(o.p.size)+' · '+lab(o.r.i0)+' → '+lab(o.r.i1)})));
 }
 const RULES=['carbon19','carbon24','carbon25','provfuel22','cleanfuel23','excise26','cdc22','cdc22b','cdc2326','tariff18','tariff19','tariff25','steel25','tariffoff25','bread07','bread11'];
-$('#rulesOn').innerHTML=RULES.map(id=>EV.find(e=>e.id===id)).filter(Boolean).map(e=>`<button class="pill" data-rule="${e.id}">${lab(mi(e.m)).replace(/^\w+ /,'')}: ${esc(e.t)}</button>`).join('');
-$('#rulesOn').addEventListener('click',e=>{const b=e.target.closest('[data-rule]');if(b){L=b.dataset.rule;renderLens();$('#tariffs').scrollIntoView({behavior:'smooth'})}});
+if($('#rulesOn'))$('#rulesOn').innerHTML=RULES.map(id=>EV.find(e=>e.id===id)).filter(Boolean).map(e=>`<button class="pill" data-rule="${e.id}">${lab(mi(e.m)).replace(/^\w+ /,'')}: ${esc(e.t)}</button>`).join('');
+$('#rulesOn')&&$('#rulesOn').addEventListener('click',e=>{const b=e.target.closest('[data-rule]');if(b){L=b.dataset.rule;renderLens();$('#tariffs').scrollIntoView({behavior:'smooth'})}});
 $('#lChips').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b){L=b.dataset.l;renderLens()}});
 $('#lAny').addEventListener('change',e=>{if(e.target.value){L=e.target.value;renderLens()}});
 $('#lList').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)openItem(b.dataset.id)});
@@ -818,7 +876,7 @@ renderLens();
 
 /* ---------- paycheques ---------- */
 function drawPay(){
- const svg=$('#payChart');svg.innerHTML='';const W=svg.clientWidth,H=320,L=40,R=70,T=14,B=H-26;
+ const svg=$('#payChart');svg.innerHTML='';const W=svg.clientWidth,H=320,L=40,R=70,T=14,B=H-26;if(!W)return;
  const yrs=Array.from({length:26},(_,k)=>2000+k);const w=yrs.map(y=>100*D.wages[y]/D.wages[2000]),c=yrs.map(y=>100*cpiA(y)/cpiA(2000));
  const x=k=>L+(W-L-R)*k/25,hi=Math.max(...w)*1.05,y=v=>B-(B-T)*(v-90)/(hi-90);
  for(const t of ticks(100,hi,5)){el('line',{x1:L,x2:W-R,y1:y(t),y2:y(t),stroke:css('--rule')},svg);el('text',{x:L-6,y:y(t)+4,'text-anchor':'end'},svg).textContent=t}

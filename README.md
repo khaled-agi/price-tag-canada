@@ -6,22 +6,15 @@ An interactive explainer that shows what inflation means at the checkout, using 
 
 ## What's on the page
 
-- **The hook.** "Inflation is cooling. So why is everything still so expensive?" with a one-month household bill (groceries and eating out, home, energy, getting around and services) priced in 2000, 2010, 2019, 2021 or last year against November 2026, and bars showing where the extra dollars went and which lines got cheaper.
-- **Open the bill.** Four tabs, 20 bill lines. Each line shows its change against all prices, a chart since 2000, and the documented drivers that pushed it up, held it down or cut both ways, with sources. Each tab ends with a deeper panel: the 12-item grocery bag; a new home split into building and land (New Housing Price Index) plus the first-time buyer GST rebate; the power grid and data centres; and the lines that got cheaper on purpose (child care, phone plans).
-- **Rules on your bill.** Every government decision behind a line (taxes, subsidies, interest rates, trade, immigration levels, city budgets, competition and regulation), sorted into "brought prices down", "pushed prices up" and "cut both ways", without judging which were worth it.
+Five chapters, each split into tabs so the page stays short:
 
-- **The speed and the distance.** The price level (what $100 of January 2000 shopping costs now) next to the inflation rate. The bars shrink, but the line keeps climbing.
-- **The shelf.** 18 everyday items: milk, eggs, bread, butter, ground beef, chicken, bananas, apples, potatoes, sugar, coffee, flour, pasta, peanut butter, canned soup, bacon, toothpaste and gasoline. Use the year slider to see each price, compared with overall inflation and with minutes of work at the average wage.
-- **Every price.** All 110 items in StatCan's average-price table, plus gasoline, diesel and home heating oil (113 in all). Search, filter by aisle and sort. Each row shows a 2017–2026 sparkline, the October 2026 price, and the change since October 2025 and October 2017 next to overall inflation, so you can see how wide the spread is behind one headline number. Tap any row for its full chart and documented price drivers.
-- **Hover anything.** Hovering a price chart shows a price tag for that month (price, date, the CPI-pace price, and any event in progress). Hovering an event marker shows a short summary, the before-and-after price, and a link down to the full story and sources.
-- **Why prices moved.** 65 documented events (disease, weather and harvests, war, government policy, trade and tariffs, supply management, markets, competition, supply chains and data changes) shown as markers on each item's price chart, with a bar for each event showing how much the price moved in the months after it compared with overall inflation. Every event links to its source. A chart for each item shows every year's change, up or down, and marks the big moves as explained (✓) or not yet explained (?).
-- **Quiet forces.** Indirect drivers that push on many prices at once (the loonie, trucking, packaging, shrinking packages, grocery competition, demand surges), with sources. Big moves with no documented cause get an automatic read: did the move reverse the next year (likely a short-lived swing) or last?
-- **Laws and rules we checked.** Every tax, regulation and policy reviewed: the ones with a visible price effect are events on the charts (carbon charge, provincial and federal fuel-tax cuts, Clean Fuel Regulations, milk price-setting, tariffs, bread price-fixing); the ones without a clear effect on these items are listed with sources and the reason (GST/HST holiday, minimum wages, the tariff on Russian fertilizer, grocery competition).
-- **Tariffs and other shocks.** What happened to shelf prices around each tariff fight since 2018 (Canada's 2018 and 2025 counter-tariffs and their removal, steel tariffs and food cans, China's tariffs on canola and pork), item by item, next to inflation. Any other event can be viewed the same way.
-- **At the till.** A calculator that turns a percentage into a price tag, including compounding and Canada's actual inflation since any year.
-- **Your mix.** How the headline rate hides very different changes: gas, rent, groceries, cell plans and more.
-- **Paycheques.** Wages compared with prices since 2000.
-- **Myths.** Five common misunderstandings, answered with data.
+1. **Your bill.** "Inflation is cooling. So why is everything still so expensive?" A typical household month (groceries and eating out, home, energy, getting around and services) priced in 2000, 2010, 2019, 2021 or last year vs November 2026, with bars showing where the extra dollars went and which lines got cheaper. Each of the 20 lines opens a chart and sourced drivers (pushed up / held down / cut both ways), including who decided and the trade-off for government decisions. The **Groceries line is your own cart**: change quantities or add any of 110 items and the bill, the header total and the fraud estimate update. Home shows a new house split into building vs land; Energy covers data centres and grid growth.
+2. **What moved it.** Item by item (events behind each price), a timeline of 65 events, tariffs and any event before/after, **fraud and theft** hidden in prices (insurance fraud, car theft, grocery theft, scams), and the quiet forces.
+3. **Rules: passed and proposed.** Every government decision behind a bill line, sorted by what it did to prices, with who decided and the trade-off; **14 proposals from every side** (federal government, opposition parties, provinces, watchdogs and industry) with status, effect on your bill, what supporters and critics say, and sources; plus rules checked with no visible effect.
+4. **Check any price.** The 18-item shelf with a year slider, and all 113 prices with search and sort. Any item can be added to your cart from its detail view.
+5. **Your numbers.** What a percentage does at the till, your inflation mix, and wages vs prices.
+
+Myths and data notes close the page.
 
 ## Data sources (Statistics Canada)
 
@@ -47,6 +40,8 @@ Reproduced and adapted from Statistics Canada under the [Statistics Canada Open 
 - **Quarterly readings for most of the 110 items.** To keep the page light, 75 of the items in table 18-10-0245-01 are stored as January, April, July and October readings (the October-to-October comparisons use real October values). The 35 items with monthly detail are the shelf items and the items with documented events. StatCan publishes all of them monthly.
 - **Diesel and heating oil** are Toronto prices; StatCan publishes these by city, not as a national average. StatCan often repeats the last heating-oil price through the summer months.
 - **Event effects.** The price change shown next to each event is measured over a fixed window from StatCan's data. It includes everything else that happened in those months, so it isn't a precise estimate of that one event's effect.
+- **Your cart** is priced at StatCan average shelf prices (October 2026 for now, yearly averages for past years; items with no average in a past year are estimated with the food price index). The rest of food-from-stores spending (2019 average minus the typical cart) moves with the food CPI.
+- **Fraud figures** are rough industry and police estimates from different years and are shown as upper bounds.
 - **The household bill** keeps 2019 quantities fixed and reprices each line with its own CPI component, so it shows price changes only. Rent, mortgage and child care are averages over all households (renters pay no mortgage, owners no rent). The mortgage line follows the mortgage interest cost index, so it shows the pressure at renewal rather than the payment of a locked-in owner. Repairs use the homeowners' replacement cost index; internet starts in 2003.
 - **"Big move"** means the yearly average price changed by 8% or more, or differed from overall inflation by 7 points or more.
 
@@ -92,4 +87,4 @@ python3 scripts/build_page.py
 
 ## Testing
 
-`tests/qa.py` (Playwright) clicks through every feature on desktop and phone sizes: navigation, the household bill (years, sections, all 20 lines with sourced drivers, tab keys, inside panels, every rule card), shelf controls, all 18 shelf dialogs, all 113 explorer dialogs, hover price tags, event hover cards, every Why-picker item, every timeline dot, every event in the lens, calculator, and checks for JavaScript errors.
+`tests/qa.py` (Playwright) clicks through every feature on desktop and phone sizes: navigation, the household bill (years, sections, all 20 lines with sourced drivers, tab keys, inside panels), the grocery cart feeding the bill, every rule card, proposals and filters, the fraud panel, chapter tabs and in-page links, shelf controls, all 18 shelf dialogs, all 113 explorer dialogs, hover price tags, event hover cards, every Why-picker item, every timeline dot, every event in the lens, calculator, and checks for JavaScript errors.
