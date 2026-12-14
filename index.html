@@ -41,7 +41,7 @@ nav.scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}nav 
 </style>
 <header><div class="wrap">
 <a class="brand" href="#top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>PRICE TAG CANADA</a>
-<nav class="scroll" aria-label="Chapters"><a href="#bill"><b>1</b> Your bill</a><a href="#moved"><b>2</b> What moved it</a><a href="#rules"><b>3</b> Rules</a><a href="#prices"><b>4</b> Any price</a><a href="#numbers"><b>5</b> Your numbers</a><a href="#myths">Myths</a><a href="#data">Data</a></nav><a class="billchip" href="#top" id="billChip" aria-label="Your monthly bill"></a>
+<nav class="scroll" aria-label="Chapters"><a href="#month"><b>1</b> Your bill</a><a href="#moved"><b>2</b> What moved it</a><a href="#rules"><b>3</b> Rules</a><a href="#prices"><b>4</b> Any price</a><a href="#numbers"><b>5</b> Your numbers</a><a href="#myths">Myths</a><a href="#data">Data</a></nav><a class="billchip" href="#top" id="billChip" aria-label="Your monthly bill"></a>
 </div></header>
 
 <style>
@@ -76,8 +76,37 @@ nav.scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}nav 
    <div><b>“Inflation is falling”</b>Prices are still going up, just more slowly. Nothing got cheaper.</div>
    <div><b>Deflation</b>Prices actually falling. In Canada since 2000 that happened for only six months, in 2009 and 2020.</div>
   </div>
-  <div id="bWhere"></div>
+  <h4 class="gkh">Did pay keep up?</h4>
+  <div class="gkey" id="gKey" aria-live="polite"></div>
+  <p class="mute" style="font-size:15px;margin-top:8px">Flip the receipt to <b>Minutes of work</b> to see the cart in time instead of dollars.</p>
  </div>
+ <div class="card rc" id="gcart">
+  <div class="rch"><h3>Same cart. Different year.</h3><div class="seg" id="gUnit" role="group" aria-label="Show prices as"><button class="pill" data-gu="d" aria-pressed="true">Dollars</button><button class="pill" data-gu="m" aria-pressed="false">Minutes of work</button></div><div class="seg" id="gYr" role="group" aria-label="Compare with year"></div></div>
+  <div class="paper">
+   <div class="rhd">A MONTH OF GROCERIES · TYPICAL CART<br><span id="gSub"></span></div>
+   <div id="gRows"></div>
+   <div class="rtot"><span>TOTAL</span><span id="gThen"></span><b id="gNow"></b></div>
+   <div class="rchg" id="gChg" aria-live="polite"></div>
+   <div class="rft" id="gFoot"></div>
+  </div>
+  <p class="note" id="gNote" style="margin-top:10px"></p>
+ </div>
+</div>
+</div>
+</main>
+<section id="speed" style="padding-top:40px"><div class="wrap">
+<div class="card">
+ <h3>The speed and the distance</h3>
+ <p class="mute" style="font-size:15px;margin-top:4px">Top: what $100 of shopping in January 2000 costs now. Bottom: the inflation rate everyone quotes. The bars shrink; the line keeps climbing.</p>
+ <div class="stats" id="stats"></div>
+ <svg id="heroChart" width="100%" height="360" role="img" aria-label="Chart of the Canadian price level since 2000 rising steadily, above bars of the yearly inflation rate" style="margin-top:14px"></svg>
+</div>
+</div></section>
+<section id="month" class="chap"><div class="wrap">
+ <div class="kicker"><span class="cn">1</span> Now your whole month</div>
+ <h2>Groceries are one line. Here’s the whole month.</h2>
+ <p class="lede" style="max-width:44em;margin-top:10px">A typical household’s bill, or yours: switch to <b>“My own bill”</b> and type over any line you know.</p>
+ <div class="mgrid2">
  <div class="card rc" id="bill0">
   <div class="rch"><h3>Same life. Different year.</h3><div class="seg" id="bMode" role="group" aria-label="Whose bill"><button class="pill" data-bm="t">Typical household</button><button class="pill" data-bm="m">✎ My own bill</button></div><div class="seg" id="bYr" role="group" aria-label="Compare with year"></div></div>
   <div class="paper">
@@ -90,9 +119,10 @@ nav.scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}nav 
   </div>
   <p class="note" id="bNote" style="margin-top:10px">What the average household spent in 2019 (StatCan Survey of Household Spending), repriced year by year with each line’s own price index. Tap a section to open it.</p>
  </div>
-</div>
-</div>
-</main>
+  <div id="bWhere"></div>
+ </div>
+ <div class="card" id="next"></div>
+</div></section>
 <style>
 #bWhere{margin-top:26px;max-width:560px}#bWhere h4{font-weight:500;font-size:18px;margin:16px 0 4px}
 .wb,.hb{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 4.6em;gap:10px;align-items:center;width:100%;border:0;background:none;padding:5px 4px;text-align:left;font-size:14.5px;line-height:1.25;color:inherit;font-family:inherit}
@@ -176,9 +206,16 @@ nav.scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}nav 
 .mr p{margin:2px 0;font-size:14px;color:var(--mute)}.mr .lnk{border:0;background:none;color:var(--up);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;padding:4px 0;min-height:32px}
 .mkey{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin:0 0 6px}.mkey i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}
 @media(max-width:900px){.mgrid{grid-template-columns:minmax(0,1fr)}.msum{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.mgrid2{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:28px;align-items:start;margin-top:22px}
+#month #bWhere{margin-top:0;max-width:none}#month #bWhere>h4:first-child{margin-top:0}
+#next{margin-top:24px;padding:20px}.nxgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px}
+.nxt{border-collapse:collapse;width:100%;max-width:420px;font-variant-numeric:tabular-nums;font-size:16px}.nxt th,.nxt td{text-align:right;padding:6px 10px;border-bottom:1px solid var(--rule)}.nxt th:first-child,.nxt td:first-child{text-align:left}.nxt th{font-weight:500;font-size:13.5px;color:var(--mute)}
+#gUnit{margin:0 0 8px}#gUnit .pill{font-size:14.5px}
+@media(max-width:900px){.mgrid2,.nxgrid{grid-template-columns:minmax(0,1fr)}}
+.gkh{font-weight:500;font-size:19px;margin:30px 0 8px}.gkey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.gkey div{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:12px 14px}.gkey b{display:block;font-size:34px;font-weight:500;line-height:1.05}.gkey span{font-size:14px;color:var(--mute)}
 </style>
 <section id="bill" class="chap"><div class="wrap">
- <div class="kicker"><span class="cn">1</span> Your bill, line by line</div>
+ <div class="kicker">Line by line</div>
  <h2>Every line on the bill, and what moved it</h2>
  <p class="lede" style="max-width:44em;margin-top:10px">Pick a section, then a line, to see what pushed it up or held it down. Groceries come from your own cart.</p>
 
@@ -196,14 +233,7 @@ nav.scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}nav 
  <p class="bfoot">How the bill is built: spending per household from Statistics Canada’s 2019 Survey of Household Spending (table 11-10-0222-01), divided by 12, then each line multiplied by the change in its Consumer Price Index (tables 18-10-0005-01 and 18-10-0004-01). “Now” is November 2026. Quantities stay fixed at 2019, so the bill shows price changes only, not that people now buy different things. Repairs are repriced with the homeowners’ replacement cost index, phone with telephone services, and internet starts in 2003. New-home prices come from the New Housing Price Index (18-10-0205-01).</p>
 </div></section>
 
-<section id="speed" style="padding-top:40px"><div class="wrap">
-<div class="card">
- <h3>The speed and the distance</h3>
- <p class="mute" style="font-size:15px;margin-top:4px">Top: what $100 of shopping in January 2000 costs now. Bottom: the inflation rate everyone quotes. The bars shrink; the line keeps climbing.</p>
- <div class="stats" id="stats"></div>
- <svg id="heroChart" width="100%" height="360" role="img" aria-label="Chart of the Canadian price level since 2000 rising steadily, above bars of the yearly inflation rate" style="margin-top:14px"></svg>
-</div>
-</div></section>
+
 
 <style>
 .controls{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin:22px 0}
@@ -1336,7 +1366,7 @@ function renderHero(){
  $$('#bMode [data-bm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bm===MODE));
  $('#bSub').textContent=`${yl(BY)} prices vs ${NOW}`;
  $('#bMyCtl').hidden=MODE!=='m';
- if(MODE==='m'){$('#bHd').textContent='ONE MONTH · MY HOUSEHOLD';$('#bNote').textContent='Your regular monthly bills. Grey numbers are what a typical household like yours pays now (StatCan’s 2023 Survey of Household Spending by home type, scaled to your province, at today’s prices). The middle column is what the same thing would have cost in the year you pick. Buying a car, furniture and repairs are left out. Nothing you type leaves this browser.';cancelAnimationFrame(anim&&anim.f);anim=null;buildMy();renderBill();return}
+ if(MODE==='m'){$('#bHd').textContent='ONE MONTH · MY HOUSEHOLD';$('#bNote').textContent='Your regular monthly bills. Grey numbers are what a typical household like yours pays now (StatCan’s 2023 Survey of Household Spending by home type, scaled to your province, at today’s prices). The middle column is what the same thing would have cost in the year you pick. Buying a car, furniture and repairs are left out. Nothing you type leaves this browser.';cancelAnimationFrame(anim&&anim.f);anim=null;buildMy();renderBill();renderCartHero();renderNext();return}
  $('#bHd').textContent='ONE MONTH · TYPICAL CANADIAN HOUSEHOLD';$('#bNote').textContent='What the average household spent in 2019 (StatCan Survey of Household Spending), repriced year by year with each line’s own price index. Tap a section to open it, or switch to “My own bill” to use your own numbers.';
  const S=SEC.map(([k,n])=>{const ls=lines(k);return {k,n,a:tot(ls,l=>thenV(l,BY)),b:tot(ls,nowV)}});
  $('#bRows').innerHTML=S.map(s=>`<button class="rr" data-sec="${s.k}"><span>${esc(s.n.toUpperCase())} <span class="t">›</span></span><span class="t">${m0(s.a)}</span><span>${m0(s.b)}</span></button>`).join('');
@@ -1345,7 +1375,7 @@ function renderHero(){
  const from=anim?anim.v:ta,t0=performance.now(),dur=matchMedia('(prefers-reduced-motion: reduce)').matches?0:700;cancelAnimationFrame(anim&&anim.f);anim={v:from};
  const step=t=>{const k=dur?Math.min(1,(t-t0)/dur):1,v=from+(tb-from)*(1-Math.pow(1-k,3));anim.v=v;$('#bNow').textContent=m0(v);if(k<1)anim.f=requestAnimationFrame(step)};anim.f=requestAnimationFrame(step);
  $('#bChg').innerHTML=`<span class="up">${pct(c)}</span> same month of living · all prices ${pct(cpiChg(BY))}`;
- $('#bFoot').innerHTML=`Same home, same food, same trips.<br>It costs <b>${m0(tb-ta)} more a month</b> than in ${yl(BY)}.<br><button class="lnk2" data-sec="food" data-line="groc" data-cart="1">Groceries come from your cart: edit it ›</button>`;
+ $('#bFoot').innerHTML=`Same home, same food, same trips.<br>It costs <b>${m0(tb-ta)} more a month</b> than in ${yl(BY)}.<br>At the average wage that’s ${Math.round(tb/wage(2026))} hours of work, vs ${Math.round(ta/wage(BY))} in ${yl(BY)}.<br><button class="lnk2" data-sec="food" data-line="groc" data-cart="1">Groceries come from your cart: edit it ›</button>`;
  $('#billChip').innerHTML=`<span class="bl">Your bill </span><b>${m0(tb)}</b><span class="bl">/mo</span> <span class="up">${pct(c)}</span>`;$('#billChip').title=`Typical household month vs ${yl(BY)}`;
  /* where the extra went */
  const ds=S.map(s=>({...s,d:s.b-s.a})).sort((a,b)=>b.d-a.d);
@@ -1354,7 +1384,7 @@ function renderHero(){
  const bar=(lab,d,attr)=>`<button class="wb" ${attr}><span class="wl">${lab}</span><span class="wt"><i style="width:${(Math.abs(d)/mx*100).toFixed(1)}%;background:var(--${d>=0?'up':'down'})"></i></span><span class="wv ${d>=0?'up':'dn'}">${d>=0?'+':'−'}${m0(Math.abs(d))}</span></button>`;
  $('#bWhere').innerHTML=`<h4>Where the extra ${m0(tb-ta)} a month went</h4>`+ds.map(s=>bar(esc(s.n),s.d,`data-sec="${s.k}"`)).join('')+
   (cheap.length?`<h4 style="margin-top:12px">Lines that got cheaper</h4>`+cheap.map(o=>bar(esc(o.l.name),o.d,`data-sec="${o.l.sec}" data-line="${o.l.id}"`)).join(''):'');
- renderBill();
+ renderBill();renderCartHero();renderNext();
 }
 $('#bYr').addEventListener('click',e=>{const b=e.target.closest('[data-by]');if(b){BY=+b.dataset.by;renderHero()}});
 function goSec(k,line,tgt){BT=k;BL=line||null;renderBill();goTo(tgt||'bill')}
@@ -1558,7 +1588,7 @@ function updateMy(){
  R.forEach(r=>{const e=$(`#bRows [data-then="${r.f.id}"]`);if(e)e.textContent=m0(r.then)});
  $('#bThen').textContent=m0(ta);$('#bNow').textContent=m0(tb);
  $('#bChg').innerHTML=`<span class="${c>=cpiChg(BY)?'up':'dn'}">${pct(c)}</span> your month since ${yl(BY)} · all prices ${pct(cpiChg(BY))}`;
- $('#bFoot').innerHTML=n?`You filled in ${n} of ${R.length} lines; grey ones are typical for ${esc(whoTxt())}.<br>Higher prices add <b>${m0(tb-ta)} a month</b> to your bill since ${yl(BY)}.<br><button class="lnk2" id="mClear">Clear my numbers</button>`:`Type over any grey number with what you pay.<br>Grey numbers are typical for ${esc(whoTxt())}, today.`;
+ $('#bFoot').innerHTML=n?`You filled in ${n} of ${R.length} lines; grey ones are typical for ${esc(whoTxt())}.<br>Higher prices add <b>${m0(tb-ta)} a month</b> to your bill since ${yl(BY)}.<br>At the average wage: ${Math.round(tb/wage(2026))} hours of work, vs ${Math.round(ta/wage(BY))} in ${yl(BY)}.<br><button class="lnk2" id="mClear">Clear my numbers</button>`:`Type over any grey number with what you pay.<br>Grey numbers are typical for ${esc(whoTxt())}, today.`;
  $('#billChip').innerHTML=`<span class="bl">My bill </span><b>${m0(tb)}</b><span class="bl">/mo</span> <span class="up">${pct(c)}</span>`;$('#billChip').title=`Your month vs ${yl(BY)}`;
  const S=MF.map(([k,nm])=>{const rs=R.filter(r=>r.f.sec===k);return {k,n:nm,d:tot(rs,r=>r.a-r.then)}}).filter(s=>Math.abs(s.d)>0.5).sort((a,b)=>b.d-a.d);
  const cheap=R.filter(r=>r.a-r.then<-0.5).sort((a,b)=>(a.a-a.then)-(b.a-b.then));
@@ -1575,8 +1605,51 @@ $('#bMode').addEventListener('click',e=>{const b=e.target.closest('[data-bm]');i
 $('#bMyCtl').addEventListener('input',e=>{if(e.target.id!=='mPc')return;MY.pc=e.target.value;saveMine();$('#mProv').textContent=provMsg();
  $$('#bRows [data-mf]').forEach(i=>{i.placeholder=Math.round(bench(MFL.find(x=>x.id===i.dataset.mf)).m)});updateMy()});
 $('#bMyCtl').addEventListener('change',e=>{if(e.target.id!=='mTen')return;MY.ten=+e.target.value;saveMine();buildMy();$('#mTen').focus()});
-$('#bRows').addEventListener('input',e=>{const i=e.target.closest('[data-mf]');if(!i)return;const v=parseFloat(i.value);if(v>0)MY.v[i.dataset.mf]=Math.min(v,1e6);else delete MY.v[i.dataset.mf];saveMine();updateMy()});
+$('#bRows').addEventListener('input',e=>{const i=e.target.closest('[data-mf]');if(!i)return;const v=parseFloat(i.value);if(v>0)MY.v[i.dataset.mf]=Math.min(v,1e6);else delete MY.v[i.dataset.mf];saveMine();updateMy();renderNext()});
 $('#bFoot').addEventListener('click',e=>{if(e.target.id!=='mClear')return;MY.v={};saveMine();buildMy();$('#bRows input')&&$('#bRows input').focus()});
+/* ---------- hero: the grocery cart, in dollars or minutes of work ---------- */
+let GU='d';
+const wNow=wage(2026),wAt=y=>wage(y);
+const fmtMin=m=>m>=90?`${Math.floor(m/60)} h ${String(Math.round(m%60)).padStart(2,'0')} min`:`${m<10?m.toFixed(1):Math.round(m)} min`;
+$('#gYr').innerHTML=YRS.map(([y,l])=>`<button class="pill" data-by="${y}">${l}</button>`).join('');
+function renderCartHero(){
+ $$('#gYr [data-by]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.by===BY));
+ $$('#gUnit [data-gu]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.gu===GU));
+ const rows=Object.entries(CART).filter(([id,q])=>q>0&&byId(id)).map(([id,q])=>{const p=byId(id);return {p,q,a:q*pAt(p,BY),b:q*pNow(p),e:isEst(p,BY)}});
+ const ta=tot(rows,r=>r.a),tb=tot(rows,r=>r.b),M=GU==='m';
+ const fa=v=>M?fmtMin(v/wAt(BY)*60):money(v),fb=v=>M?fmtMin(v/wNow*60):money(v);
+ $('#gSub').textContent=`${yl(BY)} vs October 2026${M?' · minutes at the average wage':''}`;
+ $('#gRows').innerHTML=rows.map(r=>`<button class="rr" data-id="${r.p.id}"><span>${r.q>1?r.q+' × ':''}${esc(r.p.name.toUpperCase())} <span class="t">${esc(r.p.size)}</span></span><span class="t">${fa(r.a)}${r.e?'*':''}</span><span>${fb(r.b)}</span></button>`).join('');
+ $('#gThen').textContent=fa(ta);$('#gNow').textContent=fb(tb);
+ const ma=ta/wAt(BY)*60,mb=tb/wNow*60;
+ $('#gChg').innerHTML=M?`<span class="${mb>ma?'up':'dn'}">${mb>ma?'+':'−'}${fmtMin(Math.abs(mb-ma))}</span> of work for the same cart`:`<span class="up">${pct(tb/ta-1)}</span> for the same cart · all prices ${pct(cpiChg(BY))}`;
+ $('#gFoot').innerHTML=M?`Prices rose ${pct(tb/ta-1)}, but the average wage rose ${pct(wNow/wAt(BY)-1)}.<br>${mb>ma?'So the cart takes longer to earn than in '+yl(BY)+'.':'So the cart takes less time to earn than in '+yl(BY)+', on average.'}<br><button class="lnk2" data-sec="food" data-line="groc" data-cart="1">Change what’s in the cart ›</button>`:`Same food, same amounts.<br>It costs <b>${money(tb-ta)} more a month</b> than in ${yl(BY)}.<br><button class="lnk2" data-sec="food" data-line="groc" data-cart="1">Change what’s in the cart ›</button>`;
+ $('#gKey').innerHTML=`<div><b class="up">${pct(tb/ta-1)}</b><span>your grocery cart since ${yl(BY)}</span></div><div><b>${pct(cpiChg(BY))}</b><span>all prices (the CPI)</span></div><div><b class="${wNow/wAt(BY)-1>=tb/ta-1?'dn':'up'}">${pct(wNow/wAt(BY)-1)}</b><span>the average hourly wage: ${wNow/wAt(BY)-1>=tb/ta-1?'ahead of':'behind'} your groceries</span></div>`;
+ $('#gNote').innerHTML=`A month of groceries for a typical household, at StatCan’s average shelf prices.${rows.some(r=>r.e)?' * estimated from the food price index.':''} ${M?'Minutes of work use the average hourly wage before tax (latest: 2025, $'+wNow.toFixed(2)+'). ':''}Tap an item for its story. This cart is the groceries line of your whole month below.`;
+}
+$('#gYr').addEventListener('click',e=>{const b=e.target.closest('[data-by]');if(b){BY=+b.dataset.by;renderHero();b.focus()}});
+$('#gUnit').addEventListener('click',e=>{const b=e.target.closest('[data-gu]');if(b){GU=b.dataset.gu;renderCartHero();b.focus()}});
+$('#gRows').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)openItem(b.dataset.id)});
+$('#gFoot').addEventListener('click',e=>{const b=e.target.closest('[data-sec]');if(b)goSec(b.dataset.sec,b.dataset.line,'bInside')});
+
+/* ---------- what's next: 2027 to 2030 ---------- */
+const yoy=D.cpi[D.cpi.length-1]/D.cpi[D.cpi.length-13]-1,p1=v=>(v*100).toFixed(1)+'%';
+function monthNow(){if(MODE==='m'){const R=myLines();return {t:tot(R,r=>r.a),gas:(R.find(r=>r.f.id==='gas')||{a:0}).a,who:'your month'}}return {t:tot(B.lines,nowV),gas:nowV(byL('gas')),who:'the typical month'}}
+function renderNext(){
+ const m=monthNow(),gp=pNow(byId('gas')),litres=m.gas/gp,exc=litres*0.10;
+ const yrs=[2027,2028,2029,2030],at=(r,k)=>m.t*Math.pow(1+r,k);
+ const rows=yrs.map((y,k)=>({y,a:at(0.02,k+1),b:at(yoy,k+1)}));
+ const last=rows[rows.length-1];
+ $('#next').innerHTML=`<div class="nxgrid"><div><div class="kicker" style="margin:0">What’s next</div><h3 class="mh">Where ${m.who} heads by 2030</h3>
+ <p class="mute" style="font-size:15px;margin:6px 0 12px">Inflation “coming down” still means a bigger bill every year. Here is ${m.who} (${m0(m.t)}) grown at the Bank of Canada’s 2% target, and at the latest yearly pace (${p1(yoy)}, November 2026). Neither is a forecast.</p>
+ <table class="nxt"><thead><tr><th>Year</th><th>At 2%</th><th>At ${p1(yoy)}</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.y}</td><td>${m0(r.a)}</td><td>${m0(r.b)}</td></tr>`).join('')}</tbody></table>
+ <p class="note">Even at the 2% target, the month costs about <b>${m0(last.a-m.t)} more by 2030</b> than today. Prices only fall if inflation goes below zero, which has happened for six months since 2000.</p></div>
+ <div><h4 style="font-weight:500;font-size:18px;margin:4px 0 8px">Changes already scheduled</h4>
+ <div class="drv d-up"><div class="meta">Feb 1 and Apr 1, 2027 · Federal government</div><h4>The fuel excise tax comes back</h4><p>Half returns February 1 and the rest April 1, putting up to 10¢ a litre back on gasoline. For ${m.who}’s gas (about ${Math.round(litres)} litres a month) that is roughly <b>${m0(exc)} more a month</b>.</p><div class="srcs">Sources: <a href="https://www.canada.ca/en/department-finance/news/2026/10/legislation-passes-to-extend-the-federal-fuel-excise-tax-relief-for-canadians.html" target="_blank" rel="noopener">Finance Canada: Fuel excise tax relief extended</a></div></div>
+ <div class="drv d-down"><div class="meta">Early 2027 · Federal government (Bill C-42)</div><h4>A one-time grocery benefit top-up</h4><p>Lower- and modest-income households get up to $339 (single) or $679 (couple with two children). It doesn’t lower prices; it helps pay them.</p><div class="srcs">Sources: <a href="https://www.canada.ca/en/department-finance/news/2026/11/government-of-canada-tables-plan-to-ease-grocery-costs-support-homeownership-and-encourage-new-home-construction.html" target="_blank" rel="noopener">Finance Canada: Plan to ease grocery costs</a></div></div>
+ <div class="drv d-up"><div class="meta">Through 2030 · Federal regulation</div><h4>Clean fuel rules keep tightening</h4><p>Ottawa estimates they could add up to 17¢ a litre to gasoline by 2030, part of it already in today’s price.</p><div class="srcs">Sources: <a href="https://www.pbo-dpb.ca/en/publications/RP-2324-004-S-distributional-analysis-clean-fuel-regulations-analyse-distributive-reglement-combustibles-propres" target="_blank" rel="noopener">Parliamentary Budget Officer</a></div></div>
+ <p class="note">More measures on the table, from every party: <a href="#proposed">Rules: proposed ↓</a></p></div></div>`;
+}
 renderHero();renderFraud();
 if(location.hash){const id=location.hash.slice(1);if(document.getElementById(id))setTimeout(()=>goTo(id),60)}
 }

@@ -81,9 +81,16 @@
 .mr p{margin:2px 0;font-size:14px;color:var(--mute)}.mr .lnk{border:0;background:none;color:var(--up);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;padding:4px 0;min-height:32px}
 .mkey{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin:0 0 6px}.mkey i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}
 @media(max-width:900px){.mgrid{grid-template-columns:minmax(0,1fr)}.msum{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.mgrid2{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:28px;align-items:start;margin-top:22px}
+#month #bWhere{margin-top:0;max-width:none}#month #bWhere>h4:first-child{margin-top:0}
+#next{margin-top:24px;padding:20px}.nxgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px}
+.nxt{border-collapse:collapse;width:100%;max-width:420px;font-variant-numeric:tabular-nums;font-size:16px}.nxt th,.nxt td{text-align:right;padding:6px 10px;border-bottom:1px solid var(--rule)}.nxt th:first-child,.nxt td:first-child{text-align:left}.nxt th{font-weight:500;font-size:13.5px;color:var(--mute)}
+#gUnit{margin:0 0 8px}#gUnit .pill{font-size:14.5px}
+@media(max-width:900px){.mgrid2,.nxgrid{grid-template-columns:minmax(0,1fr)}}
+.gkh{font-weight:500;font-size:19px;margin:30px 0 8px}.gkey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.gkey div{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:12px 14px}.gkey b{display:block;font-size:34px;font-weight:500;line-height:1.05}.gkey span{font-size:14px;color:var(--mute)}
 </style>
 <section id="bill" class="chap"><div class="wrap">
- <div class="kicker"><span class="cn">1</span> Your bill, line by line</div>
+ <div class="kicker">Line by line</div>
  <h2>Every line on the bill, and what moved it</h2>
  <p class="lede" style="max-width:44em;margin-top:10px">Pick a section, then a line, to see what pushed it up or held it down. Groceries come from your own cart.</p>
 
