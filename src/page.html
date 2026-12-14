@@ -79,15 +79,16 @@ nav.scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}nav 
   <div id="bWhere"></div>
  </div>
  <div class="card rc" id="bill0">
-  <div class="rch"><h3>Same life. Different year.</h3><div class="seg" id="bYr" role="group" aria-label="Compare with year"></div></div>
-  <div class="paper" aria-live="polite">
-   <div class="rhd">ONE MONTH · TYPICAL CANADIAN HOUSEHOLD<br><span id="bSub"></span></div>
+  <div class="rch"><h3>Same life. Different year.</h3><div class="seg" id="bMode" role="group" aria-label="Whose bill"><button class="pill" data-bm="t">Typical household</button><button class="pill" data-bm="m">✎ My own bill</button></div><div class="seg" id="bYr" role="group" aria-label="Compare with year"></div></div>
+  <div class="paper">
+   <div class="rhd"><span id="bHd">ONE MONTH · TYPICAL CANADIAN HOUSEHOLD</span><br><span id="bSub"></span></div>
+   <div id="bMyCtl" hidden></div>
    <div id="bRows"></div>
    <div class="rtot"><span>TOTAL</span><span id="bThen"></span><b id="bNow"></b></div>
-   <div class="rchg" id="bChg"></div>
+   <div class="rchg" id="bChg" aria-live="polite"></div>
    <div class="rft" id="bFoot"></div>
   </div>
-  <p class="note" style="margin-top:10px">What the average household spent in 2019 (StatCan Survey of Household Spending), repriced year by year with each line’s own price index. Tap a section to open it.</p>
+  <p class="note" id="bNote" style="margin-top:10px">What the average household spent in 2019 (StatCan Survey of Household Spending), repriced year by year with each line’s own price index. Tap a section to open it.</p>
  </div>
 </div>
 </div>

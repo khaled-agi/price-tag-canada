@@ -117,7 +117,11 @@ $('#bYr').innerHTML=YRS.map(([y,l])=>`<button class="pill" data-by="${y}" aria-p
 let anim=null;
 function renderHero(){
  $$('#bYr [data-by]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.by===BY));
+ $$('#bMode [data-bm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bm===MODE));
  $('#bSub').textContent=`${yl(BY)} prices vs ${NOW}`;
+ $('#bMyCtl').hidden=MODE!=='m';
+ if(MODE==='m'){$('#bHd').textContent='ONE MONTH · MY HOUSEHOLD';$('#bNote').textContent='Your regular monthly bills. Grey numbers are what a typical household like yours pays now (StatCan’s 2023 Survey of Household Spending by home type, scaled to your province, at today’s prices). The middle column is what the same thing would have cost in the year you pick. Buying a car, furniture and repairs are left out. Nothing you type leaves this browser.';cancelAnimationFrame(anim&&anim.f);anim=null;buildMy();renderBill();return}
+ $('#bHd').textContent='ONE MONTH · TYPICAL CANADIAN HOUSEHOLD';$('#bNote').textContent='What the average household spent in 2019 (StatCan Survey of Household Spending), repriced year by year with each line’s own price index. Tap a section to open it, or switch to “My own bill” to use your own numbers.';
  const S=SEC.map(([k,n])=>{const ls=lines(k);return {k,n,a:tot(ls,l=>thenV(l,BY)),b:tot(ls,nowV)}});
  $('#bRows').innerHTML=S.map(s=>`<button class="rr" data-sec="${s.k}"><span>${esc(s.n.toUpperCase())} <span class="t">›</span></span><span class="t">${m0(s.a)}</span><span>${m0(s.b)}</span></button>`).join('');
  const ta=tot(S,s=>s.a),tb=tot(S,s=>s.b),c=tb/ta-1;
@@ -134,7 +138,7 @@ function renderHero(){
  const bar=(lab,d,attr)=>`<button class="wb" ${attr}><span class="wl">${lab}</span><span class="wt"><i style="width:${(Math.abs(d)/mx*100).toFixed(1)}%;background:var(--${d>=0?'up':'down'})"></i></span><span class="wv ${d>=0?'up':'dn'}">${d>=0?'+':'−'}${m0(Math.abs(d))}</span></button>`;
  $('#bWhere').innerHTML=`<h4>Where the extra ${m0(tb-ta)} a month went</h4>`+ds.map(s=>bar(esc(s.n),s.d,`data-sec="${s.k}"`)).join('')+
   (cheap.length?`<h4 style="margin-top:12px">Lines that got cheaper</h4>`+cheap.map(o=>bar(esc(o.l.name),o.d,`data-sec="${o.l.sec}" data-line="${o.l.id}"`)).join(''):'');
- renderBill();if(typeof renderMine==='function'&&$('#mOut'))renderMine();
+ renderBill();
 }
 $('#bYr').addEventListener('click',e=>{const b=e.target.closest('[data-by]');if(b){BY=+b.dataset.by;renderHero()}});
 function goSec(k,line,tgt){BT=k;BL=line||null;renderBill();goTo(tgt||'bill')}
@@ -316,40 +320,47 @@ const MF=[['home','Home',[['rent','Rent','',['53'],[3]],['mort','Mortgage paymen
  ['energy','Energy',[['elec','Electricity','',['70'],[1,2,3],1],['gasn','Home heating','natural gas or oil',['71','72'],[1,2,3],1],['gas','Gas for the car','',['177'],[1,2,3],1]]],
  ['move','Getting around & services',[['cins','Car insurance','',['173'],[1,2,3],1],['transit','Transit fares and passes','',['183'],[1,2,3],1],['phone','Phone plans','cell and landline',['85','84'],[1,2,3]],['net','Home internet','',['87'],[1,2,3]],['care','Child care','after any subsidy',['108'],[1,2,3],1]]]];
 const MFL=MF.flatMap(g=>g[2].map(f=>({id:f[0],lab:f[1],hint:f[2],cats:f[3],ten:f[4],zero:!!f[5],sec:g[0]})));
-let MY={pc:'',ten:3,v:{}};try{const o=JSON.parse(localStorage.getItem('ptc-mine'));if(o&&typeof o==='object'&&o.v)MY={pc:''+(o.pc||''),ten:[1,2,3].includes(o.ten)?o.ten:3,v:o.v}}catch(e){}
+let MY={pc:'',ten:3,v:{}};try{const o=JSON.parse(localStorage.getItem('ptc-mine'));if(o&&typeof o==='object'&&o.v)MY={pc:''+(o.pc||''),ten:[1,2,3].includes(o.ten)?o.ten:3,v:o.v,mode:o.mode}}catch(e){}
 const saveMine=()=>{try{localStorage.setItem('ptc-mine',JSON.stringify(MY))}catch(e){}};
 const provOf=pc=>{const c=(pc||'').trim().toUpperCase()[0];return PROV[c]||null};
 function bench(f){const pr=provOf(MY.pc),P=pr?BN.prov[pr[0]]:null,CA=BN.prov.CA,ti={1:1,2:2,3:3}[MY.ten];let a=0,est=false;
  for(const c of f.cats){const tv=BN.ten[c][ti];if(tv==null)continue;let r=1;if(P){if(P[c]!=null&&CA[c])r=P[c]/CA[c];else est=true}a+=tv*r}
  const l=byL(f.id);return {m:a/12*l.now/l.idx[BN.year],est}}
-function renderMineForm(){
- const pr=provOf(MY.pc);$('#mPc').value=MY.pc;
- $('#mProv').textContent=MY.pc?(pr?(pr[0]==='CA'?`Territories: StatCan has no figures here, so we compare with Canada`:`Comparing with ${pr[1]}`):'Not a Canadian postal code'):'Comparing with Canada';
- $$('#mTen [data-ten]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ten===MY.ten));
- $('#mFields').innerHTML=MF.map(([k,n,fs])=>{const vis=fs.filter(f=>f[4].includes(MY.ten));return vis.length?`<fieldset class="mset"><legend>${esc(n)}</legend>${vis.map(f=>{const F=MFL.find(x=>x.id===f[0]),b=bench(F);return `<label class="mf"><span>${esc(F.lab)}${F.hint?`<small>${esc(F.hint)}</small>`:''}</span><span class="money"><span>$</span><input type="number" min="0" step="1" inputmode="decimal" data-mf="${F.id}" value="${MY.v[F.id]??''}" placeholder="${Math.round(b.m)}" aria-label="${esc(F.lab)}, dollars a month"></span></label>`}).join('')}</fieldset>`:''}).join('')+'<p class="note">Grey numbers are what a typical household like yours pays now. Type over them.</p>';
+/* my own bill, typed straight into the receipt */
+let MODE=MY.mode==='m'?'m':'t';
+const whoTxt=()=>{const pr=provOf(MY.pc);return `${TEN[MY.ten]}s in ${pr&&pr[0]!=='CA'?pr[1]:'Canada'}`};
+const provMsg=()=>{const pr=provOf(MY.pc);return MY.pc?(pr?(pr[0]==='CA'?'Territories: using Canada':pr[1]):'Not a Canadian postal code'):'Canada'};
+const myLines=()=>MFL.filter(f=>f.ten.includes(MY.ten)).map(f=>{const l=byL(f.id),typ=bench(f),mine=MY.v[f.id]>0,a=mine?+MY.v[f.id]:typ.m;return {f,l,typ:typ.m,est:typ.est,mine,a,then:a*iv(l,BY)/l.now}});
+function buildMy(){
+ $('#bMyCtl').innerHTML=`<label>Postal code <input id="mPc" maxlength="7" placeholder="M5V 2T6" autocomplete="postal-code" value="${esc(MY.pc)}"></label><span id="mProv" class="mute">${esc(provMsg())}</span><select id="mTen" aria-label="Your home"><option value="3">I rent</option><option value="1">I own, with a mortgage</option><option value="2">I own, no mortgage</option></select>`;
+ $('#mTen').value=MY.ten;
+ $('#bRows').innerHTML=MF.map(([k,n])=>{const vis=myLines().filter(r=>r.f.sec===k);return vis.length?`<button class="rsec" data-sec="${k}">${esc(n.toUpperCase())} ›</button>`+vis.map(r=>`<div class="rr ed"><span class="nm">${esc(r.f.lab)}${r.f.hint?`<small>${esc(r.f.hint)}</small>`:''}</span><span class="t" data-then="${r.f.id}"></span><span class="ein"><span>$</span><input type="number" min="0" step="1" inputmode="decimal" data-mf="${r.f.id}" value="${MY.v[r.f.id]??''}" placeholder="${Math.round(r.typ)}" aria-label="${esc(r.f.lab)}: your monthly amount (typical ${Math.round(r.typ)} dollars)"></span></div>`).join(''):''}).join('');
+ updateMy();
 }
-function renderMine(){
- const pr=provOf(MY.pc),where=pr&&pr[0]!=='CA'?pr[1]:'Canada',who=`${TEN[MY.ten]}s in ${where}`;
- const rows=MFL.filter(f=>f.ten.includes(MY.ten)&&MY.v[f.id]>0).map(f=>{const l=byL(f.id),a=+MY.v[f.id],b=bench(f),then=a*iv(l,BY)/l.now;return {f,l,a,b,then,inc:a-then}});
- if(!rows.length){$('#mOut').innerHTML=`<div class="msum"><div><b>?</b><span>Your month</span></div><div><b>${pct(cpiChg(BY))}</b><span>All prices since ${yl(BY)}</span></div><div><b>?</b><span>Your own inflation</span></div></div><p class="mute">Start with one line, like rent or groceries. Each one you fill in is compared with ${esc(who)}, and split into what the same thing cost in ${yl(BY)} and what higher prices added since.</p>`;return}
- const A=tot(rows,r=>r.a),T=tot(rows,r=>r.b.m),TH=tot(rows,r=>r.then),my=A/TH-1;
- const mx=r=>Math.max(r.a,r.b.m)*1.08;
- $('#mOut').innerHTML=`<div class="msum"><div><b>${m0(A)}</b><span>Your month, ${rows.length} line${rows.length>1?'s':''}<br>${Math.abs(A/T-1)<0.05?'about the same as':A>T?pct(A/T-1).replace('+','')+' more than':pct(T/A-1).replace('+','')+' less than'} typical (${m0(T)})</span></div><div><b class="up">+${m0(A-TH)}</b><span>of it is price increases since ${yl(BY)}; the same things cost ${m0(TH)} then</span></div><div><b class="${my>cpiChg(BY)?'up':'dn'}">${pct(my)}</b><span>Your own inflation since ${yl(BY)}, vs ${pct(cpiChg(BY))} for all prices</span></div></div>
- <div class="mkey"><span><i style="background:color-mix(in srgb,var(--ink) 40%,transparent)"></i>What it cost in ${yl(BY)}</span><span><i style="background:var(--up)"></i>Added by higher prices</span><span><i style="background:var(--ink);width:2px"></i>Typical for ${esc(who)}</span></div>
- ${rows.sort((x,y)=>y.a-x.a).map(r=>{const M=mx(r),w=v=>(Math.max(0,v)/M*100).toFixed(1),d=r.a/r.b.m-1,c=r.a/r.then-1;
-  const bar=r.inc>=0?`<i class="mb" style="width:${w(r.then)}%"></i><i class="mi" style="left:${w(r.then)}%;width:${w(r.inc)}%"></i>`:`<i class="md" style="width:${w(r.a)}%"></i>`;
-  return `<div class="mr"><div class="mt"><b>${esc(r.f.lab)}</b><span>${m0(r.a)} <span class="mute">vs typical ${m0(r.b.m)}</span> <span class="${d>=0?'up':'dn'}">${Math.abs(d)<0.05?'about the same':(d>0?pct(d)+' more':pct(-d).replace('+','')+' less')}</span></span></div>
-  <div class="mtrack" role="img" aria-label="${esc(r.f.lab)}: you pay ${m0(r.a)}, typical ${m0(r.b.m)}; ${m0(r.then)} of it at ${yl(BY)} prices">${bar}<span class="tk" style="left:${w(r.b.m)}%"><em>typical</em></span></div>
-  <p>${r.inc>=0?`The same thing cost about ${m0(r.then)} in ${yl(BY)}: higher prices add <b class="up">${m0(r.inc)}</b> a month (${pct(c)}).`:`This line got cheaper: the same thing cost about ${m0(r.then)} in ${yl(BY)} (${pct(c)}).`}${r.f.id==='mort'?' If your rate is locked in, your payment hasn’t changed yet; this shows the pressure at renewal.':''}${r.f.zero?` Typical includes households that pay $0 for this.`:''}${r.b.est?' No provincial figure for this line, so we use Canada’s.':''} <button class="lnk" data-sec="${r.l.sec}" data-line="${r.l.id}">Why it moved ›</button></p></div>`}).join('')}
- <p class="note">“Typical” is the average for ${esc(who)}: StatCan’s 2023 Survey of Household Spending, Canada figures by home type scaled to your province, then brought to ${NOW} prices with each line’s price index. Postal codes only tell us the province; StatCan doesn’t publish spending by neighbourhood. Averages are pulled up by big spenders, so many people pay less.</p>`;
+function updateMy(){
+ const R=myLines(),ta=tot(R,r=>r.then),tb=tot(R,r=>r.a),c=tb/ta-1,n=R.filter(r=>r.mine).length;
+ R.forEach(r=>{const e=$(`#bRows [data-then="${r.f.id}"]`);if(e)e.textContent=m0(r.then)});
+ $('#bThen').textContent=m0(ta);$('#bNow').textContent=m0(tb);
+ $('#bChg').innerHTML=`<span class="${c>=cpiChg(BY)?'up':'dn'}">${pct(c)}</span> your month since ${yl(BY)} · all prices ${pct(cpiChg(BY))}`;
+ $('#bFoot').innerHTML=n?`You filled in ${n} of ${R.length} lines; grey ones are typical for ${esc(whoTxt())}.<br>Higher prices add <b>${m0(tb-ta)} a month</b> to your bill since ${yl(BY)}.<br><button class="lnk2" id="mClear">Clear my numbers</button>`:`Type over any grey number with what you pay.<br>Grey numbers are typical for ${esc(whoTxt())}, today.`;
+ $('#billChip').innerHTML=`<span class="bl">My bill </span><b>${m0(tb)}</b><span class="bl">/mo</span> <span class="up">${pct(c)}</span>`;$('#billChip').title=`Your month vs ${yl(BY)}`;
+ const S=MF.map(([k,nm])=>{const rs=R.filter(r=>r.f.sec===k);return {k,n:nm,d:tot(rs,r=>r.a-r.then)}}).filter(s=>Math.abs(s.d)>0.5).sort((a,b)=>b.d-a.d);
+ const cheap=R.filter(r=>r.a-r.then<-0.5).sort((a,b)=>(a.a-a.then)-(b.a-b.then));
+ const mx=Math.max(1,...S.map(s=>Math.abs(s.d)),...cheap.map(r=>r.then-r.a));
+ const bar=(lab,d,attr)=>`<button class="wb" ${attr}><span class="wl">${lab}</span><span class="wt"><i style="width:${(Math.abs(d)/mx*100).toFixed(1)}%;background:var(--${d>=0?'up':'down'})"></i></span><span class="wv ${d>=0?'up':'dn'}">${d>=0?'+':'−'}${m0(Math.abs(d))}</span></button>`;
+ const M=R.filter(r=>r.mine),my=M.length?tot(M,r=>r.a)/tot(M,r=>r.then)-1:null;
+ const cmp=M.length?`<h4 style="margin-top:18px">How your lines compare with ${esc(whoTxt())}</h4><div class="mkey"><span><i style="background:color-mix(in srgb,var(--ink) 40%,transparent)"></i>What it cost in ${yl(BY)}</span><span><i style="background:var(--up)"></i>Added by higher prices</span><span><i style="background:var(--ink);width:2px"></i>Typical</span></div>`+M.sort((x,y)=>y.a-x.a).map(r=>{const W=Math.max(r.a,r.typ)*1.08,w=v=>(Math.max(0,v)/W*100).toFixed(1),d=r.a/r.typ-1,inc=r.a-r.then;
+   const br=inc>=0?`<i class="mb" style="width:${w(r.then)}%"></i><i class="mi" style="left:${w(r.then)}%;width:${w(inc)}%"></i>`:`<i class="md" style="width:${w(r.a)}%"></i>`;
+   return `<div class="mr"><div class="mt"><b>${esc(r.f.lab)}</b><span>${m0(r.a)} <span class="mute">vs ${m0(r.typ)}</span> <span class="${d>=0?'up':'dn'}">${Math.abs(d)<0.05?'about typical':(d>0?pct(d)+' more':pct(-d).replace('+','')+' less')}</span></span></div><div class="mtrack" role="img" aria-label="${esc(r.f.lab)}: you pay ${m0(r.a)}, typical ${m0(r.typ)}; ${m0(r.then)} of it at ${yl(BY)} prices">${br}<span class="tk" style="left:${w(r.typ)}%"><em>typical</em></span></div><p>${inc>=0?`Higher prices add ${m0(inc)} a month since ${yl(BY)}.`:`Cheaper than in ${yl(BY)} by ${m0(-inc)} a month.`}${r.f.id==='mort'?' If your rate is locked in, this shows the pressure at renewal.':''}${r.f.zero?' Typical includes households that pay $0.':''}${r.est?' No provincial figure; Canada used.':''} <button class="lnk" data-sec="${r.l.sec}" data-line="${r.l.id}">Why it moved ›</button></p></div>`}).join(''):'';
+ $('#bWhere').innerHTML=(my!=null?`<div class="msum1"><b class="${my>cpiChg(BY)?'up':'dn'}">${pct(my)}</b><span>Your own inflation since ${yl(BY)} on the lines you filled in, vs ${pct(cpiChg(BY))} for all prices</span></div>`:'')+`<h4>Where your extra ${m0(tb-ta)} a month went</h4>`+S.map(s=>bar(esc(s.n),s.d,`data-sec="${s.k}"`)).join('')+(cheap.length?`<h4 style="margin-top:12px">Lines that got cheaper</h4>`+cheap.map(r=>bar(esc(r.f.lab),r.a-r.then,`data-sec="${r.l.sec}" data-line="${r.l.id}"`)).join(''):'')+cmp;
 }
-$('#mPc').addEventListener('input',e=>{MY.pc=e.target.value;saveMine();const pr=provOf(MY.pc);$('#mProv').textContent=MY.pc?(pr?(pr[0]==='CA'?'Territories: StatCan has no figures here, so we compare with Canada':`Comparing with ${pr[1]}`):'Not a Canadian postal code'):'Comparing with Canada';
- $$('#mFields [data-mf]').forEach(i=>{i.placeholder=Math.round(bench(MFL.find(x=>x.id===i.dataset.mf)).m)});renderMine()});
-$('#mTen').addEventListener('click',e=>{const b=e.target.closest('[data-ten]');if(!b)return;MY.ten=+b.dataset.ten;saveMine();renderMineForm();renderMine();b.focus()});
-$('#mFields').addEventListener('input',e=>{const i=e.target.closest('[data-mf]');if(!i)return;const v=parseFloat(i.value);if(v>0)MY.v[i.dataset.mf]=Math.min(v,1e6);else delete MY.v[i.dataset.mf];saveMine();renderMine()});
-$('#mClear').addEventListener('click',()=>{MY.v={};saveMine();renderMineForm();renderMine()});
-$('#mOut').addEventListener('click',e=>{const b=e.target.closest('[data-line]');if(b)goSec(b.dataset.sec,b.dataset.line,'bStory')});
-renderMineForm();
+function setMode(m){MODE=m;MY.mode=m;saveMine();renderHero()}
+$('#bMode').addEventListener('click',e=>{const b=e.target.closest('[data-bm]');if(b){setMode(b.dataset.bm);b.focus()}});
+$('#bMyCtl').addEventListener('input',e=>{if(e.target.id!=='mPc')return;MY.pc=e.target.value;saveMine();$('#mProv').textContent=provMsg();
+ $$('#bRows [data-mf]').forEach(i=>{i.placeholder=Math.round(bench(MFL.find(x=>x.id===i.dataset.mf)).m)});updateMy()});
+$('#bMyCtl').addEventListener('change',e=>{if(e.target.id!=='mTen')return;MY.ten=+e.target.value;saveMine();buildMy();$('#mTen').focus()});
+$('#bRows').addEventListener('input',e=>{const i=e.target.closest('[data-mf]');if(!i)return;const v=parseFloat(i.value);if(v>0)MY.v[i.dataset.mf]=Math.min(v,1e6);else delete MY.v[i.dataset.mf];saveMine();updateMy()});
+$('#bFoot').addEventListener('click',e=>{if(e.target.id!=='mClear')return;MY.v={};saveMine();buildMy();$('#bRows input')&&$('#bRows input').focus()});
 renderHero();renderFraud();
 if(location.hash){const id=location.hash.slice(1);if(document.getElementById(id))setTimeout(()=>goTo(id),60)}
 }
