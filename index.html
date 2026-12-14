@@ -53,7 +53,7 @@ nav.scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}nav 
 .stat{border:1px solid var(--rule);background:var(--panel);border-radius:14px;padding:14px}.stat b{display:block;font-size:34px;font-weight:500;line-height:1.1}.stat span{font-size:14px;color:var(--mute);display:block;line-height:1.35}
 .card{background:var(--panel);border:1px solid var(--rule);border-radius:20px;padding:20px}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute)}.sw{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:20px}.hero .hl{display:contents}.hero .hl>*{order:3}.hero .hl>.kicker,.hero .hl>h1,.hero .hl>.lede{order:1}#gcart{order:2}.hero .hl>h1,.hero .hl>.lede{margin:0}}
 @media(min-width:861px){.hero{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}}
 @media(max-width:420px){.rr,.rtot{grid-template-columns:minmax(0,1fr) 4.6em 4.8em;gap:6px}.paper{padding:14px 12px;font-size:13px}}
 .rch{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.rch .pill{padding:6px 12px;font-size:14px;min-height:40px}
@@ -67,7 +67,7 @@ nav.scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}nav 
 </style>
 <main id="top" class="wrap">
 <div class="hero">
- <div>
+ <div class="hl">
   <div class="kicker">Canada’s prices · Statistics Canada data, 2000 to November 2026</div>
   <h1>Inflation is cooling. So why is everything still so expensive?</h1>
   <p class="lede">Because inflation measures how <em>fast</em> prices are rising, not how high they are. When the rate “falls” to 2.4%, prices are still climbing, just more slowly. And they almost never come back down: since 2000, Canada’s overall price level has been lower than a year earlier in only six months.</p>
