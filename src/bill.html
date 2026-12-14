@@ -1,0 +1,53 @@
+<style>
+#bWhere{margin-top:26px;max-width:560px}#bWhere h4{font-weight:500;font-size:18px;margin:16px 0 4px}
+.wb,.hb{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 4.6em;gap:10px;align-items:center;width:100%;border:0;background:none;padding:5px 4px;text-align:left;font-size:14.5px;line-height:1.25;color:inherit;font-family:inherit}
+.wb{cursor:pointer;border-radius:6px;min-height:36px}.wb:hover,.wb:focus-visible{background:var(--soft)}
+.wt{height:10px;background:var(--soft);border-radius:5px;overflow:hidden}.wt i{display:block;height:100%;border-radius:0 4px 4px 0;min-width:2px}
+.wv{text-align:right;font-variant-numeric:tabular-nums}.hb .wl small{display:block;color:var(--mute);font-size:12.5px}
+.hb{grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.6em;padding:8px 0;border-top:1px solid var(--rule)}
+.btabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:24px 0 16px}
+.btab{border:1px solid var(--rule);background:var(--panel);border-radius:14px;padding:10px 14px;text-align:left;cursor:pointer;min-height:64px;color:inherit;font-family:inherit}
+.btab span{display:block;font-size:18px;line-height:1.2}.btab small{display:block;font-size:13.5px;color:var(--mute);margin-top:4px;font-variant-numeric:tabular-nums}.btab small b{font-weight:500;color:var(--ink)}
+.btab[aria-selected=true]{background:var(--chip);color:var(--chipink);border-color:var(--chip)}.btab[aria-selected=true] small,.btab[aria-selected=true] small b,.btab[aria-selected=true] .up,.btab[aria-selected=true] .dn{color:var(--chipink)}
+#bLead{font-size:17px;max-width:52em;margin:0 0 14px}
+.bgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;align-items:start}
+.bgrid>.card{padding:16px}
+#bStory{scroll-margin-top:80px}#bInside{scroll-margin-top:80px;margin-top:18px}
+.dg>h4{font-size:15px;font-weight:600;letter-spacing:.02em;margin:18px 0 0}.dg.g-up>h4{color:var(--up)}.dg.g-down>h4{color:var(--down)}.dg.g-both>h4{color:var(--mute)}
+.drv{border-left:3px solid var(--mute);padding:4px 0 4px 12px;margin:10px 0;transition:outline-color .3s}.drv.d-up{border-color:var(--up)}.drv.d-down{border-color:var(--down)}
+.drv h4{font-weight:500;font-size:17px;margin:2px 0 4px;line-height:1.25;color:var(--ink)}.drv p{font-size:15px;margin:4px 0}.drv .meta{font-size:13px;color:var(--mute)}
+.drv .lnk{border:0;background:none;color:var(--up);padding:6px 0 0;cursor:pointer;font-size:14px;text-decoration:underline;min-height:32px;font-family:inherit}
+.rtag{color:var(--ink);background:var(--soft);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.flash{outline:2px solid var(--down);outline-offset:4px;border-radius:4px}
+.hgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:start}
+.bag{max-width:560px}
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.rcol h4{font-weight:500;font-size:18px;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid currentColor}.rcol.g-down h4{color:var(--down)}.rcol.g-up h4{color:var(--up)}.rcol.g-both h4{color:var(--mute)}.rcol h4 small{font-size:14px;color:var(--mute)}
+.rcard{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer;color:inherit;font-family:inherit}
+.rcard:hover,.rcard:focus-visible{border-color:var(--mute)}
+.rcard .meta{display:block;font-size:13px;color:var(--mute)}.rcard b{display:block;font-weight:500;font-size:16px;line-height:1.25;margin:2px 0}.rcard .lc{font-size:13px;color:var(--mute)}
+.bfoot{font-size:14px;color:var(--mute);margin-top:22px;max-width:60em}
+@media(max-width:900px){.bgrid,.hgrid,.rgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.btabs{grid-template-columns:repeat(2,minmax(0,1fr))}.btab span{font-size:16px}}
+@media(max-width:420px){.wb,.hb{grid-template-columns:minmax(0,8em) minmax(0,1fr) 4.4em}}
+</style>
+<section id="bill"><div class="wrap">
+ <div class="kicker">Open the bill</div>
+ <h2>Every line on the bill, and what moved it</h2>
+ <p class="lede" style="max-width:44em;margin-top:10px">Each line is what an average household spent in 2019, repriced with Statistics Canada’s price index for that line. Some lines rose far faster than inflation. A few got cheaper, some by accident and some on purpose. Pick a section, then a line, to see why.</p>
+ <div class="btabs" id="bTabs" role="tablist" aria-label="Sections of the bill"></div>
+ <div id="bPanel" role="tabpanel">
+  <p id="bLead"></p>
+  <div class="bgrid">
+   <div class="card"><div class="legend" style="margin:0 0 6px"><span>Each bar: the line’s change. Tick: all prices over the same years.</span></div><div class="imp" id="bLines"></div></div>
+   <div class="card" id="bStory"><div id="bStoryHd"></div>
+    <svg id="bChart" width="100%" height="210" role="img" style="margin-top:12px"></svg>
+    <div id="bDrv"></div></div>
+  </div>
+  <div class="card" id="bInside"></div>
+ </div>
+ <h3 id="bRulesH" style="margin-top:44px;font-size:clamp(24px,3vw,32px);scroll-margin-top:80px">Rules on your bill: <span id="rbCount"></span> government decisions, sorted by what they did to prices</h3>
+ <p class="mute" style="max-width:48em;margin-top:8px">Taxes, subsidies, interest rates, trade fights and regulations all show up on the bill. Some lowered prices, some raised them, and some did both depending on when you look. This board doesn’t say which were worth it; that depends on what each was for. Tap a rule to see the line it moved and the sources.</p>
+ <div class="rgrid" id="bRules"></div>
+ <p class="bfoot">How the bill is built: spending per household from Statistics Canada’s 2019 Survey of Household Spending (table 11-10-0222-01), divided by 12, then each line multiplied by the change in its Consumer Price Index (tables 18-10-0005-01 and 18-10-0004-01). “Now” is November 2026. Quantities stay fixed at 2019, so the bill shows price changes only, not that people now buy different things. Repairs are repriced with the homeowners’ replacement cost index, phone with telephone services, and internet starts in 2003. New-home prices come from the New Housing Price Index (18-10-0205-01).</p>
+</div></section>

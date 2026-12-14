@@ -14,12 +14,49 @@ async def run(vw,vh,tag):
         hrefs=await pg.eval_on_selector_all('nav a','els=>els.map(e=>e.getAttribute("href"))')
         miss=[h for h in hrefs if not await pg.query_selector(h)]
         ok(T('nav links resolve'),not miss,str(miss))
-        # receipt
-        t0=await pg.inner_text('#rcNow'); await pg.click('[data-ry="2000"]'); await pg.wait_for_timeout(900)
-        ok(T('receipt year switch'),'2000' in await pg.inner_text('#rcSub') and await pg.inner_text('#rcThen')!='')
-        await pg.click('#rcRows .rr[data-id="eggs"]'); await pg.wait_for_timeout(300)
-        ok(T('receipt row opens dialog'),await pg.eval_on_selector('#dlg','d=>d.open') and await pg.inner_text('#dTitle')=='Eggs')
+        # household bill hero
+        await pg.click('[data-by="2000"]'); await pg.wait_for_timeout(900)
+        ok(T('bill year switch'),'2000' in await pg.inner_text('#bSub') and await pg.inner_text('#bThen')!='')
+        ok(T('bill has 4 sections'),len(await pg.query_selector_all('#bRows .rr'))==4)
+        tot=await pg.inner_text('#bNow'); ok(T('bill total counts up to final'),tot.startswith('$4,4'),tot)
+        ok(T('where-the-extra-went bars'),len(await pg.query_selector_all('#bWhere .wb'))>=4)
+        await pg.click('[data-by="2019"]'); await pg.wait_for_timeout(200)
+        ok(T('cheaper lines listed for 2019'),'Phone plans' in await pg.inner_text('#bWhere'))
+        await pg.click('#bRows .rr[data-sec="energy"]'); await pg.wait_for_timeout(500)
+        ok(T('section row opens tab'),await pg.get_attribute('#tab-energy','aria-selected')=='true')
+        # every tab, every line: rows, chart, drivers with sources
+        bad=[]
+        for tab in ['food','home','energy','move']:
+            await pg.click(f'#tab-{tab}'); await pg.wait_for_timeout(120)
+            if not await pg.inner_text('#bInside'): bad.append(tab+':inside')
+            for lid in await pg.eval_on_selector_all('#bLines [data-line]','e=>e.map(x=>x.dataset.line)'):
+                await pg.eval_on_selector(f'#bLines [data-line="{lid}"]','e=>e.click()'); await pg.wait_for_timeout(80)
+                if len(await pg.query_selector_all('#bChart path'))<2: bad.append(lid+':chart')
+                nd=len(await pg.query_selector_all('#bDrv .drv'));ns=len(await pg.query_selector_all('#bDrv .drv .srcs a'))
+                if nd==0 or ns<nd: bad.append(f'{lid}:drivers {nd}/{ns}')
+        ok(T('all 20 bill lines show chart + sourced drivers'),not bad,str(bad))
+        await pg.focus('#tab-move'); await pg.keyboard.press('ArrowRight'); await pg.wait_for_timeout(100)
+        ok(T('tabs keyboard arrows'),await pg.get_attribute('#tab-food','aria-selected')=='true')
+        n=len(await pg.query_selector_all('#bInside .bag .rr')); ok(T('grocery bag 12 items'),n==12,str(n))
+        await pg.eval_on_selector('#bInside .bag .rr[data-id="eggs"]','e=>e.click()'); await pg.wait_for_timeout(300)
+        ok(T('bag item opens dialog'),await pg.eval_on_selector('#dlg','d=>d.open') and await pg.inner_text('#dTitle')=='Eggs')
         await pg.click('#dClose'); ok(T('dialog closes'),not await pg.eval_on_selector('#dlg','d=>d.open'))
+        await pg.click('#tab-home'); await pg.wait_for_timeout(100)
+        ok(T('house vs land bars'),len(await pg.query_selector_all('#bInside .hb'))==3)
+        await pg.click('#tab-energy'); await pg.eval_on_selector('#bLines [data-line="gas"]','e=>e.click()'); await pg.wait_for_timeout(100)
+        await pg.eval_on_selector('#bDrv [data-lens]','e=>e.click()'); await pg.wait_for_timeout(600)
+        ok(T('driver links to shelf impact'),len(await pg.query_selector_all('#lList .ir'))>0)
+        # rules board
+        n=len(await pg.query_selector_all('#bRules .rcard')); ok(T('rules board cards'),n>=20,str(n))
+        cols=await pg.eval_on_selector_all('#bRules .rcol','e=>e.map(c=>c.querySelectorAll(".rcard").length)'); ok(T('rules in all 3 directions'),all(c>0 for c in cols),str(cols))
+        bad=[]
+        for k in await pg.eval_on_selector_all('#bRules .rcard','e=>e.map(x=>x.dataset.k)'):
+            await pg.eval_on_selector(f'#bRules .rcard[data-k="{k}"]','e=>e.click()'); await pg.wait_for_timeout(60)
+            t=await pg.eval_on_selector(f'#bRules .rcard[data-k="{k}"] b','e=>e.textContent')
+            found=await pg.evaluate('t=>[...document.querySelectorAll("#bDrv .drv h4,#bInside .drv h4")].some(h=>h.textContent===t)',t)
+            if not found: bad.append(k)
+        ok(T('every rule opens its driver card'),not bad,str(bad))
+        await pg.mouse.move(0,0)
         # stats + hero chart
         ok(T('hero stats'),len(await pg.query_selector_all('#stats .stat'))==3)
         ok(T('hero chart drawn'),len(await pg.query_selector_all('#heroChart path'))>0)

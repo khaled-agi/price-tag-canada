@@ -33,7 +33,7 @@ nav.scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}nav 
 </style>
 <header><div class="wrap">
 <a class="brand" href="#top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>PRICE TAG CANADA</a>
-<nav class="scroll" aria-label="Sections"><a href="#shelf">The shelf</a><a href="#all">Every price</a><a href="#why">Why prices moved</a><a href="#tariffs">Tariffs</a><a href="#till">At the till</a><a href="#spread">Your mix</a><a href="#pay">Paycheques</a><a href="#myths">Myths</a><a href="#data">About the data</a></nav>
+<nav class="scroll" aria-label="Sections"><a href="#bill">Your bill</a><a href="#bRulesH">Rules</a><a href="#shelf">The shelf</a><a href="#all">Every price</a><a href="#why">Why prices moved</a><a href="#tariffs">Tariffs</a><a href="#till">At the till</a><a href="#spread">Your mix</a><a href="#pay">Paycheques</a><a href="#myths">Myths</a><a href="#data">About the data</a></nav>
 </div></header>
 
 <style>
@@ -68,26 +68,31 @@ nav.scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}nav 
    <div><b>“Inflation is falling”</b>Prices are still going up, just more slowly. Nothing got cheaper.</div>
    <div><b>Deflation</b>Prices actually falling. In Canada since 2000 that happened for only six months, in 2009 and 2020.</div>
   </div>
+  <div id="bWhere"></div>
  </div>
- <div class="card rc" id="receipt">
-  <div class="rch"><h3>Same cart. Different year.</h3><div class="seg" id="rcYr" role="group" aria-label="Compare with year"></div></div>
+ <div class="card rc" id="bill0">
+  <div class="rch"><h3>Same life. Different year.</h3><div class="seg" id="bYr" role="group" aria-label="Compare with year"></div></div>
   <div class="paper" aria-live="polite">
-   <div class="rhd">PRICE TAG CANADA<br><span id="rcSub"></span></div>
-   <div id="rcRows"></div>
-   <div class="rtot"><span>TOTAL</span><span id="rcThen"></span><b id="rcNow"></b></div>
-   <div class="rchg" id="rcChg"></div>
-   <div class="rft" id="rcFoot"></div>
+   <div class="rhd">ONE MONTH · TYPICAL CANADIAN HOUSEHOLD<br><span id="bSub"></span></div>
+   <div id="bRows"></div>
+   <div class="rtot"><span>TOTAL</span><span id="bThen"></span><b id="bNow"></b></div>
+   <div class="rchg" id="bChg"></div>
+   <div class="rft" id="bFoot"></div>
   </div>
-  <p class="note" style="margin-top:10px">One of each item at the Canadian average price. “Then” is that year’s average; “now” is October 2026. Tap an item for its full history.</p>
+  <p class="note" style="margin-top:10px">What the average household spent in 2019 (StatCan Survey of Household Spending), repriced year by year with each line’s own price index. Tap a section to open it.</p>
  </div>
 </div>
-<div class="card" style="margin-bottom:48px">
+</div>
+</main>
+__BILLSECTION__
+<section id="speed" style="padding-top:40px"><div class="wrap">
+<div class="card">
  <h3>The speed and the distance</h3>
  <p class="mute" style="font-size:15px;margin-top:4px">Top: what $100 of shopping in January 2000 costs now. Bottom: the inflation rate everyone quotes. The bars shrink; the line keeps climbing.</p>
  <div class="stats" id="stats"></div>
  <svg id="heroChart" width="100%" height="360" role="img" aria-label="Chart of the Canadian price level since 2000 rising steadily, above bars of the yearly inflation rate" style="margin-top:14px"></svg>
 </div>
-</main>
+</div></section>
 
 <style>
 .controls{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin:22px 0}
@@ -390,6 +395,7 @@ footer{border-top:1px solid var(--rule);padding:24px 0 40px;font-size:14px;color
 <div class="tip" id="tip" role="status"></div>
 <script id="D" type="application/json">__DATA__</script>
 <script id="A" type="application/json">__ALL__</script>
+<script id="B" type="application/json">__BILL__</script>
 <script>
 {
 const D=JSON.parse(document.getElementById('D').textContent);
@@ -419,24 +425,6 @@ const statDefs=[
  [pct(cpi[iNov26]/cpi[0]-1),'Higher prices overall than in January 2000. $100 of shopping then costs $'+(100*cpi[iNov26]/cpi[0]).toFixed(0)+' now.'],
  [pct(cpi[iNov26]/cpi[12*21]-1),'Rise since January 2021. Inflation cooled, but none of that increase was reversed.']];
 $('#stats').innerHTML=statDefs.map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
-/* ---------- receipt ---------- */
-{const RC=['milk','bread','eggs','butter','beef','chicken','bananas','apples','potatoes','pasta','pb','coffee'],RY=[[2000,'2000'],[2010,'2010'],[2019,'2019'],[2021,'2021'],[2025,'Last year']];
- const iNow=(2026-2000)*12+9;let ry=2019,anim=null;
- $('#rcYr').innerHTML=RY.map(([y,l])=>`<button class="pill" data-ry="${y}" aria-pressed="${y===ry}">${l}</button>`).join('');
- const rows=()=>RC.map(id=>D.products.find(p=>p.id===id)).map(p=>({p,a:ann(p.s,ry),b:p.s[iNow]}));
- function renderRc(){const r=rows(),ta=r.reduce((s,x)=>s+x.a,0),tb=r.reduce((s,x)=>s+x.b,0),cc=cpi[iNow]/cpiA(ry)-1,c=tb/ta-1;
-  $$('#rcYr [data-ry]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ry===ry));
-  $('#rcSub').textContent=(ry===2025?'2025':ry)+' average vs October 2026';
-  $('#rcRows').innerHTML=r.map(x=>`<button class="rr" data-id="${x.p.id}"><span>${esc(x.p.name.toUpperCase())} <span class="t">${esc(x.p.size)}</span></span><span class="t">${money(x.a)}</span><span>${money(x.b)}</span></button>`).join('');
-  $('#rcThen').textContent=money(ta);
-  const from=anim?anim.v:ta,t0=performance.now(),dur=matchMedia('(prefers-reduced-motion: reduce)').matches?0:700;cancelAnimationFrame(anim&&anim.f);anim={v:from};
-  const step=t=>{const k=dur?Math.min(1,(t-t0)/dur):1,v=from+(tb-from)*(1-Math.pow(1-k,3));anim.v=v;$('#rcNow').textContent=money(v);if(k<1)anim.f=requestAnimationFrame(step)};anim.f=requestAnimationFrame(step);
-  $('#rcChg').innerHTML=`<span class="up">${pct(c)}</span> for the same cart · all prices ${pct(cc)}`;
-  $('#rcFoot').innerHTML=`You pay <b>${money(tb-ta)}</b> more for the same ${RC.length} items than in ${ry===2025?'2025':ry}.<br>Inflation cooling makes this total grow more slowly.<br>It doesn’t make it shrink.`}
- $('#rcYr').addEventListener('click',e=>{const b=e.target.closest('[data-ry]');if(b){ry=+b.dataset.ry;renderRc()}});
- $('#rcRows').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)openItem(b.dataset.id)});
- renderRc();}
-
 /* ---------- hero chart ---------- */
 function drawHero(){
  const svg=$('#heroChart');svg.innerHTML='';const W=svg.clientWidth,H=360,L=44,R=14,T=14,mid=210,B=H-26;
@@ -860,6 +848,7 @@ const M=[
 $('#mythGrid').innerHTML=M.map(([q,a,t])=>`<div class="card myth"><div class="q">${esc(q)}</div><h3>${esc(a)}</h3><p>${esc(t)}</p></div>`).join('');
 
 renderShelf();
+__BILLJS__
 }
 </script>
 </body>

@@ -6,7 +6,9 @@ An interactive explainer that shows what inflation means at the checkout, using 
 
 ## What's on the page
 
-- **The hook.** "Inflation is cooling. So why is everything still so expensive?" with a receipt that prices the same 12-item cart in 2000, 2010, 2019, 2021 or last year against today.
+- **The hook.** "Inflation is cooling. So why is everything still so expensive?" with a one-month household bill (groceries and eating out, home, energy, getting around and services) priced in 2000, 2010, 2019, 2021 or last year against November 2026, and bars showing where the extra dollars went and which lines got cheaper.
+- **Open the bill.** Four tabs, 20 bill lines. Each line shows its change against all prices, a chart since 2000, and the documented drivers that pushed it up, held it down or cut both ways, with sources. Each tab ends with a deeper panel: the 12-item grocery bag; a new home split into building and land (New Housing Price Index) plus the first-time buyer GST rebate; the power grid and data centres; and the lines that got cheaper on purpose (child care, phone plans).
+- **Rules on your bill.** Every government decision behind a line (taxes, subsidies, interest rates, trade, immigration levels, city budgets, competition and regulation), sorted into "brought prices down", "pushed prices up" and "cut both ways", without judging which were worth it.
 
 - **The speed and the distance.** The price level (what $100 of January 2000 shopping costs now) next to the inflation rate. The bars shrink, but the line keeps climbing.
 - **The shelf.** 18 everyday items: milk, eggs, bread, butter, ground beef, chicken, bananas, apples, potatoes, sugar, coffee, flour, pasta, peanut butter, canned soup, bacon, toothpaste and gasoline. Use the year slider to see each price, compared with overall inflation and with minutes of work at the average wage.
@@ -29,6 +31,9 @@ An interactive explainer that shows what inflation means at the checkout, using 
 | [18-10-0245-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810024501) | Monthly average retail prices, 2017 onward | Item prices 2017–Oct 2026 |
 | [18-10-0001-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000101) | Gasoline (Canada); diesel and home heating oil (Toronto) | Gas 2006–Nov 2026; diesel and heating oil 2000–Nov 2026 |
 | [18-10-0004-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401) | Consumer Price Index | All-items CPI and components |
+| [18-10-0005-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000501) | Consumer Price Index, annual averages | Household bill lines 2000–2025 |
+| [11-10-0222-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1110022201) | Survey of Household Spending | 2019 spending per household for the bill |
+| [18-10-0205-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810020501) | New Housing Price Index | New homes: house vs land |
 | [14-10-0064-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410006401) | Average hourly wage | Wages 2000–2025 |
 
 Reproduced and adapted from Statistics Canada under the [Statistics Canada Open Licence](https://www.statcan.gc.ca/en/reference/licence). The event explanations cite news and government sources, linked on each card.
@@ -42,6 +47,7 @@ Reproduced and adapted from Statistics Canada under the [Statistics Canada Open 
 - **Quarterly readings for most of the 110 items.** To keep the page light, 75 of the items in table 18-10-0245-01 are stored as January, April, July and October readings (the October-to-October comparisons use real October values). The 35 items with monthly detail are the shelf items and the items with documented events. StatCan publishes all of them monthly.
 - **Diesel and heating oil** are Toronto prices; StatCan publishes these by city, not as a national average. StatCan often repeats the last heating-oil price through the summer months.
 - **Event effects.** The price change shown next to each event is measured over a fixed window from StatCan's data. It includes everything else that happened in those months, so it isn't a precise estimate of that one event's effect.
+- **The household bill** keeps 2019 quantities fixed and reprices each line with its own CPI component, so it shows price changes only. Rent, mortgage and child care are averages over all households (renters pay no mortgage, owners no rent). The mortgage line follows the mortgage interest cost index, so it shows the pressure at renewal rather than the payment of a locked-in owner. Repairs use the homeowners' replacement cost index; internet starts in 2003.
 - **"Big move"** means the yearly average price changed by 8% or more, or differed from overall inflation by 7 points or more.
 
 ## Project layout
@@ -50,6 +56,11 @@ Reproduced and adapted from Statistics Canada under the [Statistics Canada Open 
 index.html              built page (open directly or serve with GitHub Pages)
 src/page.html           page template (HTML, CSS, JS)
 src/events.js           price-driver events with sources
+src/bill.html           household bill section (markup and styles)
+src/bill.js             household bill: drivers, rules board and charts
+data/raw_bill.txt       CPI components, annual 2000–2025 plus Nov 2026, and New Housing Price Index
+data/bill.json          household bill dataset used by the page
+scripts/build_bill.py   raw_bill.txt + 2019 spending → data/bill.json (run by build_page.py)
 data/raw_old.txt        StatCan extract, table 18-10-0002-01
 data/raw_new.txt        StatCan extract, tables 18-10-0245-01, 18-10-0001-01, 18-10-0004-01
 data/raw_all_a.txt      StatCan extract, table 18-10-0245-01, more items monthly
@@ -81,4 +92,4 @@ python3 scripts/build_page.py
 
 ## Testing
 
-`tests/qa.py` (Playwright) clicks through every feature on desktop and phone sizes: navigation, receipt, shelf controls, all 18 shelf dialogs, all 113 explorer dialogs, hover price tags, event hover cards, every Why-picker item, every timeline dot, every event in the lens, calculator, and checks for JavaScript errors.
+`tests/qa.py` (Playwright) clicks through every feature on desktop and phone sizes: navigation, the household bill (years, sections, all 20 lines with sourced drivers, tab keys, inside panels, every rule card), shelf controls, all 18 shelf dialogs, all 113 explorer dialogs, hover price tags, event hover cards, every Why-picker item, every timeline dot, every event in the lens, calculator, and checks for JavaScript errors.
