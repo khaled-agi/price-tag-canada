@@ -46,26 +46,46 @@ nav.scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}nav 
 .card{background:var(--panel);border:1px solid var(--rule);border-radius:20px;padding:20px}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute)}.sw{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:861px){.hero{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}}
+@media(max-width:420px){.rr,.rtot{grid-template-columns:minmax(0,1fr) 4.6em 4.8em;gap:6px}.paper{padding:14px 12px;font-size:13px}}
+.rch{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.rch .pill{padding:6px 12px;font-size:14px;min-height:40px}
+.paper{background:light-dark(#fffdf7,#2b2824);border:1px dashed var(--rule);border-radius:6px;padding:16px 18px;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:14px;font-variant-numeric:tabular-nums;box-shadow:0 1px 0 var(--rule)}
+.rhd{text-align:center;letter-spacing:.12em;font-size:13px;margin-bottom:10px;border-bottom:1px dashed var(--rule);padding-bottom:8px}.rhd span{letter-spacing:0;color:var(--mute)}
+.rr{display:grid;grid-template-columns:minmax(0,1fr) 5.2em 5.2em;gap:8px;padding:3px 0;border:0;background:none;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}.rr:hover,.rr:focus-visible{background:var(--soft)}.rr span:nth-child(n+2),.rtot span:nth-child(n+2),.rtot b{text-align:right}.rr .t{color:var(--mute)}
+.rtot{display:grid;grid-template-columns:minmax(0,1fr) 5.2em 5.2em;gap:8px;border-top:1px dashed var(--ink);margin-top:8px;padding-top:8px;font-size:16px}.rtot b{font-weight:700}
+.rchg{text-align:right;font-size:15px;margin-top:4px}.rft{border-top:1px dashed var(--rule);margin-top:10px;padding-top:8px;text-align:center;font-size:12.5px;color:var(--mute);line-height:1.45}
+.stats{margin-top:14px}
 @media(max-width:480px){.stats{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main id="top" class="wrap">
 <div class="hero">
  <div>
   <div class="kicker">Canada’s prices · Statistics Canada data, 2000 to November 2026</div>
-  <h1>“Inflation is down” doesn’t mean your groceries got cheaper.</h1>
-  <p class="lede">Inflation measures how <em>fast</em> prices are rising, not how high they are. In November it slowed to 2.4% from 3.1%, so prices are still climbing, just a little slower. Think of a car slowing from 80 to 60 km/h: it is still moving forward, and it never drives back. A $3.00 carton of milk at 2.4% costs about $3.07 a year later, and next year’s rise starts from $3.07.</p>
+  <h1>Inflation is cooling. So why is everything still so expensive?</h1>
+  <p class="lede">Because inflation measures how <em>fast</em> prices are rising, not how high they are. When the rate “falls” to 2.4%, prices are still climbing, just more slowly. And they almost never come back down: since 2000, Canada’s overall price level has been lower than a year earlier in only six months.</p>
   <div class="pw" aria-label="Inflation in plain words">
    <div><b>Inflation</b>How fast prices are rising. 2.4% means what cost $100 a year ago costs about $102.40 now.</div>
    <div><b>“Inflation is falling”</b>Prices are still going up, just more slowly. Nothing got cheaper.</div>
    <div><b>Deflation</b>Prices actually falling. In Canada since 2000 that happened for only six months, in 2009 and 2020.</div>
   </div>
-  <div class="stats" id="stats"></div>
  </div>
- <div class="card">
-  <h3>The speed and the distance</h3>
-  <p class="mute" style="font-size:15px;margin-top:4px">Top: what $100 of shopping in January 2000 costs now. Bottom: the inflation rate everyone quotes. The bars shrink; the line keeps climbing.</p>
-  <svg id="heroChart" width="100%" height="360" role="img" aria-label="Chart of the Canadian price level since 2000 rising steadily, above bars of the yearly inflation rate"></svg>
+ <div class="card rc" id="receipt">
+  <div class="rch"><h3>Same cart. Different year.</h3><div class="seg" id="rcYr" role="group" aria-label="Compare with year"></div></div>
+  <div class="paper" aria-live="polite">
+   <div class="rhd">PRICE TAG CANADA<br><span id="rcSub"></span></div>
+   <div id="rcRows"></div>
+   <div class="rtot"><span>TOTAL</span><span id="rcThen"></span><b id="rcNow"></b></div>
+   <div class="rchg" id="rcChg"></div>
+   <div class="rft" id="rcFoot"></div>
+  </div>
+  <p class="note" style="margin-top:10px">One of each item at the Canadian average price. “Then” is that year’s average; “now” is October 2026. Tap an item for its full history.</p>
  </div>
+</div>
+<div class="card" style="margin-bottom:48px">
+ <h3>The speed and the distance</h3>
+ <p class="mute" style="font-size:15px;margin-top:4px">Top: what $100 of shopping in January 2000 costs now. Bottom: the inflation rate everyone quotes. The bars shrink; the line keeps climbing.</p>
+ <div class="stats" id="stats"></div>
+ <svg id="heroChart" width="100%" height="360" role="img" aria-label="Chart of the Canadian price level since 2000 rising steadily, above bars of the yearly inflation rate" style="margin-top:14px"></svg>
 </div>
 </main>
 
@@ -155,6 +175,9 @@ select{border:1px solid var(--rule);background:var(--panel);border-radius:999px;
 .did{font-size:14px;border-top:1px solid var(--rule);padding-top:8px;margin-top:8px;font-variant-numeric:tabular-nums}
 .srcs{font-size:13px;color:var(--mute)}.srcs a{color:var(--mute)}
 .tlw{margin-top:30px}
+.evpop{position:absolute;z-index:8;background:var(--panel);border:1px solid var(--ink);border-radius:12px;padding:12px 14px;box-shadow:0 10px 28px rgb(0 0 0/.18);font-size:14px;line-height:1.4}.evpop[hidden]{display:none}
+.evpop .meta{font-size:12.5px;color:var(--mute)}.evpop b{display:block;font-size:16.5px;font-weight:500;margin:3px 0 4px;line-height:1.25}.evpop p{margin:0 0 6px}.evpop .did{font-size:13.5px;border-top:1px solid var(--rule);padding-top:6px;font-variant-numeric:tabular-nums}
+.evpop .lnk{border:0;background:none;color:var(--up);padding:8px 0 2px;cursor:pointer;font-size:14px;text-decoration:underline;min-height:32px}
 .qf{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:14px}.qf div{border-top:1px solid var(--rule);padding-top:10px;font-size:15px}.qf b{display:block;font-weight:500;font-size:17px;margin-bottom:4px}.qf .srcs{display:block;margin-top:6px}
 .imp{display:grid}.ir{display:grid;grid-template-columns:28px minmax(0,1.5fr) minmax(110px,1.2fr) 150px;gap:10px;align-items:center;padding:8px 4px;border:0;border-top:1px solid var(--rule);background:none;text-align:left;cursor:pointer;width:100%;font-variant-numeric:tabular-nums}
 .ir:hover,.ir:focus-visible,.ir[aria-current=true]{background:var(--soft)}.ir .num{width:24px;height:24px;font-size:13px}.ir .num.nb{background:none;color:var(--ink);border:1px solid var(--rule)}
@@ -380,6 +403,23 @@ const statDefs=[
  [pct(cpi[iNov26]/cpi[0]-1),'Higher prices overall than in January 2000. $100 of shopping then costs $'+(100*cpi[iNov26]/cpi[0]).toFixed(0)+' now.'],
  [pct(cpi[iNov26]/cpi[12*21]-1),'Rise since January 2021. Inflation cooled, but none of that increase was reversed.']];
 $('#stats').innerHTML=statDefs.map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
+/* ---------- receipt ---------- */
+{const RC=['milk','bread','eggs','butter','beef','chicken','bananas','apples','potatoes','pasta','pb','coffee'],RY=[[2000,'2000'],[2010,'2010'],[2019,'2019'],[2021,'2021'],[2025,'Last year']];
+ const iNow=(2026-2000)*12+9;let ry=2019,anim=null;
+ $('#rcYr').innerHTML=RY.map(([y,l])=>`<button class="pill" data-ry="${y}" aria-pressed="${y===ry}">${l}</button>`).join('');
+ const rows=()=>RC.map(id=>D.products.find(p=>p.id===id)).map(p=>({p,a:ann(p.s,ry),b:p.s[iNow]}));
+ function renderRc(){const r=rows(),ta=r.reduce((s,x)=>s+x.a,0),tb=r.reduce((s,x)=>s+x.b,0),cc=cpi[iNow]/cpiA(ry)-1,c=tb/ta-1;
+  $$('#rcYr [data-ry]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ry===ry));
+  $('#rcSub').textContent=(ry===2025?'2025':ry)+' average vs October 2026';
+  $('#rcRows').innerHTML=r.map(x=>`<button class="rr" data-id="${x.p.id}"><span>${esc(x.p.name.toUpperCase())} <span class="t">${esc(x.p.size)}</span></span><span class="t">${money(x.a)}</span><span>${money(x.b)}</span></button>`).join('');
+  $('#rcThen').textContent=money(ta);
+  const from=anim?anim.v:ta,t0=performance.now(),dur=matchMedia('(prefers-reduced-motion: reduce)').matches?0:700;cancelAnimationFrame(anim&&anim.f);anim={v:from};
+  const step=t=>{const k=dur?Math.min(1,(t-t0)/dur):1,v=from+(tb-from)*(1-Math.pow(1-k,3));anim.v=v;$('#rcNow').textContent=money(v);if(k<1)anim.f=requestAnimationFrame(step)};anim.f=requestAnimationFrame(step);
+  $('#rcChg').innerHTML=`<span class="up">${pct(c)}</span> for the same cart · all prices ${pct(cc)}`;
+  $('#rcFoot').innerHTML=`You pay <b>${money(tb-ta)}</b> more for the same ${RC.length} items than in ${ry===2025?'2025':ry}.<br>Inflation cooling makes this total grow more slowly.<br>It doesn’t make it shrink.`}
+ $('#rcYr').addEventListener('click',e=>{const b=e.target.closest('[data-ry]');if(b){ry=+b.dataset.ry;renderRc()}});
+ $('#rcRows').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)openItem(b.dataset.id)});
+ renderRc();}
 
 /* ---------- hero chart ---------- */
 function drawHero(){
@@ -542,7 +582,7 @@ function openItem(id){cur=byId(id);const p=cur,li=lastIdx(p.s),fy=firstYear(p),s
   [pct(cpi[li]/cpiA(fy)-1),'All prices (CPI) over the same span']].map(([b,s])=>`<div><b>${b}</b>${s}</div>`).join('');
  $('#dPub').parentElement.style.display=p.pub?'flex':'none';$('#dPub').checked=false;
  $('#dNote').textContent=[p.note,p.q?'This chart shows one reading every three months (January, April, July and October) to keep the page light; StatCan publishes the price monthly.':'',p.link&&Math.abs(p.link-1)>0.005?`Prices before 2017 come from StatCan's older survey, multiplied by ${p.link.toFixed(3)} so both surveys match in 2017.`:''].filter(Boolean).join(' ');
- dSel=null;$('#dlg').showModal();drawItem();
+ dSel=null;$('#dlg').showModal();$('#dlg').appendChild(tip);drawItem();
 }
 const mi=m=>(+m.slice(0,4)-2000)*12+(+m.slice(5,7))-1;
 const evW=(e,p)=>typeof e.w==='object'?(e.w[p.id]??e.w._):e.w;
@@ -551,6 +591,14 @@ function evChg(e,p){let i0=mi(e.m)-1;const li=lastIdx(p.s);let i1=Math.min(i0+ev
 function evCard(e,p,k,sel){const r=evChg(e,p);const dt=lab(mi(e.m));
  const did=r?`<div class="did">${esc(p.name)}: ${money(r.a)} in ${lab(r.i0)} → <b>${money(r.b)}</b> in ${lab(r.i1)} <span class="${r.c>=0?'up':'dn'}">(${pct(r.c,1)})</span>. All prices: ${pct(r.cc,1)}.</div>`:'';
  return `<div class="ev" role="button" tabindex="0" data-ev="${e.id}" aria-current="${e.id===sel}"><div class="hd"><span class="num">${k+1}</span><div><div class="meta">${dt} · ${esc(e.cat)}</div><h4>${esc(e.t)}</h4></div></div><p>${esc(e.d)}</p>${did}<div class="srcs">Sources: ${e.s.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' · ')}</div></div>`}
+let popT=null;
+const summ=t=>{const m=t.split(/(?<=[a-z0-9%)’”])\.\s+(?=[A-Z“])/);let o=m[0];for(let k=1;k<m.length&&o.length+m[k].length<210;k++)o+='. '+m[k];return o.replace(/\.?$/,'.')};
+function evPop(svg){const par=svg.parentElement;let d=[...par.children].find(c=>c.classList&&c.classList.contains('evpop'));
+ if(!d){d=document.createElement('div');d.className='evpop';d.hidden=true;if(getComputedStyle(par).position==='static')par.style.position='relative';par.appendChild(d);
+  d.addEventListener('pointerenter',()=>clearTimeout(popT));d.addEventListener('pointerleave',()=>hidePopSoon(d));d.addEventListener('keydown',ev=>{if(ev.key==='Escape')d.hidden=true})}
+ return d}
+function hidePopSoon(d){clearTimeout(popT);popT=setTimeout(()=>{d.hidden=true},300)}
+document.addEventListener('pointerdown',ev=>{if(ev.target.closest('.evpop,[role=button]'))return;$$('.evpop').forEach(d=>d.hidden=true)});
 function impactHTML(rows){
  if(!rows.length)return '<p class="mute" style="font-size:15px">No price data around these events.</p>';
  const sc=Math.max(.06,...rows.map(r=>Math.abs(r.r.c)),...rows.map(r=>Math.abs(r.r.cc)))*1.08;const pos=v=>50+50*Math.max(-1,Math.min(1,v/sc));
@@ -578,18 +626,38 @@ function drawPrice(svg,p,o){
  if(o.legend)o.legend.innerHTML=`<span><i class="sw" style="background:var(--up)"></i>${esc(p.name)}, ${esc(p.size)}, ${p.q?'every 3 months':'monthly'}</span><span><i class="sw" style="background:none;border-top:2px dashed var(--ink)"></i>If it had only kept pace with the CPI since ${fy}</span>`+(showPub?`<span><i class="sw" style="background:none;border-top:2px dotted var(--mute)"></i>Older survey as published</span>`:'');
  const ch=el('line',{y1:T,y2:B,stroke:css('--mute'),opacity:0},svg),dot=el('circle',{r:4,fill:css('--up'),opacity:0},svg);
  const hit=el('rect',{x:L,y:T,width:W-L-R,height:B-T,fill:'transparent'},svg);
- hit.addEventListener('pointermove',e=>{const r=svg.getBoundingClientRect();let i=Math.round(i0+(e.clientX-r.left-L)/(W-L-R)*(N-1-i0));i=Math.max(i0,Math.min(li,i));if(p.q&&p.s[i]==null){const a=prevIdx(p.s,i),b=nextIdx(p.s,i,li);i=b<0||(a>=0&&i-a<=b-i)?a:b}const v=p.s[i];
-  ch.setAttribute('x1',x(i));ch.setAttribute('x2',x(i));ch.setAttribute('opacity',1);if(v!=null){dot.setAttribute('cx',x(i));dot.setAttribute('cy',y(v));dot.setAttribute('opacity',1)}
-  showTip(e,`<b>${lab(i)}</b><br>${esc(p.name)}: <b>${money(v)}</b><br>At CPI pace: ${money(pace[i])}`+(showPub&&i<204&&p.pub[i]!=null?`<br>As published: ${money(p.pub[i])}`:''))});
- hit.addEventListener('pointerleave',()=>{ch.setAttribute('opacity',0);dot.setAttribute('opacity',0);hideTip()});
+ const str=el('line',{stroke:css('--ink'),'stroke-width':1,opacity:0},svg);
+ const tag=el('g',{opacity:0,'pointer-events':'none'},svg),tp=el('path',{fill:css('--panel'),stroke:css('--ink'),'stroke-width':1.3},tag),th=el('circle',{r:3,fill:css('--bg'),stroke:css('--ink'),'stroke-width':1},tag);
+ const t1=el('text',{style:'font-size:19px;font-weight:600;fill:var(--ink)'},tag),t2=el('text',{style:'font-size:12.5px;fill:var(--mute)'},tag),t3=el('text',{style:'font-size:12.5px;fill:var(--mute)'},tag),t4=el('text',{style:'font-size:12.5px;fill:var(--up)'},tag);
+ const hover=e=>{const r=svg.getBoundingClientRect();let i=Math.round(i0+(e.clientX-r.left-L)/(W-L-R)*(N-1-i0));i=Math.max(i0,Math.min(li,i));if(p.q&&p.s[i]==null){const a=prevIdx(p.s,i),b=nextIdx(p.s,i,li);i=b<0||(a>=0&&i-a<=b-i)?a:b}const v=p.s[i];if(v==null)return;
+  const px=x(i),py=y(v);ch.setAttribute('x1',px);ch.setAttribute('x2',px);ch.setAttribute('opacity',1);dot.setAttribute('cx',px);dot.setAttribute('cy',py);dot.setAttribute('opacity',1);
+  const during=evs.filter(ev=>{const rr=evChg(ev,p);return rr&&i>rr.i0&&i<=rr.i1});
+  t1.textContent=money(v);t2.textContent=lab(i)+(showPub&&i<204&&p.pub[i]!=null?' · published '+money(p.pub[i]):'');t3.textContent='At CPI pace: '+money(pace[i]);
+  let t4s=during.length?'During: '+during.map(ev=>ev.t).join('; '):'';if(t4s.length>46)t4s=t4s.slice(0,44)+'…';t4.textContent=t4s;
+  const lines=t4s?4:3,h=lines===4?82:64,tw=Math.max(t1.getComputedTextLength(),t2.getComputedTextLength(),t3.getComputedTextLength(),t4s?t4.getComputedTextLength():0)+34;
+  const right=px+16+tw<W-R,tx=right?px+16:px-16-tw,ty=Math.max(T+2,Math.min(B-h-2,py-h/2)),cy=ty+h/2;
+  const d=right?`M${tx},${cy} L${tx+12},${ty} H${tx+tw-6} Q${tx+tw},${ty} ${tx+tw},${ty+6} V${ty+h-6} Q${tx+tw},${ty+h} ${tx+tw-6},${ty+h} H${tx+12} Z`
+   :`M${tx+tw},${cy} L${tx+tw-12},${ty} H${tx+6} Q${tx},${ty} ${tx},${ty+6} V${ty+h-6} Q${tx},${ty+h} ${tx+6},${ty+h} H${tx+tw-12} Z`;
+  tp.setAttribute('d',d);const hx=right?tx+11:tx+tw-11;th.setAttribute('cx',hx);th.setAttribute('cy',cy);
+  str.setAttribute('x1',px);str.setAttribute('y1',py);str.setAttribute('x2',hx);str.setAttribute('y2',cy);str.setAttribute('opacity',.6);
+  const lx=right?tx+22:tx+10;[t1,t2,t3,t4].forEach(t=>t.setAttribute('x',lx));t1.setAttribute('y',ty+23);t2.setAttribute('y',ty+40);t3.setAttribute('y',ty+56);t4.setAttribute('y',ty+73);
+  tag.setAttribute('opacity',1);svg.appendChild(str);svg.appendChild(tag)};
+ hit.addEventListener('pointermove',hover);hit.addEventListener('pointerdown',hover);
+ hit.addEventListener('pointerleave',()=>{[ch,dot,tag,str].forEach(n=>n.setAttribute('opacity',0))});
  let lastC=-99;
  evs.forEach((e,k)=>{const xi=x(mi(e.m));const cx0=Math.max(xi,lastC+23);const off=cx0-xi;lastC=cx0;
   el('line',{x1:xi,x2:xi,y1:T-4,y2:B,stroke:css('--ink'),'stroke-dasharray':'2 3',opacity:.5},svg);
   const g=el('g',{tabindex:0,role:'button','aria-label':'Event '+(k+1)+': '+e.t,style:'cursor:pointer'},svg);
   const on=e.id===o.sel,dc=e.cat==='Data changes';el('circle',{cx:xi+off,cy:14,r:11,fill:on?css('--up'):dc?css('--panel'):css('--ink'),stroke:dc&&!on?css('--ink'):css('--panel'),'stroke-width':dc?1.5:2},g);
   const tx=el('text',{x:xi+off,y:18.5,'text-anchor':'middle',style:'fill:'+(dc&&!on?'var(--ink)':'var(--bg)')+';font-size:12px'},g);tx.textContent=k+1;
-  const pick=()=>o.onPick&&o.onPick(e.id);g.addEventListener('click',pick);g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick()}});
-  g.addEventListener('pointermove',ev=>showTip(ev,`<b>${k+1}. ${esc(e.t)}</b><br>${lab(mi(e.m))} · ${esc(e.cat)}`));g.addEventListener('pointerleave',hideTip);
+  const pick=()=>o.onPick&&o.onPick(e.id);
+  const show=focus=>{clearTimeout(popT);const d=evPop(svg),par=svg.parentElement,pr=par.getBoundingClientRect(),sr=svg.getBoundingClientRect(),rr=evChg(e,p);
+   d.innerHTML=`<div class="meta">${k+1} · ${lab(mi(e.m))} · ${esc(e.cat)}</div><b>${esc(e.t)}</b><p>${esc(summ(e.d))}</p>`+(rr?`<div class="did">${esc(p.name)}: ${money(rr.a)} → <strong>${money(rr.b)}</strong> <span class="${rr.c>=0?'up':'dn'}">(${pct(rr.c,1)})</span> by ${lab(rr.i1)}. All prices: ${pct(rr.cc,1)}.</div>`:'')+`<button class="lnk" type="button">Read the full story and sources ↓</button>`;
+   const w=Math.min(320,par.clientWidth-16);d.style.width=w+'px';d.hidden=false;
+   d.style.left=Math.max(8,Math.min(par.clientWidth-w-8,sr.left-pr.left+par.scrollLeft+xi+off-w/2))+'px';d.style.top=(sr.top-pr.top+par.scrollTop+30)+'px';
+   d.querySelector('.lnk').onclick=()=>{d.hidden=true;pick()};if(focus)d.querySelector('.lnk').focus()};
+  g.addEventListener('pointerenter',()=>show());g.addEventListener('pointerleave',()=>hidePopSoon(evPop(svg)));g.addEventListener('click',()=>show());
+  g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();show(true)}if(ev.key==='Escape')evPop(svg).hidden=true});
  });
 }
 let dSel=null;
@@ -598,6 +666,7 @@ function drawItem(){const p=cur;if(!p)return;const evs=evsFor(p);
  $('#dEvents').innerHTML=evs.length?'<h3>What moved this price</h3>'+evs.map((e,k)=>evCard(e,p,k,dSel)).join(''):'';
 }
 $('#dEvents').addEventListener('click',e=>{const c=e.target.closest('[data-ev]');if(c&&!e.target.closest('a')){dSel=c.dataset.ev;drawItem()}});
+$('#dlg').addEventListener('close',()=>{document.body.appendChild(tip);hideTip();$$('#dlg .evpop').forEach(d=>d.hidden=true)});
 $('#dPub').addEventListener('change',drawItem);$('#dClose').addEventListener('click',()=>$('#dlg').close());
 $('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))$('#dlg').close()});
 const roItem=new ResizeObserver(drawItem);roItem.observe($('#dChart'));
