@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Price Tag Canada · Slower isn’t cheaper</title>
+<title>Price Tag Canada · “Inflation is down” doesn’t mean cheaper</title>
 <meta name="description" content="Inflation slowing down doesn’t mean prices are falling. See 26 years of real Canadian shelf prices for 113 products, and the disease, weather, war, tariffs and policy behind each jump.">
 <meta name="claude:search" content="An interactive explainer of Canadian inflation using Statistics Canada prices for everyday products from 2000 to 2026. Scrub a year slider over a shelf of illustrated groceries and gasoline, compare each price with overall inflation and with wages, try a calculator that shows what a percentage means at the till, see every year's price change for each item, and the documented events, such as bird flu, droughts, wars and the carbon tax, behind each item's biggest price moves. Warm editorial look with serif type, like a newspaper data story.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,7 +38,9 @@ nav.scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}nav 
 
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;padding:40px 0 48px;align-items:start}
-.hero h1{font-size:clamp(34px,5vw,52px)}.lede{font-size:19px;color:var(--mute);max-width:34em}
+.hero h1{font-size:clamp(30px,4.2vw,46px);line-height:1.08}
+.pw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}.pw div{border-top:2px solid var(--ink);padding-top:8px;font-size:14.5px;line-height:1.4;color:var(--mute)}.pw b{display:block;color:var(--ink);font-weight:500;font-size:16px;margin-bottom:2px}
+@media(max-width:560px){.pw{grid-template-columns:minmax(0,1fr)}}.lede{font-size:19px;color:var(--mute);max-width:34em}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
 .stat{border:1px solid var(--rule);background:var(--panel);border-radius:14px;padding:14px}.stat b{display:block;font-size:34px;font-weight:500;line-height:1.1}.stat span{font-size:14px;color:var(--mute);display:block;line-height:1.35}
 .card{background:var(--panel);border:1px solid var(--rule);border-radius:20px;padding:20px}
@@ -50,8 +52,13 @@ nav.scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}nav 
 <div class="hero">
  <div>
   <div class="kicker">Canada’s prices · Statistics Canada data, 2000 to November 2026</div>
-  <h1>Slower isn’t cheaper.</h1>
-  <p class="lede">Inflation “fell” to 2.4% in November. That doesn’t mean prices came down. They are still rising, just <em>more slowly</em> than before. At 2.4%, a $3.00 carton of milk costs about $3.07 a year later, and next year’s rise starts from there. Scroll through 26 years of real shelf prices to see how it adds up.</p>
+  <h1>“Inflation is down” doesn’t mean your groceries got cheaper.</h1>
+  <p class="lede">Inflation measures how <em>fast</em> prices are rising, not how high they are. In November it slowed to 2.4% from 3.1%, so prices are still climbing, just a little slower. Think of a car slowing from 80 to 60 km/h: it is still moving forward, and it never drives back. A $3.00 carton of milk at 2.4% costs about $3.07 a year later, and next year’s rise starts from $3.07.</p>
+  <div class="pw" aria-label="Inflation in plain words">
+   <div><b>Inflation</b>How fast prices are rising. 2.4% means what cost $100 a year ago costs about $102.40 now.</div>
+   <div><b>“Inflation is falling”</b>Prices are still going up, just more slowly. Nothing got cheaper.</div>
+   <div><b>Deflation</b>Prices actually falling. In Canada since 2000 that happened for only six months, in 2009 and 2020.</div>
+  </div>
   <div class="stats" id="stats"></div>
  </div>
  <div class="card">
@@ -148,6 +155,7 @@ select{border:1px solid var(--rule);background:var(--panel);border-radius:999px;
 .did{font-size:14px;border-top:1px solid var(--rule);padding-top:8px;margin-top:8px;font-variant-numeric:tabular-nums}
 .srcs{font-size:13px;color:var(--mute)}.srcs a{color:var(--mute)}
 .tlw{margin-top:30px}
+.qf{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:14px}.qf div{border-top:1px solid var(--rule);padding-top:10px;font-size:15px}.qf b{display:block;font-weight:500;font-size:17px;margin-bottom:4px}.qf .srcs{display:block;margin-top:6px}
 .imp{display:grid}.ir{display:grid;grid-template-columns:28px minmax(0,1.5fr) minmax(110px,1.2fr) 150px;gap:10px;align-items:center;padding:8px 4px;border:0;border-top:1px solid var(--rule);background:none;text-align:left;cursor:pointer;width:100%;font-variant-numeric:tabular-nums}
 .ir:hover,.ir:focus-visible,.ir[aria-current=true]{background:var(--soft)}.ir .num{width:24px;height:24px;font-size:13px}.ir .num.nb{background:none;color:var(--ink);border:1px solid var(--rule)}
 .ir .it{font-size:15px;line-height:1.25}.ir small{display:block;font-size:12.5px;color:var(--mute)}
@@ -175,6 +183,18 @@ select{border:1px solid var(--rule);background:var(--panel);border-radius:999px;
    <p class="note" style="margin-top:6px">Numbered markers are events; tap one or its card. A shaded band covers the months we measure after the event. Prices also move for other reasons in the same months, so treat the change as what happened around the event, not a precise effect.</p>
   </div>
   <div class="evs" id="wList" aria-live="polite"></div>
+ </div>
+ <div class="card tlw">
+  <h3>The quiet forces behind every price tag</h3>
+  <p class="mute" style="font-size:15px;margin-top:4px">Not every price change has a headline event. These slower, indirect forces push on many items at once, which is why a price can rise with no single story behind it.</p>
+  <div class="qf">
+   <div><b>The loonie and the weather somewhere else</b>Much of Canada’s fresh produce is imported, mainly from the U.S., and paid for in U.S. dollars. A weaker loonie or a drought in California shows up at the till here; StatCan blamed both for 2019’s 12.7% jump in vegetable prices. <span class="srcs"><a href="https://www150.statcan.gc.ca/n1/daily-quotidien/200122/dq200122c-eng.htm" target="_blank" rel="noopener">StatCan, CPI 2019</a></span></div>
+   <div><b>Diesel and trucking</b>Almost everything reaches the store by truck. When freight costs ease, food prices feel less pressure: StatCan said lower trucking costs and cheaper inputs helped slow grocery inflation in 2024. <span class="srcs"><a href="https://www.statcan.gc.ca/o1/en/app/7657-consumer-price-index-annual-review-2023" target="_blank" rel="noopener">StatCan, CPI annual review</a></span></div>
+   <div><b>The package</b>Cans, bottles and boxes have their own prices. The U.S. price index for steel cans, where most of Canada’s food cans come from, rose about 67% from 2020 to mid-2025. <span class="srcs"><a href="https://www.spokesman.com/stories/2025/jun/19/this-is-ground-zero-in-trumps-trade-war" target="_blank" rel="noopener">Spokesman-Review</a></span></div>
+   <div><b>Shrinking packages</b>When a box gets smaller and the price stays the same, you pay more per gram. StatCan adjusts the CPI for this “shrinkflation”; a shelf average for a fixed size can miss it. <span class="srcs"><a href="https://www150.statcan.gc.ca/n1/daily-quotidien/250218/dq250218a-eng.htm" target="_blank" rel="noopener">StatCan, Feb 2025</a></span></div>
+   <div><b>How much competition there is</b>Five big grocers dominate. The Competition Bureau found their food margins rose 1 to 2 percentage points from 2017 to 2022, roughly $1 to $2 of every $100; grocers say profits stayed modest. Bread prices were illegally fixed from 2001 to 2015. <span class="srcs"><a href="https://www.canada.ca/en/competition-bureau/news/2023/06/competition-bureau-makes-recommendations-to-promote-competition-in-canadas-grocery-industry.html" target="_blank" rel="noopener">Competition Bureau</a> · <a href="https://www.retailcouncil.org/?p=86368" target="_blank" rel="noopener">Retail Council</a></span></div>
+   <div><b>What everyone buys at once</b>Demand moves prices too. In the week of March 14, 2020, rice sales were 239% above normal, and when beef got expensive, shoppers switched to chicken. <span class="srcs"><a href="https://www150.statcan.gc.ca/n1/pub/62f0014m/62f0014m2020004-eng.htm" target="_blank" rel="noopener">StatCan, March 2020</a></span></div>
+  </div>
  </div>
  <div class="card tlw">
   <h3>All the drivers on one timeline</h3>
@@ -645,7 +665,9 @@ const canWhy=id=>P.some(p=>p.id===id)||whyMore.some(p=>p.id===id);
 const bigMove=(c,cc)=>Math.abs(c)>=0.08||Math.abs(c-cc)>=0.07;
 function yearRows(p){const fy=firstYear(p),out=[];for(let y=fy+1;y<=2026;y++){const a=ann(p.s,y-1),b=ann(p.s,y);if(a==null||b==null)continue;const c=b/a-1,cc=cpiA(y)/cpiA(y-1)-1;
  const ev=evsFor(p).filter(e=>{const r=evChg(e,p);if(!r)return false;const y0=2000+Math.floor(r.i0/12),y1=2000+Math.floor(r.i1/12);return (y0<=y&&y1>=y-1)});
- out.push({y,c,cc,big:bigMove(c,cc),ev})}return out}
+ out.push({y,c,cc,big:bigMove(c,cc),ev})}
+ out.forEach((r,k)=>{const n=out[k+1],pv=out[k-1],opp=(a,b)=>Math.sign(a.c)!==Math.sign(b.c);r.read=!r.big||r.ev.length?null:(pv&&pv.big&&opp(pv,r)&&Math.abs(r.c)>=Math.abs(pv.c)*.5)?'undo':!n?'recent':(opp(n,r)&&Math.abs(n.c)>=Math.abs(r.c)*.5)?'bounce':'held'});return out}
+const READ={undo:'Undid much of the year before, a typical pattern once a short-lived shortage or glut passes.',bounce:'Reversed the next year. That usually points to a short-lived swing: a poor harvest, a sale cycle or a quirk of average prices, rather than a lasting cause.',held:'Did not reverse the next year, so it looks like a lasting change. We have not found a documented cause yet.',recent:'Too recent to tell whether it will last. No documented cause found yet.'};
 function drawYears(p){
  const svg=$('#wYears');svg.innerHTML='';const W2=svg.clientWidth;if(!W2)return;const H=210,L=40,R=8,T=14,B=H-34;const rows=yearRows(p);
  const vals=rows.flatMap(r=>[r.c,r.cc]);const hi=Math.max(.05,...vals)*1.1,lo=Math.min(-.05,...vals)*1.1;const y=v=>T+(B-T)*(hi-v)/(hi-lo);
@@ -657,10 +679,10 @@ function drawYears(p){
   if(r.big){const t=el('text',{x:x0+bw/2,y:B+14,'text-anchor':'middle',style:'font-size:12px;fill:'+(r.ev.length?'var(--ink)':'var(--up)')+';font-weight:600'},g);t.textContent=r.ev.length?'✓':'?'}
   if(bw>22||r.y%5===0)el('text',{x:x0+bw/2,y:H-4,'text-anchor':'middle',style:'font-size:11px'},g).textContent=bw>26?"'"+String(r.y).slice(2):(r.y%5===0?r.y:'');
   el('rect',{x:x0,y:T,width:bw,height:B-T+18,fill:'transparent'},g);
-  g.addEventListener('pointermove',e=>showTip(e,`<b>${r.y}${r.y===2026?' (Jan–Oct)':''}</b> vs ${r.y-1}<br>${esc(p.name)}: <b>${pct(r.c,1)}</b> · all prices ${pct(r.cc,1)}<br>`+(r.ev.length?'Events: '+r.ev.map(e=>esc(e.t)).join('; '):(r.big?'No documented cause found yet':'Within normal range'))));
+  g.addEventListener('pointermove',e=>showTip(e,`<b>${r.y}${r.y===2026?' (Jan–Oct)':''}</b> vs ${r.y-1}<br>${esc(p.name)}: <b>${pct(r.c,1)}</b> · all prices ${pct(r.cc,1)}<br>`+(r.ev.length?'Events: '+r.ev.map(e=>esc(e.t)).join('; '):(r.big?'<b>Our read:</b> '+READ[r.read]:'Within normal range'))));
   g.addEventListener('pointerleave',hideTip)});
  const big=rows.filter(r=>r.big),un=big.filter(r=>!r.ev.length);
- $('#wCover').innerHTML=big.length?`<b>${big.length-un.length} of ${big.length}</b> big yearly moves for ${esc(p.name.toLowerCase())} have a documented cause.`+(un.length?` Not yet explained: ${un.map(r=>`${r.y} (${pct(r.c)})`).join(', ')}.`+(['gas','f6','f7'].includes(p.id)?' Crude oil is the biggest single part of fuel prices, so they move with world oil markets.':(['apples','potatoes','bananas'].includes(p.id)?' Fresh produce swings with each harvest.':'')+` StatCan notes that average prices also shift with product rotation, size and quality changes, and shoppers' changing habits.`):''):`No unusually large yearly moves for ${esc(p.name.toLowerCase())}.`;
+ $('#wCover').innerHTML=big.length?`<b>${big.length-un.length} of ${big.length}</b> big yearly moves for ${esc(p.name.toLowerCase())} have a documented cause.`+(un.length?` Not yet explained: ${un.map(r=>`${r.y} (${pct(r.c)}, ${{undo:'undid the year before',bounce:'reversed next year',held:'lasted',recent:'too recent'}[r.read]})`).join(', ')}.`+(un.some(r=>r.read==='bounce'||r.read==='undo')?` Moves that reverse within a year usually reflect short-lived supply swings or quirks of average prices.`:'')+(['gas','f6','f7'].includes(p.id)?' Crude oil is the biggest single part of fuel prices, so they move with world oil markets.':(['apples','potatoes','bananas'].includes(p.id)?' Fresh produce swings with each harvest.':'')+` StatCan notes that average prices also shift with product rotation, size and quality changes, and shoppers' changing habits.`):''):`No unusually large yearly moves for ${esc(p.name.toLowerCase())}.`;
 }
 {let tb=0,te=0;P.forEach(p=>yearRows(p).forEach(r=>{if(r.big){tb++;if(r.ev.length)te++}}));$('#allCover').textContent=`Across the ${P.length} shelf items with prices back to 2000, ${te} of ${tb} big yearly price moves now have a documented cause.`}
 
@@ -677,7 +699,7 @@ function renderWhy(scroll){
 $('#wImpact').addEventListener('click',e=>{const c=e.target.closest('[data-ev]');if(c){W.sel=c.dataset.ev;renderWhy(true)}});
 $('#wList').addEventListener('click',e=>{const c=e.target.closest('[data-ev]');if(c&&!e.target.closest('a')){W.sel=c.dataset.ev;renderWhy()}});
 $('#wList').addEventListener('keydown',e=>{const c=e.target.closest('[data-ev]');if(c&&(e.key==='Enter'||e.key===' ')&&!e.target.closest('a')){e.preventDefault();W.sel=c.dataset.ev;renderWhy()}});
-const CATS=['Disease','Weather & harvests','War & world events','Government policy','Trade & tariffs','Supply management','Markets & money','Costs & supply chains','Data changes'];
+const CATS=['Disease','Weather & harvests','War & world events','Government policy','Trade & tariffs','Supply management','Markets & money','Competition','Costs & supply chains','Data changes'];
 function drawTL(){
  const svg=$('#tl');svg.innerHTML='';const W2=svg.clientWidth;if(!W2)return;const narrow=W2<560;const L=narrow?22:170,R=14,T=10,rh=34,H=T+rh*CATS.length+26;svg.setAttribute('height',H);
  const x=i=>L+(W2-L-R)*i/(N-1);
@@ -693,7 +715,7 @@ function drawTL(){
 const roWhy=new ResizeObserver(()=>renderWhy());roWhy.observe($('#wChart'));
 
 /* ---------- tariffs & event lens ---------- */
-const LT=[['tariff18','2018: tariff starts'],['tariff19','2019: tariff ends'],['asf19','2019: swine fever'],['chinapork19','2019: China bans pork'],['tariff25','2025: counter-tariffs'],['steel25','2025: steel and cans'],['china25','2025: China and canola'],['tariffoff25','2025: tariffs lifted']];
+const LT=[['tariff18','2018: tariff starts'],['tariff19','2019: tariff ends'],['asf19','2019: swine fever'],['chinapork19','2019: China bans pork'],['tariff25','2025: counter-tariffs'],['steel25','2025: steel and cans'],['rice23','2023: India rice ban'],['china25','2025: China and canola'],['tariffoff25','2025: tariffs lifted']];
 let L='tariff25';
 $('#lChips').innerHTML=LT.map(([id,t])=>`<button class="pk" style="padding:4px 14px" data-l="${id}" aria-pressed="false">${esc(t)}</button>`).join('');
 $('#lAny').innerHTML='<option value="">Choose…</option>'+EV.slice().sort((a,b)=>mi(a.m)-mi(b.m)).map(e=>`<option value="${e.id}">${lab(mi(e.m))}: ${esc(e.t)}</option>`).join('');

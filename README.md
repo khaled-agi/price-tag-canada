@@ -2,14 +2,15 @@
 
 An interactive explainer that shows what inflation means at the checkout, using Statistics Canada prices for everyday products from 2000 to 2026.
 
-**The point:** when the news says inflation "fell" to 2.4%, prices didn't go down. They kept rising, just more slowly. This site makes that visible with real shelf prices.
+**The point:** "inflation is down" doesn't mean your groceries got cheaper. Inflation is how fast prices rise; when it falls to 2.4%, prices keep rising, just more slowly. This site makes that visible with real shelf prices.
 
 ## What's on the page
 
 - **The speed and the distance.** The price level (what $100 of January 2000 shopping costs now) next to the inflation rate. The bars shrink, but the line keeps climbing.
 - **The shelf.** 18 everyday items: milk, eggs, bread, butter, ground beef, chicken, bananas, apples, potatoes, sugar, coffee, flour, pasta, peanut butter, canned soup, bacon, toothpaste and gasoline. Use the year slider to see each price, compared with overall inflation and with minutes of work at the average wage.
 - **Every price.** All 110 items in StatCan's average-price table, plus gasoline, diesel and home heating oil (113 in all). Search, filter by aisle and sort. Each row shows a 2017–2026 sparkline, the October 2026 price, and the change since October 2025 and October 2017 next to overall inflation, so you can see how wide the spread is behind one headline number. Tap any row for its full chart and documented price drivers.
-- **Why prices moved.** 47 documented events (disease, weather and harvests, war, government policy, trade and tariffs, supply management, currency, supply chains and data changes) shown as markers on each item's price chart, with a bar for each event showing how much the price moved in the months after it compared with overall inflation. Every event links to its source. A chart for each item shows every year's change, up or down, and marks the big moves as explained (✓) or not yet explained (?).
+- **Why prices moved.** 60 documented events (disease, weather and harvests, war, government policy, trade and tariffs, supply management, markets, competition, supply chains and data changes) shown as markers on each item's price chart, with a bar for each event showing how much the price moved in the months after it compared with overall inflation. Every event links to its source. A chart for each item shows every year's change, up or down, and marks the big moves as explained (✓) or not yet explained (?).
+- **Quiet forces.** Indirect drivers that push on many prices at once (the loonie, trucking, packaging, shrinking packages, grocery competition, demand surges), with sources. Big moves with no documented cause get an automatic read: did the move reverse the next year (likely a short-lived swing) or last?
 - **Tariffs and other shocks.** What happened to shelf prices around each tariff fight since 2018 (Canada's 2018 and 2025 counter-tariffs and their removal, steel tariffs and food cans, China's tariffs on canola and pork), item by item, next to inflation. Any other event can be viewed the same way.
 - **At the till.** A calculator that turns a percentage into a price tag, including compounding and Canada's actual inflation since any year.
 - **Your mix.** How the headline rate hides very different changes: gas, rent, groceries, cell plans and more.

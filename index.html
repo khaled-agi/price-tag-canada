@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Price Tag Canada · Slower isn’t cheaper</title>
+<title>Price Tag Canada · “Inflation is down” doesn’t mean cheaper</title>
 <meta name="description" content="Inflation slowing down doesn’t mean prices are falling. See 26 years of real Canadian shelf prices for 113 products, and the disease, weather, war, tariffs and policy behind each jump.">
 <meta name="claude:search" content="An interactive explainer of Canadian inflation using Statistics Canada prices for everyday products from 2000 to 2026. Scrub a year slider over a shelf of illustrated groceries and gasoline, compare each price with overall inflation and with wages, try a calculator that shows what a percentage means at the till, see every year's price change for each item, and the documented events, such as bird flu, droughts, wars and the carbon tax, behind each item's biggest price moves. Warm editorial look with serif type, like a newspaper data story.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,7 +38,9 @@ nav.scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}nav 
 
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;padding:40px 0 48px;align-items:start}
-.hero h1{font-size:clamp(34px,5vw,52px)}.lede{font-size:19px;color:var(--mute);max-width:34em}
+.hero h1{font-size:clamp(30px,4.2vw,46px);line-height:1.08}
+.pw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}.pw div{border-top:2px solid var(--ink);padding-top:8px;font-size:14.5px;line-height:1.4;color:var(--mute)}.pw b{display:block;color:var(--ink);font-weight:500;font-size:16px;margin-bottom:2px}
+@media(max-width:560px){.pw{grid-template-columns:minmax(0,1fr)}}.lede{font-size:19px;color:var(--mute);max-width:34em}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
 .stat{border:1px solid var(--rule);background:var(--panel);border-radius:14px;padding:14px}.stat b{display:block;font-size:34px;font-weight:500;line-height:1.1}.stat span{font-size:14px;color:var(--mute);display:block;line-height:1.35}
 .card{background:var(--panel);border:1px solid var(--rule);border-radius:20px;padding:20px}
@@ -50,8 +52,13 @@ nav.scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}nav 
 <div class="hero">
  <div>
   <div class="kicker">Canada’s prices · Statistics Canada data, 2000 to November 2026</div>
-  <h1>Slower isn’t cheaper.</h1>
-  <p class="lede">Inflation “fell” to 2.4% in November. That doesn’t mean prices came down. They are still rising, just <em>more slowly</em> than before. At 2.4%, a $3.00 carton of milk costs about $3.07 a year later, and next year’s rise starts from there. Scroll through 26 years of real shelf prices to see how it adds up.</p>
+  <h1>“Inflation is down” doesn’t mean your groceries got cheaper.</h1>
+  <p class="lede">Inflation measures how <em>fast</em> prices are rising, not how high they are. In November it slowed to 2.4% from 3.1%, so prices are still climbing, just a little slower. Think of a car slowing from 80 to 60 km/h: it is still moving forward, and it never drives back. A $3.00 carton of milk at 2.4% costs about $3.07 a year later, and next year’s rise starts from $3.07.</p>
+  <div class="pw" aria-label="Inflation in plain words">
+   <div><b>Inflation</b>How fast prices are rising. 2.4% means what cost $100 a year ago costs about $102.40 now.</div>
+   <div><b>“Inflation is falling”</b>Prices are still going up, just more slowly. Nothing got cheaper.</div>
+   <div><b>Deflation</b>Prices actually falling. In Canada since 2000 that happened for only six months, in 2009 and 2020.</div>
+  </div>
   <div class="stats" id="stats"></div>
  </div>
  <div class="card">
@@ -148,6 +155,7 @@ select{border:1px solid var(--rule);background:var(--panel);border-radius:999px;
 .did{font-size:14px;border-top:1px solid var(--rule);padding-top:8px;margin-top:8px;font-variant-numeric:tabular-nums}
 .srcs{font-size:13px;color:var(--mute)}.srcs a{color:var(--mute)}
 .tlw{margin-top:30px}
+.qf{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:14px}.qf div{border-top:1px solid var(--rule);padding-top:10px;font-size:15px}.qf b{display:block;font-weight:500;font-size:17px;margin-bottom:4px}.qf .srcs{display:block;margin-top:6px}
 .imp{display:grid}.ir{display:grid;grid-template-columns:28px minmax(0,1.5fr) minmax(110px,1.2fr) 150px;gap:10px;align-items:center;padding:8px 4px;border:0;border-top:1px solid var(--rule);background:none;text-align:left;cursor:pointer;width:100%;font-variant-numeric:tabular-nums}
 .ir:hover,.ir:focus-visible,.ir[aria-current=true]{background:var(--soft)}.ir .num{width:24px;height:24px;font-size:13px}.ir .num.nb{background:none;color:var(--ink);border:1px solid var(--rule)}
 .ir .it{font-size:15px;line-height:1.25}.ir small{display:block;font-size:12.5px;color:var(--mute)}
@@ -175,6 +183,18 @@ select{border:1px solid var(--rule);background:var(--panel);border-radius:999px;
    <p class="note" style="margin-top:6px">Numbered markers are events; tap one or its card. A shaded band covers the months we measure after the event. Prices also move for other reasons in the same months, so treat the change as what happened around the event, not a precise effect.</p>
   </div>
   <div class="evs" id="wList" aria-live="polite"></div>
+ </div>
+ <div class="card tlw">
+  <h3>The quiet forces behind every price tag</h3>
+  <p class="mute" style="font-size:15px;margin-top:4px">Not every price change has a headline event. These slower, indirect forces push on many items at once, which is why a price can rise with no single story behind it.</p>
+  <div class="qf">
+   <div><b>The loonie and the weather somewhere else</b>Much of Canada’s fresh produce is imported, mainly from the U.S., and paid for in U.S. dollars. A weaker loonie or a drought in California shows up at the till here; StatCan blamed both for 2019’s 12.7% jump in vegetable prices. <span class="srcs"><a href="https://www150.statcan.gc.ca/n1/daily-quotidien/200122/dq200122c-eng.htm" target="_blank" rel="noopener">StatCan, CPI 2019</a></span></div>
+   <div><b>Diesel and trucking</b>Almost everything reaches the store by truck. When freight costs ease, food prices feel less pressure: StatCan said lower trucking costs and cheaper inputs helped slow grocery inflation in 2024. <span class="srcs"><a href="https://www.statcan.gc.ca/o1/en/app/7657-consumer-price-index-annual-review-2023" target="_blank" rel="noopener">StatCan, CPI annual review</a></span></div>
+   <div><b>The package</b>Cans, bottles and boxes have their own prices. The U.S. price index for steel cans, where most of Canada’s food cans come from, rose about 67% from 2020 to mid-2025. <span class="srcs"><a href="https://www.spokesman.com/stories/2025/jun/19/this-is-ground-zero-in-trumps-trade-war" target="_blank" rel="noopener">Spokesman-Review</a></span></div>
+   <div><b>Shrinking packages</b>When a box gets smaller and the price stays the same, you pay more per gram. StatCan adjusts the CPI for this “shrinkflation”; a shelf average for a fixed size can miss it. <span class="srcs"><a href="https://www150.statcan.gc.ca/n1/daily-quotidien/250218/dq250218a-eng.htm" target="_blank" rel="noopener">StatCan, Feb 2025</a></span></div>
+   <div><b>How much competition there is</b>Five big grocers dominate. The Competition Bureau found their food margins rose 1 to 2 percentage points from 2017 to 2022, roughly $1 to $2 of every $100; grocers say profits stayed modest. Bread prices were illegally fixed from 2001 to 2015. <span class="srcs"><a href="https://www.canada.ca/en/competition-bureau/news/2023/06/competition-bureau-makes-recommendations-to-promote-competition-in-canadas-grocery-industry.html" target="_blank" rel="noopener">Competition Bureau</a> · <a href="https://www.retailcouncil.org/?p=86368" target="_blank" rel="noopener">Retail Council</a></span></div>
+   <div><b>What everyone buys at once</b>Demand moves prices too. In the week of March 14, 2020, rice sales were 239% above normal, and when beef got expensive, shoppers switched to chicken. <span class="srcs"><a href="https://www150.statcan.gc.ca/n1/pub/62f0014m/62f0014m2020004-eng.htm" target="_blank" rel="noopener">StatCan, March 2020</a></span></div>
+  </div>
  </div>
  <div class="card tlw">
   <h3>All the drivers on one timeline</h3>
@@ -336,7 +356,7 @@ footer{border-top:1px solid var(--rule);padding:24px 0 40px;font-size:14px;color
 const D=JSON.parse(document.getElementById('D').textContent);
 /* Groups of products from the full StatCan list (ids x<code>, fuels f6/f7). Items already on the shelf use their shelf id. */
 const XBEEF=['x1','x2','x3','x41'], XCHK=['x8','x9','x43'], XDAIRY=['x14','x15','x16','x18','x19'],
- XWHEAT=['x58','x90','x91','x92'], XOIL=['x66','x95'], FUEL=['f6','f7'], XPORK=['x5','x6','x42'],
+ XWHEAT=['x58','x90','x91','x92'], XOIL=['x66','x95'], XOILFOOD=['x83','x69','x106'], FUEL=['f6','f7'], XPORK=['x5','x6','x42'],
  XVEG=['potatoes','x31','x32','x33','x34','x35','x36','x37','x38','x39','x40','x46','x47','x48','x49','x85','x86'],
  XCAN=['soup','x70','x71','x73','x98','x99','x100','x12','x44'], XT18=['coffee','x65','x62','x19','x87'],
  XFOOD=['x1','x2','x3','x5','x6','x8','x9','x11','x12','x14','x15','x16','x18','x19','x22','x23','x25','x26','x27','x28','x29','x31','x32','x33','x34','x35','x36','x37','x38','x39','x40','x41','x42','x43','x44','x45','x46','x47','x48','x49','x50','x51','x52','x53','x54','x55','x58','x61','x62','x64','x65','x66','x67','x69','x70','x71','x73','x74','x78','x79','x80','x81','x82','x83','x84','x85','x86','x87','x88','x89','x90','x91','x92','x93','x94','x95','x96','x97','x98','x99','x100','x101','x102','x103','x104','x105','x106','x107','x108','x109'],
@@ -378,8 +398,8 @@ const EV=[
  {id:'covidbeef',m:'2020-04',w:2,cat:'Disease',p:['beef',...XBEEF,...XPORK,'x11'],t:'COVID outbreaks close Alberta meat plants',
   d:'An outbreak closed Cargill’s High River plant on April 20, 2020. It processes more than a third of Canada’s beef, and another large plant in Brooks cut to one shift. With less slaughter capacity, retail beef prices rose that spring. Pork jumped too; StatCan found both were back to pre-pandemic levels by September 2020.',
   s:[['CBC: Ottawa watching food supply chain after Alberta outbreak','https://www.cbc.ca/lite/story/1.5539551'],['CBC: Brooks meat plant slows','https://www.cbc.ca/lite/story/1.5539958'],['Statistics Canada: Impact of COVID-19 on the CPI','https://www150.statcan.gc.ca/n1/pub/62f0014m/62f0014m2021010-eng.htm']]},
- {id:'ukraine22',m:'2022-02',w:{_:12,gas:4,f6:4,f7:4},cat:'War & world events',p:['flour','pasta','bread','gas',...XWHEAT,...XOIL,...FUEL],t:'Russia invades Ukraine',
-  d:'Russia and Ukraine together supply about 30% of the world’s wheat exports. After the February 24, 2022 invasion, wheat hit 14-year highs and diesel and freight costs jumped, so bread, pasta and cereal cost more by spring. Ukraine was also the world’s top sunflower-oil exporter, and world vegetable-oil prices hit a record in March. Gasoline was up 54.6% year over year in June 2022, the main driver of that month’s 8.1% inflation peak.',
+ {id:'ukraine22',m:'2022-02',w:{_:12,gas:4,f6:4,f7:4},cat:'War & world events',p:['flour','pasta','bread','gas',...XWHEAT,...XOIL,...XOILFOOD,...FUEL],t:'Russia invades Ukraine',
+  d:'Russia and Ukraine together supply about 30% of the world’s wheat exports. After the February 24, 2022 invasion, wheat hit 14-year highs and diesel and freight costs jumped, so bread, pasta and cereal cost more by spring. Ukraine was also the world’s top sunflower-oil exporter, and world vegetable-oil prices hit a record in March. Foods made mostly from oil, like margarine, mayonnaise and salad dressing, followed. Gasoline was up 54.6% year over year in June 2022, the main driver of that month’s 8.1% inflation peak.',
   s:[['CBC: Wheat prices hit 14-year highs after Russian invasion','https://www.cbc.ca/1.6373522'],['FAO: Food Price Index posts significant leap in March 2022','https://www.fao.org/newsroom/detail/fao-food-price-index-posts-significant-leap-in-march/en'],['Statistics Canada: The rise in prices for wheat-based food products','https://www150.statcan.gc.ca/n1/pub/11-627-m/11-627-m2022068-eng.htm'],['Statistics Canada: CPI, June 2022','https://www150.statcan.gc.ca/n1/daily-quotidien/220720/dq220720a-eng.htm']]},
  {id:'cdc22',m:'2022-02',w:{_:1,butter:3},cat:'Supply management',p:['milk','butter',...XDAIRY],t:'Record 8.4% raise in the farm price of milk',
   d:'Milk, eggs and poultry are supply-managed: a national body sets what farmers are paid. On February 1, 2022 the Canadian Dairy Commission raised the farm-gate milk price 8.4% (about 6¢ a litre), its largest increase, citing pandemic-era production costs. The butter support price rose 12.4%.',
@@ -426,8 +446,8 @@ const EV=[
  {id:'crude1718',m:'2017-06',w:13,cat:'Markets & money',p:['gas',...FUEL],t:'Crude recovers and the loonie weakens',
   d:'After falling in 2015 and 2016, gasoline rose 11.8% in 2017 and another 12.6% in 2018 as world crude prices climbed and exchange-rate pressures added to costs. Prices dipped late in 2018 when crude fell again.',
   s:[['Statistics Canada: CPI 2017 annual review','https://www150.statcan.gc.ca/daily-quotidien/180126/dq180126b-eng.htm'],['Statistics Canada: CPI 2018 annual review','https://www150.statcan.gc.ca/n1/daily-quotidien/190118/dq190118c-eng.htm']]},
- {id:'pantry20',m:'2020-03',w:3,cat:'War & world events',p:['pasta','flour','soup'],t:'Pandemic pantry-stocking',
-  d:'In mid-March 2020 grocery sales jumped 38% above normal as Canadians stocked up. Compared with 2019, sales were up 205% for pasta, 179% for flour and 158% for canned soup, and home baking kept flour in demand for weeks.',
+ {id:'pantry20',m:'2020-03',w:3,cat:'War & world events',p:['pasta','flour','soup','x93','x94','x98','x71','x12','x44','x99','x100','x105'],t:'Pandemic pantry-stocking',
+  d:'In mid-March 2020 grocery sales jumped 38% above normal as Canadians stocked up. Compared with 2019, sales were up 239% for rice, 205% for pasta, 180% for canned vegetables, 179% for flour, 169% for canned fish and 158% for canned soup, and home baking kept flour in demand for weeks.',
   s:[['Statistics Canada: Canadian consumers prepare for COVID-19','https://www150.statcan.gc.ca/n1/pub/62f0014m/62f0014m2020004-eng.htm'],['CBC: Sales of alcohol, coffee, cleaning products surge','https://www.cbc.ca/1.5564426']]},
  {id:'reopen21',m:'2020-11',w:12,cat:'War & world events',p:['gas',...FUEL],t:'Reopening demand meets OPEC+ cuts',
   d:'As vaccines arrived and economies reopened, oil demand rebounded while OPEC+ kept production below pre-pandemic levels. Gasoline’s annual average price rose 31.2% in 2021, the main driver of higher inflation that year.',
@@ -483,6 +503,45 @@ const EV=[
  {id:'oil05',m:'2005-08',w:3,cat:'Markets & money',p:[...FUEL],t:'Hurricanes Katrina and Rita hit refineries',
   d:'Hurricanes Katrina and Rita hit the U.S. Gulf Coast in August and September 2005 and exposed how little refining capacity North America had. Heating oil rose much like gasoline, peaking in October; by year-end it cost 16.2% more than a year earlier. Energy prices outpaced overall inflation for a fourth straight year.',
   s:[['Statistics Canada: An analysis of consumer prices in 2005','https://www150.statcan.gc.ca/n1/pub/11-621-m/11-621-m2006042-eng.htm']]},
+ {id:'lettuce22',m:'2022-09',w:4,cat:'Disease',p:['x48','x49','x86'],t:'A plant virus wipes out California lettuce',
+  d:'In fall 2022 a virus spread by tiny insects (impatiens necrotic spot virus), plus heat and drought, destroyed lettuce fields in California’s Salinas Valley, which grows about 70% of U.S. lettuce. Wholesale lettuce hit record prices in November, and some Canadian restaurants took salads off the menu.',
+  s:[['CBC: Lettuce fans tossed by soaring prices (Nov 2022)','https://www.cbc.ca/lite/story/1.6648798'],['The Packer: Lettuce markets soar to records','https://www.thepacker.com/news/produce-crops/lettuce-markets-soar-records-prices-should-cool-december'],['Global News: Lettuce shortage causing prices to soar','https://globalnews.ca/news/9339593/lettuce-shortage-high-prices-kingston'],['AccuWeather: Salad prices soaring amid lettuce crop disease','https://www.accuweather.com/en/business/salad-prices-soaring-amid-lettuce-crop-disease-problematic-weather-conditions/1466684']]},
+ {id:'drought22',m:'2022-06',w:9,cat:'Weather & harvests',p:[...XVEG,'x22','x23','x25','x26','x27','x28','x84'],t:'Megadrought in the U.S. West and heat in Mexico',
+  d:'The U.S. is Canada’s main source of fresh and frozen fruit and vegetables, and in 2022 its West was in the worst drought in at least 1,200 years. StatCan tied this weather to fresh vegetables costing 11.0% more and fresh fruit 8.9% more in October 2022 than a year earlier; tomatoes were up 21.9% by December.',
+  s:[['Statistics Canada: Behind the numbers, what’s causing growth in food prices','https://www150.statcan.gc.ca/n1/pub/62f0014m/62f0014m2022014-eng.htm'],['Statistics Canada: CPI, December 2022','https://www150.statcan.gc.ca/n1/daily-quotidien/230117/dq230117a-eng.htm']]},
+ {id:'mexico22',m:'2022-01',w:6,cat:'Weather & harvests',p:['x29','x45'],t:'Avocado and lime shortages in Mexico',
+  d:'Mexico is the world’s biggest avocado exporter and largest lime producer. In early 2022 its avocado harvest was smaller than the record year before, the U.S. briefly halted Mexican avocado imports after an inspector was threatened, and wholesale avocado prices hit a 24-year high. Lime prices set records the same spring as weather, labour shortages and cartel violence cut supply.',
+  s:[['The National / AP: Avocado prices surge to 24-year high','https://thenationalnews.com/world/the-americas/2022/03/30/avocado-prices-surge-to-24-year-high'],['farmdoc daily: Seasonal production lowered avocado prices','https://farmdocdaily.illinois.edu/2022/12/guacamole-is-back-seasonal-production-from-south-america-lowered-avocado-prices.html'],['IFPA: U.S. lime market report 2021–2022','https://www.freshproduce.com/siteassets/files/reports/retail/commodities/23-commodityreport-lime.pdf'],['Vice: A cartel war is making lime prices skyrocket','https://www.vice.com/en/article/xgdv9d/a-drug-cartel-war-is-making-lime-prices-skyrocket-in-mexico']]},
+ {id:'oj23',m:'2022-10',w:24,cat:'Weather & harvests',p:['x62'],t:'Citrus disease and hurricanes push orange juice to records',
+  d:'A tree disease called citrus greening has been shrinking orange crops for years. Florida’s harvest fell 62% in 2022–23 after Hurricane Ian, and drought and heat cut Brazil’s crop, the world’s largest exporter. Orange juice futures roughly doubled and set records through 2024.',
+  s:[['VOA / AP: Disease and extreme weather push up orange juice prices','https://www.voanews.com/a/disease-extreme-weather-push-up-orange-juice-prices/7657088.html'],['Just Drinks: Why have orange juice prices soared?','https://www.just-drinks.com/features/why-have-orange-juice-prices-soared'],['BNN Bloomberg: Hurricane Milton shrinks Florida crop','https://bnnbloomberg.ca/investing/commodities/2024/10/14/orange-juice-climbs-as-hurricane-milton-shrinks-florida-crop']]},
+ {id:'rice23',m:'2023-07',w:9,cat:'Trade & tariffs',p:['x93','x94'],t:'India bans most white rice exports',
+  d:'On July 20, 2023 India, the world’s biggest rice exporter, banned exports of non-basmati white rice, and the benchmark Thai rice price jumped more than 20% within weeks. Canadian shelf prices barely moved, a reminder that a world price shock does not always reach the store.',
+  s:[['CNBC: India’s rice export ban could push prices higher','https://www.cnbc.com/amp/2023/07/21/indias-rice-export-ban-could-send-decade-high-prices-higher.html'],['CGIAR / IFPRI: After a year, India’s rice export restrictions continue to fuel high prices','https://www.cgiar.org/news-events/news/after-a-year-indias-rice-export-restrictions-continue-to-fuel-high-prices']]},
+ {id:'sugar23',m:'2023-08',w:9,cat:'Weather & harvests',p:['sugar'],t:'El Niño dries out sugar crops in India and Thailand',
+  d:'Dry weather linked to El Niño hurt sugarcane in India and Thailand, the world’s second- and third-largest exporters, and India limited exports. World sugar prices reached their highest level since 2011 in the fall of 2023.',
+  s:[['PBS / AP: Sugar sees global price hike after crops in Asia hit by dry weather','https://www.pbs.org/newshour/world/sugar-sees-global-price-hike-after-crops-in-asia-hit-by-dry-weather-tied-to-el-nino'],['World Economic Forum: Sugar prices at their highest since 2011','https://www.weforum.org/stories/2023/11/global-sugar-prices-el-nino/']]},
+ {id:'fries23',m:'2022-08',w:15,cat:'Weather & harvests',p:['x50'],t:'Small potato crops, and questions about frozen-fry pricing',
+  d:'Europe’s record-hot 2022 summer was forecast to bring its smallest potato crop in years, and heavy rain hurt harvests again in 2023. Fry makers such as McCain sought double-digit price increases. Separately, U.S. class-action lawsuits filed in 2024 allege that the four big frozen-potato makers coordinated price increases; those claims have not been proven in court.',
+  s:[['Reuters via Geo: Scorching summer shrinks Europe’s potato crop','https://www.geo.tv/latest/436349-burger-with-small-fries-scorching-summer-shrinks-europes-potato-crop'],['FreshPlaza: Europe’s potato industry at half mast','https://www.freshplaza.com/article/9065257/europe-the-potato-industry-is-at-half-mast/'],['SCMP / Bloomberg: Extreme rain ruined Europe’s 2023 potato crops','https://www.scmp.com/lifestyle/food-drink/article/3261581/how-extreme-rain-climate-change-ruining-potato-crops-driving-prices-and-leaving-farmers-deep-water'],['Fortune: Lawsuits allege frozen-fry price coordination (Nov 2024)','https://dc.fortune.com/2024/11/22/potato-cartel-price-fixing-lawsuits']]},
+ {id:'personal22',m:'2021-10',w:18,cat:'Costs & supply chains',p:['toothpaste','x75','x77'],t:'Toiletries see their fastest price rise in 40 years',
+  d:'StatCan found prices for personal care supplies rose 9.9% in the year to December 2022, the most since 1983. The increase had been building since April 2021 and was broad: soap, toiletries, cosmetics and oral-care products all rose.',
+  s:[['Statistics Canada: CPI, December 2022','https://www150.statcan.gc.ca/n1/daily-quotidien/230117/dq230117a-eng.htm']]},
+ {id:'cans22',m:'2021-10',w:24,cat:'Costs & supply chains',p:[...XCAN],t:'The can itself gets expensive',
+  d:'Food cans are made of tin-coated steel, and most cans used by Canadian food processors come from the U.S. The U.S. price index for steel cans and tinware rose about 67% from 2020 to mid-2025, as tinplate supply shrank and tariffs rose. That cost sits inside every can of tomatoes, beans, corn and soup.',
+  s:[['Spokesman-Review / Washington Post: Steel can prices up 67% since 2020','https://www.spokesman.com/stories/2025/jun/19/this-is-ground-zero-in-trumps-trade-war'],['CBC: Canadian food processor on U.S.-made cans','https://www.cbc.ca/1.7506558'],['CBC: Why a Quebec can maker reshored its supply chain','https://www.cbc.ca/lite/story/1.7617190']]},
+ {id:'bread07',m:'2007-01',w:12,cat:'Competition',p:['bread'],t:'Bread price-fixing: the 2007 increase',
+  d:'From late 2001 to 2015, Canada’s big bakeries and grocers took part in an illegal scheme to coordinate packaged-bread prices. The Competition Bureau says it produced two price increases, in 2007 and 2011. Loblaw and George Weston reported it in 2015 and received immunity; Canada Bread pleaded guilty in 2023 and was fined $50 million, a Canadian record.',
+  s:[['Competition Bureau: Canada Bread sentenced to $50 million fine','https://www.canada.ca/en/competition-bureau/news/2023/06/canada-bread-sentenced-to-50-million-fine-after-pleading-guilty-to-fixing-wholesale-bread-prices.html'],['Baking Business: price increases in 2007 and 2011','https://www.bakingbusiness.com/articles/59356-canada-bread-settles-price-fixing-allegations'],['CBC: Loblaw, Weston to pay $500M settlement','https://www.cbc.ca/1.7274820']]},
+ {id:'bread11',m:'2011-01',w:12,cat:'Competition',p:['bread'],t:'Bread price-fixing: the 2011 increase',
+  d:'The second coordinated bread price increase identified by the Competition Bureau came in 2011, during the same 2001–2015 scheme. Measuring its exact effect is hard: wheat prices were also rising after Russia’s 2010 drought and export ban.',
+  s:[['Baking Business: price increases in 2007 and 2011','https://www.bakingbusiness.com/articles/59356-canada-bread-settles-price-fixing-allegations'],['CBC: Weston and Loblaw alerted the Competition Bureau','https://www.cbc.ca/1.4457061']]},
+ {id:'energy0205',m:'2002-03',w:33,cat:'Markets & money',p:[...FUEL],t:'Four straight years of rising energy prices',
+  d:'Energy prices outpaced overall inflation every year from 2002 to 2005, as world crude prices climbed. StatCan found fuel oil prices up about 26% from March 2004 to March 2005 alone.',
+  s:[['Statistics Canada: An analysis of consumer prices in 2005','https://www150.statcan.gc.ca/n1/pub/11-621-m/11-621-m2006042-eng.htm'],['Statistics Canada: CPI, March 2005','https://www150.statcan.gc.ca/n1/pub/62-001-x/00305/4183394-eng.htm']]},
+ {id:'rebound10',m:'2009-10',w:15,cat:'Markets & money',p:['gas',...FUEL],t:'Fuel rebounds after the recession',
+  d:'After crashing in 2009, when fuel oil prices fell 29.9%, energy rebounded as the world economy recovered. StatCan said gasoline was the single biggest reason inflation sped up in 2010, with energy prices up 6.7% for the year.',
+  s:[['Statistics Canada: Annual review of the 2010 CPI','https://www150.statcan.gc.ca/n1/pub/62-001-x/2010012/part-partie1-eng.htm'],['Statistics Canada: CPI 2009 annual','https://www150.statcan.gc.ca/n1/pub/62-001-x/2009012/part-partie1-eng.htm']]},
 ];
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -795,7 +854,9 @@ const canWhy=id=>P.some(p=>p.id===id)||whyMore.some(p=>p.id===id);
 const bigMove=(c,cc)=>Math.abs(c)>=0.08||Math.abs(c-cc)>=0.07;
 function yearRows(p){const fy=firstYear(p),out=[];for(let y=fy+1;y<=2026;y++){const a=ann(p.s,y-1),b=ann(p.s,y);if(a==null||b==null)continue;const c=b/a-1,cc=cpiA(y)/cpiA(y-1)-1;
  const ev=evsFor(p).filter(e=>{const r=evChg(e,p);if(!r)return false;const y0=2000+Math.floor(r.i0/12),y1=2000+Math.floor(r.i1/12);return (y0<=y&&y1>=y-1)});
- out.push({y,c,cc,big:bigMove(c,cc),ev})}return out}
+ out.push({y,c,cc,big:bigMove(c,cc),ev})}
+ out.forEach((r,k)=>{const n=out[k+1],pv=out[k-1],opp=(a,b)=>Math.sign(a.c)!==Math.sign(b.c);r.read=!r.big||r.ev.length?null:(pv&&pv.big&&opp(pv,r)&&Math.abs(r.c)>=Math.abs(pv.c)*.5)?'undo':!n?'recent':(opp(n,r)&&Math.abs(n.c)>=Math.abs(r.c)*.5)?'bounce':'held'});return out}
+const READ={undo:'Undid much of the year before, a typical pattern once a short-lived shortage or glut passes.',bounce:'Reversed the next year. That usually points to a short-lived swing: a poor harvest, a sale cycle or a quirk of average prices, rather than a lasting cause.',held:'Did not reverse the next year, so it looks like a lasting change. We have not found a documented cause yet.',recent:'Too recent to tell whether it will last. No documented cause found yet.'};
 function drawYears(p){
  const svg=$('#wYears');svg.innerHTML='';const W2=svg.clientWidth;if(!W2)return;const H=210,L=40,R=8,T=14,B=H-34;const rows=yearRows(p);
  const vals=rows.flatMap(r=>[r.c,r.cc]);const hi=Math.max(.05,...vals)*1.1,lo=Math.min(-.05,...vals)*1.1;const y=v=>T+(B-T)*(hi-v)/(hi-lo);
@@ -807,10 +868,10 @@ function drawYears(p){
   if(r.big){const t=el('text',{x:x0+bw/2,y:B+14,'text-anchor':'middle',style:'font-size:12px;fill:'+(r.ev.length?'var(--ink)':'var(--up)')+';font-weight:600'},g);t.textContent=r.ev.length?'✓':'?'}
   if(bw>22||r.y%5===0)el('text',{x:x0+bw/2,y:H-4,'text-anchor':'middle',style:'font-size:11px'},g).textContent=bw>26?"'"+String(r.y).slice(2):(r.y%5===0?r.y:'');
   el('rect',{x:x0,y:T,width:bw,height:B-T+18,fill:'transparent'},g);
-  g.addEventListener('pointermove',e=>showTip(e,`<b>${r.y}${r.y===2026?' (Jan–Oct)':''}</b> vs ${r.y-1}<br>${esc(p.name)}: <b>${pct(r.c,1)}</b> · all prices ${pct(r.cc,1)}<br>`+(r.ev.length?'Events: '+r.ev.map(e=>esc(e.t)).join('; '):(r.big?'No documented cause found yet':'Within normal range'))));
+  g.addEventListener('pointermove',e=>showTip(e,`<b>${r.y}${r.y===2026?' (Jan–Oct)':''}</b> vs ${r.y-1}<br>${esc(p.name)}: <b>${pct(r.c,1)}</b> · all prices ${pct(r.cc,1)}<br>`+(r.ev.length?'Events: '+r.ev.map(e=>esc(e.t)).join('; '):(r.big?'<b>Our read:</b> '+READ[r.read]:'Within normal range'))));
   g.addEventListener('pointerleave',hideTip)});
  const big=rows.filter(r=>r.big),un=big.filter(r=>!r.ev.length);
- $('#wCover').innerHTML=big.length?`<b>${big.length-un.length} of ${big.length}</b> big yearly moves for ${esc(p.name.toLowerCase())} have a documented cause.`+(un.length?` Not yet explained: ${un.map(r=>`${r.y} (${pct(r.c)})`).join(', ')}.`+(['gas','f6','f7'].includes(p.id)?' Crude oil is the biggest single part of fuel prices, so they move with world oil markets.':(['apples','potatoes','bananas'].includes(p.id)?' Fresh produce swings with each harvest.':'')+` StatCan notes that average prices also shift with product rotation, size and quality changes, and shoppers' changing habits.`):''):`No unusually large yearly moves for ${esc(p.name.toLowerCase())}.`;
+ $('#wCover').innerHTML=big.length?`<b>${big.length-un.length} of ${big.length}</b> big yearly moves for ${esc(p.name.toLowerCase())} have a documented cause.`+(un.length?` Not yet explained: ${un.map(r=>`${r.y} (${pct(r.c)}, ${{undo:'undid the year before',bounce:'reversed next year',held:'lasted',recent:'too recent'}[r.read]})`).join(', ')}.`+(un.some(r=>r.read==='bounce'||r.read==='undo')?` Moves that reverse within a year usually reflect short-lived supply swings or quirks of average prices.`:'')+(['gas','f6','f7'].includes(p.id)?' Crude oil is the biggest single part of fuel prices, so they move with world oil markets.':(['apples','potatoes','bananas'].includes(p.id)?' Fresh produce swings with each harvest.':'')+` StatCan notes that average prices also shift with product rotation, size and quality changes, and shoppers' changing habits.`):''):`No unusually large yearly moves for ${esc(p.name.toLowerCase())}.`;
 }
 {let tb=0,te=0;P.forEach(p=>yearRows(p).forEach(r=>{if(r.big){tb++;if(r.ev.length)te++}}));$('#allCover').textContent=`Across the ${P.length} shelf items with prices back to 2000, ${te} of ${tb} big yearly price moves now have a documented cause.`}
 
@@ -827,7 +888,7 @@ function renderWhy(scroll){
 $('#wImpact').addEventListener('click',e=>{const c=e.target.closest('[data-ev]');if(c){W.sel=c.dataset.ev;renderWhy(true)}});
 $('#wList').addEventListener('click',e=>{const c=e.target.closest('[data-ev]');if(c&&!e.target.closest('a')){W.sel=c.dataset.ev;renderWhy()}});
 $('#wList').addEventListener('keydown',e=>{const c=e.target.closest('[data-ev]');if(c&&(e.key==='Enter'||e.key===' ')&&!e.target.closest('a')){e.preventDefault();W.sel=c.dataset.ev;renderWhy()}});
-const CATS=['Disease','Weather & harvests','War & world events','Government policy','Trade & tariffs','Supply management','Markets & money','Costs & supply chains','Data changes'];
+const CATS=['Disease','Weather & harvests','War & world events','Government policy','Trade & tariffs','Supply management','Markets & money','Competition','Costs & supply chains','Data changes'];
 function drawTL(){
  const svg=$('#tl');svg.innerHTML='';const W2=svg.clientWidth;if(!W2)return;const narrow=W2<560;const L=narrow?22:170,R=14,T=10,rh=34,H=T+rh*CATS.length+26;svg.setAttribute('height',H);
  const x=i=>L+(W2-L-R)*i/(N-1);
@@ -843,7 +904,7 @@ function drawTL(){
 const roWhy=new ResizeObserver(()=>renderWhy());roWhy.observe($('#wChart'));
 
 /* ---------- tariffs & event lens ---------- */
-const LT=[['tariff18','2018: tariff starts'],['tariff19','2019: tariff ends'],['asf19','2019: swine fever'],['chinapork19','2019: China bans pork'],['tariff25','2025: counter-tariffs'],['steel25','2025: steel and cans'],['china25','2025: China and canola'],['tariffoff25','2025: tariffs lifted']];
+const LT=[['tariff18','2018: tariff starts'],['tariff19','2019: tariff ends'],['asf19','2019: swine fever'],['chinapork19','2019: China bans pork'],['tariff25','2025: counter-tariffs'],['steel25','2025: steel and cans'],['rice23','2023: India rice ban'],['china25','2025: China and canola'],['tariffoff25','2025: tariffs lifted']];
 let L='tariff25';
 $('#lChips').innerHTML=LT.map(([id,t])=>`<button class="pk" style="padding:4px 14px" data-l="${id}" aria-pressed="false">${esc(t)}</button>`).join('');
 $('#lAny').innerHTML='<option value="">Choose…</option>'+EV.slice().sort((a,b)=>mi(a.m)-mi(b.m)).map(e=>`<option value="${e.id}">${lab(mi(e.m))}: ${esc(e.t)}</option>`).join('');
