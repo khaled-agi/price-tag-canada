@@ -1,11 +1,13 @@
 import os, subprocess, sys
 os.chdir(os.path.join(os.path.dirname(__file__), '..'))
 subprocess.run([sys.executable, 'scripts/build_bill.py'], check=True)
+subprocess.run([sys.executable, 'scripts/build_bench.py'], check=True)
 page = open('src/page.html').read()
 page = page.replace('__BILLSECTION__', open('src/bill.html').read())
 page = page.replace('__DATA__', open('data/data.json').read())
 page = page.replace('__ALL__', open('data/all.json').read())
 page = page.replace('__BILL__', open('data/bill.json').read())
+page = page.replace('__BENCH__', open('data/bench.json').read())
 page = page.replace('__EVENTS__', open('src/events.js').read())
 page = page.replace('__BILLJS__', open('src/bill.js').read())
 open('index.html', 'w').write(page)
