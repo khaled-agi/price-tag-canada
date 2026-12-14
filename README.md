@@ -1,0 +1,65 @@
+# Price Tag Canada
+
+An interactive explainer that shows what inflation means at the checkout, using Statistics Canada prices for everyday products from 2000 to 2026.
+
+**The point:** when the news says inflation "fell" to 2.4%, prices didn't go down. They kept rising, just more slowly. This site makes that visible with real shelf prices.
+
+## What's on the page
+
+- **The speed and the distance.** The price level (what $100 of January 2000 shopping costs now) next to the inflation rate. The bars shrink, but the line keeps climbing.
+- **The shelf.** 18 everyday items: milk, eggs, bread, butter, ground beef, chicken, bananas, apples, potatoes, sugar, coffee, flour, pasta, peanut butter, canned soup, bacon, toothpaste and gasoline. Use the year slider to see each price, compared with overall inflation and with minutes of work at the average wage.
+- **Why prices moved.** 34 documented events (disease, weather and harvests, war, government policy, supply management, currency, supply chains and data changes) shown as markers on each item's price chart. Every event links to its source. A chart for each item shows every year's change, up or down, and marks the big moves as explained (✓) or not yet explained (?).
+- **At the till.** A calculator that turns a percentage into a price tag, including compounding and Canada's actual inflation since any year.
+- **Your mix.** How the headline rate hides very different changes: gas, rent, groceries, cell plans and more.
+- **Paycheques.** Wages compared with prices since 2000.
+- **Myths.** Five common misunderstandings, answered with data.
+
+## Data sources (Statistics Canada)
+
+| Table | What | Used for |
+|---|---|---|
+| [18-10-0002-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000201) | Monthly average retail prices, 1995–2022 | Item prices 2000–2016 |
+| [18-10-0245-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810024501) | Monthly average retail prices, 2017 onward | Item prices 2017–Oct 2026 |
+| [18-10-0001-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000101) | Gasoline, regular self-serve, Canada | Gas 2006–Nov 2026 |
+| [18-10-0004-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401) | Consumer Price Index | All-items CPI and components |
+| [14-10-0064-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410006401) | Average hourly wage | Wages 2000–2025 |
+
+Reproduced and adapted from Statistics Canada under the [Statistics Canada Open Licence](https://www.statcan.gc.ca/en/reference/licence). The event explanations cite news and government sources, linked on each card.
+
+## Method notes
+
+- **Two surveys, joined.** StatCan replaced its older average-price table in 2017. Where both exist (2017), their price levels differ for some items. Pre-2017 prices are multiplied by a per-item link factor so the two series meet in 2017. The page shows each factor and can display the original numbers.
+- **Package sizes.** Coffee (300 g → 340 g) and peanut butter (500 g → 1 kg) are scaled to today's size.
+- **Average prices are not the CPI.** They track a typical size across brands and stores, so they move with sales, seasons and changing shopping habits. The CPI adjusts for quality and size; these averages don't.
+- **January 2024 sample change.** StatCan added more grocers to table 18-10-0245-01 and advises caution when comparing across that month.
+- **Event effects.** The price change shown next to each event is measured over a fixed window from StatCan's data. It includes everything else that happened in those months, so it isn't a precise estimate of that one event's effect.
+- **"Big move"** means the yearly average price changed by 8% or more, or differed from overall inflation by 7 points or more.
+
+## Project layout
+
+```
+index.html              built page (open directly or serve with GitHub Pages)
+src/page.html           page template (HTML, CSS, JS)
+src/events.js           price-driver events with sources
+data/raw_old.txt        StatCan extract, table 18-10-0002-01
+data/raw_new.txt        StatCan extract, tables 18-10-0245-01, 18-10-0001-01, 18-10-0004-01
+data/data.json          cleaned, linked dataset used by the page
+scripts/build_data.py   raw extracts → data/data.json
+scripts/build_page.py   template + data + events → index.html
+scripts/audit.py        lists each item's big yearly moves and whether an event covers them
+```
+
+Rebuild:
+
+```bash
+python3 scripts/build_data.py
+python3 scripts/build_page.py
+```
+
+## Ideas for next steps
+
+- Pull fresh data each month from Statistics Canada's Web Data Service with a GitHub Action.
+- Add a province map of prices (the 2017+ table has province-level data).
+- Add a "build your basket" personal inflation view.
+- Add a French version.
+- Add contributions to inflation (each category's weight × its price change).
