@@ -32,7 +32,7 @@ nav.scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}nav 
 </style>
 <header><div class="wrap">
 <a class="brand" href="#top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>PRICE TAG CANADA</a>
-<nav class="scroll" aria-label="Sections"><a href="#shelf">The shelf</a><a href="#why">Why prices moved</a><a href="#till">At the till</a><a href="#spread">Your mix</a><a href="#pay">Paycheques</a><a href="#myths">Myths</a><a href="#data">About the data</a></nav>
+<nav class="scroll" aria-label="Sections"><a href="#shelf">The shelf</a><a href="#all">Every price</a><a href="#why">Why prices moved</a><a href="#till">At the till</a><a href="#spread">Your mix</a><a href="#pay">Paycheques</a><a href="#myths">Myths</a><a href="#data">About the data</a></nav>
 </div></header>
 
 <style>
@@ -89,6 +89,49 @@ select{border:1px solid var(--rule);background:var(--panel);border-radius:999px;
  <p class="note" id="shelfNote"></p>
 </div></section>
 
+<style>
+.xsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0 6px}
+.xsum div{border-top:1px solid var(--rule);padding-top:8px;font-size:15px;color:var(--mute)}.xsum b{display:block;font-size:30px;font-weight:400;color:var(--ink);font-variant-numeric:tabular-nums}
+.xctl input[type=search],.xctl select{border:1px solid var(--rule);background:var(--panel);border-radius:999px;padding:8px 14px;min-height:44px}
+.xctl input[type=search]{min-width:min(260px,80vw)}
+.xl{margin-top:8px;border-top:1px solid var(--rule)}
+.xr,.xh{display:grid;grid-template-columns:minmax(0,2.3fr) 92px 66px 70px 70px minmax(130px,1.6fr);gap:12px;align-items:center;padding:7px 6px}
+.xr{width:100%;border:0;border-bottom:1px solid var(--rule);background:none;text-align:left;cursor:pointer;min-height:48px;font-variant-numeric:tabular-nums;font-size:15px}
+.xr:hover,.xr:focus-visible{background:var(--soft)}
+.xh{font-size:13px;color:var(--mute);border-bottom:1px solid var(--rule);position:sticky;top:61px;background:var(--bg);z-index:5}
+.xh span:nth-child(n+3),.xr>span:nth-child(n+3):not(.xb){text-align:right}
+.xn small{display:block;color:var(--mute);font-size:13px}.xn .cg{font-size:12px;color:var(--mute)}
+.xs{width:92px;height:28px;display:block}
+.xb{position:relative;height:22px}
+.xb i{position:absolute;top:5px;height:12px;border-radius:2px}
+.xb .z{position:absolute;top:0;bottom:0;width:1px;background:var(--mute)}
+.xb .k{position:absolute;top:1px;bottom:1px;width:2px;background:var(--ink);opacity:.7}
+.xb .cap{position:absolute;top:2px;font-size:12px;color:var(--mute)}
+.xgrp{font-size:13px;color:var(--mute);padding:16px 6px 4px;letter-spacing:.02em}
+.xlg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin-top:10px}.xlg i{display:inline-block;vertical-align:middle;margin-right:6px}
+@media(max-width:760px){
+ .xr,.xh{grid-template-columns:minmax(0,1fr) 62px 64px;gap:8px}
+ .xs,.xh .hs,.xh .hb,.xr .c2,.xh .h2{display:none}
+ .xr .xb{grid-column:1/-1;margin-top:-2px}
+ .xr.v2 .c1,.xh.v2 .h1{display:none}.xr.v2 .c2,.xh.v2 .h2{display:block}
+}
+</style>
+<section id="all"><div class="wrap">
+ <div class="kicker">Every price</div>
+ <h2>All <span class="xcount"></span> prices, not just the headline</h2>
+ <p class="mute" style="max-width:46em">Statistics Canada tracks average prices for 110 grocery and household items. Here are all of them, plus gasoline, diesel and home heating oil. One inflation number hides a wide spread: some things doubled while others got cheaper. Each row compares October with October, so seasonal swings cancel out. Tap a row for the item's full price history and what moved it.</p>
+ <div class="xsum" id="xSum"></div>
+ <div class="controls xctl">
+  <input type="search" id="xQ" placeholder="Search: oil, rice, cheese…" aria-label="Search products">
+  <label class="ctl">Show <select id="xCat"><option value="">All categories</option></select></label>
+  <div class="seg" role="group" aria-label="Compare with"><button class="pill" data-xv="1" aria-pressed="true">Past year</button><button class="pill" data-xv="2" aria-pressed="false">Since 2017</button></div>
+  <label class="ctl">Sort <select id="xSort"><option value="cat">By aisle</option><option value="up">Biggest rise first</option><option value="dn">Biggest drop first</option><option value="az">A to Z</option><option value="price">Highest price first</option></select></label>
+ </div>
+ <div class="xlg"><span><i style="width:14px;height:10px;background:var(--up);border-radius:2px"></i>Price rose</span><span><i style="width:14px;height:10px;background:var(--down);border-radius:2px"></i>Price fell</span><span><i style="width:2px;height:14px;background:var(--ink);opacity:.7"></i>Overall inflation (CPI) over the same months</span></div>
+ <div class="xl" role="list" id="xList"></div>
+ <p class="note" id="xNote"></p>
+</div></section>
+
 
 <style>
 .picker{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
@@ -111,6 +154,7 @@ select{border:1px solid var(--rule);background:var(--panel);border-radius:999px;
  <h2>Behind the jumps: disease, drought, war and policy</h2>
  <p class="mute" style="max-width:46em">Prices rarely rise smoothly. Pick an item to see the documented events behind its biggest moves, from mad cow disease to the carbon tax. The shaded band on the chart shows what the price did in the months that followed, so you can judge the effect yourself.</p>
  <div class="picker" id="picker" role="group" aria-label="Choose an item"></div>
+ <label class="ctl" style="margin:2px 0 6px">More items with a documented cause <select id="pickMore" style="border:1px solid var(--rule);background:var(--panel);border-radius:999px;padding:8px 14px;min-height:44px;max-width:62vw"></select></label>
  <div class="why">
   <div class="card">
    <div class="legend" id="wLegend"></div>
@@ -233,8 +277,8 @@ footer{border-top:1px solid var(--rule);padding:24px 0 40px;font-size:14px;color
  <div class="src">
   <div><h3>Sources (Statistics Canada)</h3><ul>
    <li><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000201">Table 18-10-0002-01</a>: monthly average retail prices, 1995 to 2022 (used for 2000–2016)</li>
-   <li><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810024501">Table 18-10-0245-01</a>: monthly average retail prices, 2017 onward (prices through October 2026)</li>
-   <li><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000101">Table 18-10-0001-01</a>: gasoline, regular self-serve, Canada (2006 to November 2026)</li>
+   <li><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810024501">Table 18-10-0245-01</a>: monthly average retail prices, 2017 onward (prices through October 2026); all 110 items appear under Every price</li>
+   <li><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000101">Table 18-10-0001-01</a>: gasoline, regular self-serve, Canada (2006 to November 2026); diesel and home heating oil, Toronto (2000 to November 2026)</li>
    <li><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401">Table 18-10-0004-01</a>: Consumer Price Index, all items and components (through November 2026)</li>
    <li><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410006401">Table 14-10-0064-01</a>: average hourly wage, all employees (annual, through 2025)</li>
   </ul></div>
@@ -251,6 +295,7 @@ footer{border-top:1px solid var(--rule);padding:24px 0 40px;font-size:14px;color
 
 <div class="tip" id="tip" role="status"></div>
 <script id="D" type="application/json">__DATA__</script>
+<script id="A" type="application/json">__ALL__</script>
 <script>
 {
 const D=JSON.parse(document.getElementById('D').textContent);
@@ -331,6 +376,11 @@ const icon=(id,c='ic')=>`<svg class="${c}" viewBox="0 0 48 48" fill="none" strok
 
 /* ---------- shelf ---------- */
 const P=D.products;let S={year:2026,base:2000,mode:'d',sort:'shelf'};
+const AR=JSON.parse(document.getElementById('A').textContent);
+const AX=AR.filter(a=>!a.cur).map(a=>{const s=Array(N).fill(null);a.v.forEach((v,k)=>{const i=a.st+k*a.step;if(i<N)s[i]=v});return {id:a.id,name:a.name,size:a.size,cat:a.cat,s,q:a.step===3,geo:a.geo,note:a.note,code:a.code}});
+const ITEMS=[...P,...AX],byId=id=>ITEMS.find(q=>q.id===id);
+const prevIdx=(s,i)=>{for(;i>=0;i--)if(s[i]!=null)return i;return -1},nextIdx=(s,i,li)=>{for(;i<=li;i++)if(s[i]!=null)return i;return -1};
+const firstIdx=s=>s.findIndex(v=>v!=null);
 const firstYear=p=>{for(let y=2000;y<=2026;y++)if(ann(p.s,y)!=null)return y};
 function itemStats(p){
  const by=Math.max(S.base,firstYear(p)),yr=S.year;
@@ -374,10 +424,60 @@ $('#play').addEventListener('click',()=>{
 });
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('.item');if(b)openItem(b.dataset.id)});
 
+/* ---------- every price ---------- */
+const XC=['Meat & fish','Dairy & eggs','Fruit','Vegetables','Frozen','Bread & grains','Pantry','Drinks','Plant-based','Baby','Personal & household','Energy'];
+const XR=[...AR.map(a=>a.cur?{...byId(a.cur),cat:a.cat,code:a.code}:byId(a.id)),{...byId('gas'),cat:'Energy'}];
+const iO26=(2026-2000)*12+9,iO25=iO26-12,iO17=(2017-2000)*12+9;
+XR.forEach(p=>{const v=p.s[iO26],a=p.s[iO25],b=p.s[iO17];p.x={v,c1:v!=null&&a!=null?v/a-1:null,c2:v!=null&&b!=null?v/b-1:null}});
+const cc1=cpi[iO26]/cpi[iO25]-1,cc2=cpi[iO26]/cpi[iO17]-1;
+$$('.xcount').forEach(e=>e.textContent=XR.length);
+$('#xCat').innerHTML+=XC.map(c=>`<option>${esc(c)}</option>`).join('');
+let X={q:'',cat:'',v:1,sort:'cat'};
+const med=a=>{const b=a.slice().sort((x,y)=>x-y),m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2};
+function xSummary(){
+ const k='c'+X.v,cc=X.v===1?cc1:cc2,ch=XR.map(p=>p.x[k]).filter(v=>v!=null);
+ const up=ch.filter(v=>v>0.0005).length,dn=ch.filter(v=>v<-0.0005).length,fast=ch.filter(v=>v>cc).length;
+ const span=X.v===1?'Oct 2025 to Oct 2026':'Oct 2017 to Oct 2026';
+ $('#xSum').innerHTML=[[pct(cc,1),'Overall inflation (CPI), '+span],[up+' up · '+dn+' down','Items whose price rose or fell over the same months'],[pct(med(ch),1),'The typical item (median change)'],[fast+' of '+ch.length,'Items that rose faster than overall inflation']].map(([b,t])=>`<div><b>${b}</b>${t}</div>`).join('');
+}
+function spark(p){const i0=(2017-2000)*12,pts=[];for(let i=i0;i<N;i++)if(p.s[i]!=null)pts.push([i,p.s[i]]);if(pts.length<2)return '';
+ const lo=Math.min(...pts.map(q=>q[1])),hi=Math.max(...pts.map(q=>q[1])),W=92,H=28,x=i=>1+(W-6)*(i-i0)/(N-1-i0),y=v=>H-3-(H-6)*(hi>lo?(v-lo)/(hi-lo):.5);
+ const d=pts.map((q,k)=>(k?'L':'M')+x(q[0]).toFixed(1)+','+y(q[1]).toFixed(1)).join(''),l=pts[pts.length-1];
+ return `<svg class="xs" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--ink)" stroke-width="1.4" opacity=".8"/><circle cx="${x(l[0]).toFixed(1)}" cy="${y(l[1]).toFixed(1)}" r="2.5" fill="var(--ink)"/></svg>`}
+function renderAll(){
+ const k='c'+X.v,cc=X.v===1?cc1:cc2,q=X.q.trim().toLowerCase();
+ let rows=XR.filter(p=>(!X.cat||p.cat===X.cat)&&(!q||(p.name+' '+p.size+' '+p.cat).toLowerCase().includes(q)));
+ const val=p=>p.x[k]??-9;
+ if(X.sort==='cat')rows.sort((a,b)=>XC.indexOf(a.cat)-XC.indexOf(b.cat)||a.name.localeCompare(b.name));
+ else if(X.sort==='az')rows.sort((a,b)=>a.name.localeCompare(b.name));
+ else if(X.sort==='price')rows.sort((a,b)=>(b.x.v??0)-(a.x.v??0));
+ else rows.sort((a,b)=>(val(b)-val(a))*(X.sort==='up'?1:-1));
+ const all=XR.map(p=>Math.abs(p.x[k]??0)).sort((a,b)=>a-b);const sc=Math.max(.1,all[Math.floor(all.length*.95)],Math.abs(cc)*1.2);
+ const pos=v=>50+50*Math.max(-1,Math.min(1,v/sc));
+ const vc=X.v===2?' v2':'';
+ let h=`<div class="xh${vc}" role="presentation"><span>Item</span><span class="hs">2017 → 2026</span><span>Oct 2026</span><span class="h1">vs Oct 2025</span><span class="h2">vs Oct 2017</span><span class="hb">${X.v===1?'Past year':'Since 2017'}</span></div>`,last=null;
+ rows.forEach(p=>{
+  if(X.sort==='cat'&&p.cat!==last){h+=`<div class="xgrp" role="presentation">${esc(p.cat)}</div>`;last=p.cat}
+  const c=p.x[k];let bar='';
+  if(c!=null){const a=pos(0),b=pos(c),l=Math.min(a,b),w=Math.max(.6,Math.abs(b-a));const clip=Math.abs(c)>sc;
+   bar=`<span class="xb"><span class="z" style="left:50%"></span><i style="left:${l}%;width:${w}%;background:var(--${c>=0?'up':'down'})"></i><span class="k" style="left:calc(${pos(cc)}% - 1px)"></span>${clip?`<span class="cap" style="${c>0?'right:0':'left:0'}">${c>0?'›':'‹'}</span>`:''}</span>`}
+  const geo=p.geo?' · '+p.geo:'';
+  h+=`<button class="xr${vc}" role="listitem" data-id="${p.id}"><span class="xn">${esc(p.name)}<small>${esc(p.size)}${geo}</small></span>${spark(p)}<span>${money(p.x.v)}</span><span class="c1 ${p.x.c1>=0?'up':'dn'}">${p.x.c1==null?'–':pct(p.x.c1,1)}</span><span class="c2 ${p.x.c2>=0?'up':'dn'}">${p.x.c2==null?'–':pct(p.x.c2)}</span>${bar}</button>`});
+ if(!rows.length)h+=`<p class="mute" style="padding:14px 6px">No product matches “${esc(X.q)}”.</p>`;
+ $('#xList').innerHTML=h;
+ $('#xNote').textContent=`Showing ${rows.length} of ${XR.length}. Average prices for Canada from StatCan table 18-10-0245-01 (October 2026 is the latest month). Gasoline is the Canada average; diesel and heating oil are Toronto prices, the only form StatCan publishes. Bars beyond the scale end in an arrow. Average prices move with sales, package sizes and store mix, so treat a single item's change as a guide, not a precise measure.`;
+}
+$('#xQ').addEventListener('input',e=>{X.q=e.target.value;renderAll()});
+$('#xCat').addEventListener('change',e=>{X.cat=e.target.value;renderAll()});
+$('#xSort').addEventListener('change',e=>{X.sort=e.target.value;renderAll()});
+$$('[data-xv]').forEach(b=>b.addEventListener('click',()=>{X.v=+b.dataset.xv;$$('[data-xv]').forEach(x=>x.setAttribute('aria-pressed',x===b));xSummary();renderAll()}));
+$('#xList').addEventListener('click',e=>{const b=e.target.closest('.xr');if(b)openItem(b.dataset.id)});
+xSummary();renderAll();
+
 /* ---------- item dialog ---------- */
 let cur=null;
-function openItem(id){cur=P.find(p=>p.id===id);const p=cur,li=lastIdx(p.s),fy=firstYear(p),st=itemStats({...p});
- $('#dKick').textContent=p.size+' · Canada average';$('#dTitle').textContent=p.name;
+function openItem(id){cur=byId(id);const p=cur,li=lastIdx(p.s),fy=firstYear(p),st=itemStats({...p});
+ $('#dKick').textContent=p.size+' · '+(p.geo?p.geo+' average':'Canada average');$('#dTitle').textContent=p.name;
  const b0=ann(p.s,fy),now=p.s[li];
  const yIdx=li-12,yv=p.s[yIdx];
  $('#dFacts').innerHTML=[
@@ -386,13 +486,13 @@ function openItem(id){cur=P.find(p=>p.id===id);const p=cur,li=lastIdx(p.s),fy=fi
   [pct(now/b0-1),'Since the '+fy+' average ('+money(b0)+')'],
   [pct(cpi[li]/cpiA(fy)-1),'All prices (CPI) over the same span']].map(([b,s])=>`<div><b>${b}</b>${s}</div>`).join('');
  $('#dPub').parentElement.style.display=p.pub?'flex':'none';$('#dPub').checked=false;
- $('#dNote').textContent=[p.note,p.link&&Math.abs(p.link-1)>0.005?`Prices before 2017 come from StatCan's older survey, multiplied by ${p.link.toFixed(3)} so both surveys match in 2017.`:''].filter(Boolean).join(' ');
+ $('#dNote').textContent=[p.note,p.q?'This chart shows one reading every three months (January, April, July and October) to keep the page light; StatCan publishes the price monthly.':'',p.link&&Math.abs(p.link-1)>0.005?`Prices before 2017 come from StatCan's older survey, multiplied by ${p.link.toFixed(3)} so both surveys match in 2017.`:''].filter(Boolean).join(' ');
  dSel=null;$('#dlg').showModal();drawItem();
 }
 const mi=m=>(+m.slice(0,4)-2000)*12+(+m.slice(5,7))-1;
 const evW=(e,p)=>typeof e.w==='object'?(e.w[p.id]??e.w._):e.w;
-const evsFor=p=>EV.filter(e=>e.p.includes(p.id)).sort((a,b)=>mi(a.m)-mi(b.m));
-function evChg(e,p){const i0=mi(e.m)-1,li=lastIdx(p.s);const i1=Math.min(i0+evW(e,p),li);const a=p.s[i0],b=p.s[i1];if(a==null||b==null)return null;return {i0,i1,a,b,c:b/a-1,cc:cpi[i1]/cpi[i0]-1}}
+const evsFor=p=>{const f=firstIdx(p.s);return EV.filter(e=>e.p.includes(p.id)&&mi(e.m)>f).sort((a,b)=>mi(a.m)-mi(b.m))};
+function evChg(e,p){let i0=mi(e.m)-1;const li=lastIdx(p.s);let i1=Math.min(i0+evW(e,p),li);if(p.q){i0=prevIdx(p.s,i0);i1=nextIdx(p.s,i1,li);if(i1<0)i1=prevIdx(p.s,li);if(i0<0||i1<=i0)return null}const a=p.s[i0],b=p.s[i1];if(a==null||b==null)return null;return {i0,i1,a,b,c:b/a-1,cc:cpi[i1]/cpi[i0]-1}}
 function evCard(e,p,k,sel){const r=evChg(e,p);const dt=lab(mi(e.m));
  const did=r?`<div class="did">${esc(p.name)}: ${money(r.a)} in ${lab(r.i0)} → <b>${money(r.b)}</b> in ${lab(r.i1)} <span class="${r.c>=0?'up':'dn'}">(${pct(r.c,1)})</span>. All prices: ${pct(r.cc,1)}.</div>`:'';
  return `<div class="ev" role="button" tabindex="0" data-ev="${e.id}" aria-current="${e.id===sel}"><div class="hd"><span class="num">${k+1}</span><div><div class="meta">${dt} · ${esc(e.cat)}</div><h4>${esc(e.t)}</h4></div></div><p>${esc(e.d)}</p>${did}<div class="srcs">Sources: ${e.s.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' · ')}</div></div>`}
@@ -404,18 +504,18 @@ function drawPrice(svg,p,o){
  const vals=[...p.s,...pace,...(showPub?p.pub:[])].filter(v=>v!=null);const lo=Math.min(...vals)*.92,hi=Math.max(...vals)*1.05;
  const y=v=>B-(B-T)*(v-lo)/(hi-lo);
  for(const t of ticks(lo,hi,5)){el('line',{x1:L,x2:W-R,y1:y(t),y2:y(t),stroke:css('--rule')},svg);el('text',{x:L-6,y:y(t)+4,'text-anchor':'end'},svg).textContent='$'+(t<10?t.toFixed(2):t.toFixed(0))}
- for(let yy=Math.ceil(fy/5)*5;yy<=2026;yy+=5)el('text',{x:x((yy-2000)*12),y:H-6,'text-anchor':'middle'},svg).textContent=yy;
+ const ys=2026-fy<12?2:5;for(let yy=Math.ceil(fy/ys)*ys;yy<=2026;yy+=ys)el('text',{x:x((yy-2000)*12),y:H-6,'text-anchor':'middle'},svg).textContent=yy;
  if(p.pub&&fy<2017){el('rect',{x:x(i0),y:T,width:x(204)-x(i0),height:B-T,fill:css('--soft'),opacity:.6},svg);el('text',{x:x(i0)+6,y:T+16},svg).textContent='Older StatCan survey, rescaled'}
  const evs=o.events||[];
  evs.forEach(e=>{const r=evChg(e,p);if(!r)return;el('rect',{x:x(r.i0),y:T,width:Math.max(2,x(r.i1)-x(r.i0)),height:B-T,fill:css('--up'),opacity:e.id===o.sel?.16:.07},svg)});
- const path=(s,a)=>{let d='',pen=false;s.forEach((v,i)=>{if(i<i0||v==null){pen=false;return}d+=(pen?'L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1);pen=true});return el('path',{d,fill:'none',...a},svg)};
+ const path=(s,a,join)=>{let d='',pen=false;s.forEach((v,i)=>{if(i<i0){pen=false;return}if(v==null){if(!join)pen=false;return}d+=(pen?'L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1);pen=true});return el('path',{d,fill:'none',...a},svg)};
  path(pace,{stroke:css('--ink'),'stroke-width':1.5,'stroke-dasharray':'5 4'});
  if(showPub)path(p.pub,{stroke:css('--mute'),'stroke-width':1.5,'stroke-dasharray':'1 3'});
- path(p.s,{stroke:css('--up'),'stroke-width':2});
- if(o.legend)o.legend.innerHTML=`<span><i class="sw" style="background:var(--up)"></i>${esc(p.name)}, ${esc(p.size)}, monthly</span><span><i class="sw" style="background:none;border-top:2px dashed var(--ink)"></i>If it had only kept pace with the CPI since ${fy}</span>`+(showPub?`<span><i class="sw" style="background:none;border-top:2px dotted var(--mute)"></i>Older survey as published</span>`:'');
+ path(p.s,{stroke:css('--up'),'stroke-width':2},p.q);if(p.q)p.s.forEach((v,i)=>{if(v!=null&&i>=i0)el('circle',{cx:x(i),cy:y(v),r:2.5,fill:css('--up')},svg)});
+ if(o.legend)o.legend.innerHTML=`<span><i class="sw" style="background:var(--up)"></i>${esc(p.name)}, ${esc(p.size)}, ${p.q?'every 3 months':'monthly'}</span><span><i class="sw" style="background:none;border-top:2px dashed var(--ink)"></i>If it had only kept pace with the CPI since ${fy}</span>`+(showPub?`<span><i class="sw" style="background:none;border-top:2px dotted var(--mute)"></i>Older survey as published</span>`:'');
  const ch=el('line',{y1:T,y2:B,stroke:css('--mute'),opacity:0},svg),dot=el('circle',{r:4,fill:css('--up'),opacity:0},svg);
  const hit=el('rect',{x:L,y:T,width:W-L-R,height:B-T,fill:'transparent'},svg);
- hit.addEventListener('pointermove',e=>{const r=svg.getBoundingClientRect();let i=Math.round(i0+(e.clientX-r.left-L)/(W-L-R)*(N-1-i0));i=Math.max(i0,Math.min(li,i));const v=p.s[i];
+ hit.addEventListener('pointermove',e=>{const r=svg.getBoundingClientRect();let i=Math.round(i0+(e.clientX-r.left-L)/(W-L-R)*(N-1-i0));i=Math.max(i0,Math.min(li,i));if(p.q&&p.s[i]==null){const a=prevIdx(p.s,i),b=nextIdx(p.s,i,li);i=b<0||(a>=0&&i-a<=b-i)?a:b}const v=p.s[i];
   ch.setAttribute('x1',x(i));ch.setAttribute('x2',x(i));ch.setAttribute('opacity',1);if(v!=null){dot.setAttribute('cx',x(i));dot.setAttribute('cy',y(v));dot.setAttribute('opacity',1)}
   showTip(e,`<b>${lab(i)}</b><br>${esc(p.name)}: <b>${money(v)}</b><br>At CPI pace: ${money(pace[i])}`+(showPub&&i<204&&p.pub[i]!=null?`<br>As published: ${money(p.pub[i])}`:''))});
  hit.addEventListener('pointerleave',()=>{ch.setAttribute('opacity',0);dot.setAttribute('opacity',0);hideTip()});
@@ -494,6 +594,10 @@ const withEv=P.filter(p=>evsFor(p).length);
 $('#picker').innerHTML=withEv.map(p=>`<button class="pk" data-pid="${p.id}" aria-pressed="${p.id===W.pid}">${icon(p.id,'')}${esc(p.name)} <b>${evsFor(p).length}</b></button>`).join('');
 {const b=$('#picker [data-pid="'+W.pid+'"]');if(b)$('#picker').scrollLeft=b.offsetLeft-$('#picker').offsetLeft-12}
 $('#picker').addEventListener('click',e=>{const b=e.target.closest('[data-pid]');if(b){W.pid=b.dataset.pid;W.sel=null;renderWhy()}});
+const GENERIC=['data24','costs22'],whyMore=AX.filter(p=>evsFor(p).some(e=>!GENERIC.includes(e.id))).sort((a,b)=>XC.indexOf(a.cat)-XC.indexOf(b.cat)||a.name.localeCompare(b.name));
+$('#pickMore').innerHTML='<option value="">Choose…</option>'+whyMore.map(p=>`<option value="${p.id}">${esc(p.name)} (${esc(p.size)}${p.geo?', '+esc(p.geo):''})</option>`).join('');
+$('#pickMore').addEventListener('change',e=>{if(e.target.value){W.pid=e.target.value;W.sel=null;renderWhy()}});
+const canWhy=id=>P.some(p=>p.id===id)||whyMore.some(p=>p.id===id);
 
 const bigMove=(c,cc)=>Math.abs(c)>=0.08||Math.abs(c-cc)>=0.07;
 function yearRows(p){const fy=firstYear(p),out=[];for(let y=fy+1;y<=2026;y++){const a=ann(p.s,y-1),b=ann(p.s,y);if(a==null||b==null)continue;const c=b/a-1,cc=cpiA(y)/cpiA(y-1)-1;
@@ -513,13 +617,13 @@ function drawYears(p){
   g.addEventListener('pointermove',e=>showTip(e,`<b>${r.y}${r.y===2026?' (Jan–Oct)':''}</b> vs ${r.y-1}<br>${esc(p.name)}: <b>${pct(r.c,1)}</b> · all prices ${pct(r.cc,1)}<br>`+(r.ev.length?'Events: '+r.ev.map(e=>esc(e.t)).join('; '):(r.big?'No documented cause found yet':'Within normal range'))));
   g.addEventListener('pointerleave',hideTip)});
  const big=rows.filter(r=>r.big),un=big.filter(r=>!r.ev.length);
- $('#wCover').innerHTML=big.length?`<b>${big.length-un.length} of ${big.length}</b> big yearly moves for ${esc(p.name.toLowerCase())} have a documented cause.`+(un.length?` Not yet explained: ${un.map(r=>`${r.y} (${pct(r.c)})`).join(', ')}.`+(p.id==='gas'?' Crude oil makes up about 40% of the pump price, so gas moves with world oil markets.':(['apples','potatoes','bananas'].includes(p.id)?' Fresh produce swings with each harvest.':'')+` StatCan notes that average prices also shift with product rotation, size and quality changes, and shoppers' changing habits.`):''):`No unusually large yearly moves for ${esc(p.name.toLowerCase())}.`;
+ $('#wCover').innerHTML=big.length?`<b>${big.length-un.length} of ${big.length}</b> big yearly moves for ${esc(p.name.toLowerCase())} have a documented cause.`+(un.length?` Not yet explained: ${un.map(r=>`${r.y} (${pct(r.c)})`).join(', ')}.`+(['gas','f6','f7'].includes(p.id)?' Crude oil is the biggest single part of fuel prices, so they move with world oil markets.':(['apples','potatoes','bananas'].includes(p.id)?' Fresh produce swings with each harvest.':'')+` StatCan notes that average prices also shift with product rotation, size and quality changes, and shoppers' changing habits.`):''):`No unusually large yearly moves for ${esc(p.name.toLowerCase())}.`;
 }
-{let tb=0,te=0;P.forEach(p=>yearRows(p).forEach(r=>{if(r.big){tb++;if(r.ev.length)te++}}));$('#allCover').textContent=`Across all ${P.length} items, ${te} of ${tb} big yearly price moves now have a documented cause.`}
+{let tb=0,te=0;P.forEach(p=>yearRows(p).forEach(r=>{if(r.big){tb++;if(r.ev.length)te++}}));$('#allCover').textContent=`Across the ${P.length} shelf items with prices back to 2000, ${te} of ${tb} big yearly price moves now have a documented cause.`}
 
 function renderWhy(scroll){
- const p=P.find(q=>q.id===W.pid),evs=evsFor(p);
- $$('#picker [data-pid]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pid===W.pid));
+ const p=byId(W.pid),evs=evsFor(p);
+ $$('#picker [data-pid]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pid===W.pid));$('#pickMore').value=P.some(q=>q.id===W.pid)?'':W.pid;
  drawPrice($('#wChart'),p,{legend:$('#wLegend'),events:evs,sel:W.sel,onPick:id=>{W.sel=id;renderWhy(true)}});
  $('#wList').innerHTML=evs.map((e,k)=>evCard(e,p,k,W.sel)).join('');
  drawYears(p);
@@ -537,9 +641,9 @@ function drawTL(){
  const lastX={};EV.slice().sort((a,b)=>mi(a.m)-mi(b.m)).forEach(e=>{const r=CATS.indexOf(e.cat),cx=x(mi(e.m));let cy=T+rh*r+rh/2;if(lastX[r]!=null&&cx-lastX[r]<14)cy+=8;lastX[r]=cx;const on=e.id===W.sel;
   const g=el('g',{tabindex:0,role:'button','aria-label':e.t+', '+lab(mi(e.m)),style:'cursor:pointer'},svg);
   el('circle',{cx,cy,r:14,fill:'transparent'},g);el('circle',{cx,cy,r:on?8:6,fill:on?css('--up'):css('--ink'),stroke:css('--panel'),'stroke-width':2},g);
-  const go=()=>{W.pid=e.p.includes(W.pid)?W.pid:e.p[0];W.sel=e.id;renderWhy(true);$('#why').scrollIntoView({behavior:'smooth'})};
+  const go=()=>{W.pid=e.p.includes(W.pid)?W.pid:(e.p.find(canWhy)||W.pid);W.sel=e.id;renderWhy(true);$('#why').scrollIntoView({behavior:'smooth'})};
   g.addEventListener('click',go);g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go()}});
-  g.addEventListener('pointermove',ev=>showTip(ev,`<b>${esc(e.t)}</b><br>${lab(mi(e.m))} · affects ${e.p.map(id=>esc(P.find(q=>q.id===id).name)).join(', ')}`));g.addEventListener('pointerleave',hideTip)});
+  g.addEventListener('pointermove',ev=>showTip(ev,`<b>${esc(e.t)}</b><br>${lab(mi(e.m))} · affects ${(n=>n.length>6?n.slice(0,5).join(', ')+' and '+(n.length-5)+' more':n.join(', '))(e.p.map(id=>byId(id)).filter(Boolean).map(q=>esc(q.name)))}`));g.addEventListener('pointerleave',hideTip)});
 }
 const roWhy=new ResizeObserver(()=>renderWhy());roWhy.observe($('#wChart'));
 

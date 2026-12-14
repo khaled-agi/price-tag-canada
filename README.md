@@ -8,7 +8,8 @@ An interactive explainer that shows what inflation means at the checkout, using 
 
 - **The speed and the distance.** The price level (what $100 of January 2000 shopping costs now) next to the inflation rate. The bars shrink, but the line keeps climbing.
 - **The shelf.** 18 everyday items: milk, eggs, bread, butter, ground beef, chicken, bananas, apples, potatoes, sugar, coffee, flour, pasta, peanut butter, canned soup, bacon, toothpaste and gasoline. Use the year slider to see each price, compared with overall inflation and with minutes of work at the average wage.
-- **Why prices moved.** 34 documented events (disease, weather and harvests, war, government policy, supply management, currency, supply chains and data changes) shown as markers on each item's price chart. Every event links to its source. A chart for each item shows every year's change, up or down, and marks the big moves as explained (✓) or not yet explained (?).
+- **Every price.** All 110 items in StatCan's average-price table, plus gasoline, diesel and home heating oil (113 in all). Search, filter by aisle and sort. Each row shows a 2017–2026 sparkline, the October 2026 price, and the change since October 2025 and October 2017 next to overall inflation, so you can see how wide the spread is behind one headline number. Tap any row for its full chart and documented price drivers.
+- **Why prices moved.** 38 documented events (disease, weather and harvests, war, government policy, supply management, currency, supply chains and data changes) shown as markers on each item's price chart. Every event links to its source. A chart for each item shows every year's change, up or down, and marks the big moves as explained (✓) or not yet explained (?).
 - **At the till.** A calculator that turns a percentage into a price tag, including compounding and Canada's actual inflation since any year.
 - **Your mix.** How the headline rate hides very different changes: gas, rent, groceries, cell plans and more.
 - **Paycheques.** Wages compared with prices since 2000.
@@ -20,7 +21,7 @@ An interactive explainer that shows what inflation means at the checkout, using 
 |---|---|---|
 | [18-10-0002-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000201) | Monthly average retail prices, 1995–2022 | Item prices 2000–2016 |
 | [18-10-0245-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810024501) | Monthly average retail prices, 2017 onward | Item prices 2017–Oct 2026 |
-| [18-10-0001-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000101) | Gasoline, regular self-serve, Canada | Gas 2006–Nov 2026 |
+| [18-10-0001-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000101) | Gasoline (Canada); diesel and home heating oil (Toronto) | Gas 2006–Nov 2026; diesel and heating oil 2000–Nov 2026 |
 | [18-10-0004-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401) | Consumer Price Index | All-items CPI and components |
 | [14-10-0064-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410006401) | Average hourly wage | Wages 2000–2025 |
 
@@ -32,6 +33,8 @@ Reproduced and adapted from Statistics Canada under the [Statistics Canada Open 
 - **Package sizes.** Coffee (300 g → 340 g) and peanut butter (500 g → 1 kg) are scaled to today's size.
 - **Average prices are not the CPI.** They track a typical size across brands and stores, so they move with sales, seasons and changing shopping habits. The CPI adjusts for quality and size; these averages don't.
 - **January 2024 sample change.** StatCan added more grocers to table 18-10-0245-01 and advises caution when comparing across that month.
+- **Quarterly readings for most of the 110 items.** To keep the page light, 75 of the items in table 18-10-0245-01 are stored as January, April, July and October readings (the October-to-October comparisons use real October values). The 35 items with monthly detail are the shelf items and the items with documented events. StatCan publishes all of them monthly.
+- **Diesel and heating oil** are Toronto prices; StatCan publishes these by city, not as a national average. StatCan often repeats the last heating-oil price through the summer months.
 - **Event effects.** The price change shown next to each event is measured over a fixed window from StatCan's data. It includes everything else that happened in those months, so it isn't a precise estimate of that one event's effect.
 - **"Big move"** means the yearly average price changed by 8% or more, or differed from overall inflation by 7 points or more.
 
@@ -43,8 +46,13 @@ src/page.html           page template (HTML, CSS, JS)
 src/events.js           price-driver events with sources
 data/raw_old.txt        StatCan extract, table 18-10-0002-01
 data/raw_new.txt        StatCan extract, tables 18-10-0245-01, 18-10-0001-01, 18-10-0004-01
+data/raw_all_a.txt      StatCan extract, table 18-10-0245-01, more items monthly
+data/raw_all_q.txt      StatCan extract, table 18-10-0245-01, remaining items (Jan/Apr/Jul/Oct)
+data/raw_fuel.txt       StatCan extract, table 18-10-0001-01, diesel and heating oil, Toronto
 data/data.json          cleaned, linked dataset used by the page
+data/all.json           every product, used by the Every price section
 scripts/build_data.py   raw extracts → data/data.json
+scripts/build_all.py    raw extracts → data/all.json
 scripts/build_page.py   template + data + events → index.html
 scripts/audit.py        lists each item's big yearly moves and whether an event covers them
 ```
@@ -53,6 +61,7 @@ Rebuild:
 
 ```bash
 python3 scripts/build_data.py
+python3 scripts/build_all.py
 python3 scripts/build_page.py
 ```
 
