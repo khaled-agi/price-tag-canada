@@ -175,6 +175,9 @@ select{border:1px solid var(--rule);background:var(--panel);border-radius:999px;
 .did{font-size:14px;border-top:1px solid var(--rule);padding-top:8px;margin-top:8px;font-variant-numeric:tabular-nums}
 .srcs{font-size:13px;color:var(--mute)}.srcs a{color:var(--mute)}
 .tlw{margin-top:30px}
+.rl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;margin-top:14px}.rl h4{font-weight:500;font-size:16px;margin:0 0 8px}.rno{margin:0;padding-left:18px;font-size:15px}.rno li{margin-bottom:10px}.rno .srcs{display:block}
+#rulesOn .pill{font-size:14px;padding:6px 12px;text-align:left}
+@media(max-width:860px){.rl{grid-template-columns:minmax(0,1fr)}}
 .evpop{position:absolute;z-index:8;background:var(--panel);border:1px solid var(--ink);border-radius:12px;padding:12px 14px;box-shadow:0 10px 28px rgb(0 0 0/.18);font-size:14px;line-height:1.4}.evpop[hidden]{display:none}
 .evpop .meta{font-size:12.5px;color:var(--mute)}.evpop b{display:block;font-size:16.5px;font-weight:500;margin:3px 0 4px;line-height:1.25}.evpop p{margin:0 0 6px}.evpop .did{font-size:13.5px;border-top:1px solid var(--rule);padding-top:6px;font-variant-numeric:tabular-nums}
 .evpop .lnk{border:0;background:none;color:var(--up);padding:8px 0 2px;cursor:pointer;font-size:14px;text-decoration:underline;min-height:32px}
@@ -217,6 +220,19 @@ select{border:1px solid var(--rule);background:var(--panel);border-radius:999px;
    <div><b>Shrinking packages</b>When a box gets smaller and the price stays the same, you pay more per gram. StatCan adjusts the CPI for this “shrinkflation”; a shelf average for a fixed size can miss it. <span class="srcs"><a href="https://www150.statcan.gc.ca/n1/daily-quotidien/250218/dq250218a-eng.htm" target="_blank" rel="noopener">StatCan, Feb 2025</a></span></div>
    <div><b>How much competition there is</b>Five big grocers dominate. The Competition Bureau found their food margins rose 1 to 2 percentage points from 2017 to 2022, roughly $1 to $2 of every $100; grocers say profits stayed modest. Bread prices were illegally fixed from 2001 to 2015. <span class="srcs"><a href="https://www.canada.ca/en/competition-bureau/news/2023/06/competition-bureau-makes-recommendations-to-promote-competition-in-canadas-grocery-industry.html" target="_blank" rel="noopener">Competition Bureau</a> · <a href="https://www.retailcouncil.org/?p=86368" target="_blank" rel="noopener">Retail Council</a></span></div>
    <div><b>What everyone buys at once</b>Demand moves prices too. In the week of March 14, 2020, rice sales were 239% above normal, and when beef got expensive, shoppers switched to chicken. <span class="srcs"><a href="https://www150.statcan.gc.ca/n1/pub/62f0014m/62f0014m2020004-eng.htm" target="_blank" rel="noopener">StatCan, March 2020</a></span></div>
+  </div>
+ </div>
+ <div class="card tlw" id="rules">
+  <h3>Laws and rules we checked</h3>
+  <p class="mute" style="font-size:15px;margin-top:4px">Governments change prices too, sometimes on purpose. Here is every law, tax and regulation we looked at. The ones with a visible effect on these prices are on the charts; tap one to see what each affected item did.</p>
+  <div class="rl">
+   <div><h4>On the charts</h4><div class="chips" id="rulesOn"></div></div>
+   <div><h4>Checked, but no clear effect on these items</h4><ul class="rno">
+    <li><b>GST/HST holiday (Dec 14, 2024 to Feb 15, 2025).</b> Basic groceries such as fresh produce, most milk products, meat and eggs already carry no GST/HST; the break mostly helped prepared foods, snacks and restaurant meals, which are not in this table. <span class="srcs"><a href="https://globalnews.ca/news/10914571/canada-tax-holiday-begins/amp/" target="_blank" rel="noopener">Global News</a> · <a href="https://www.canada.ca/en/services/taxes/child-and-family-benefits/gst-hst-holiday-tax-break.html" target="_blank" rel="noopener">Canada.ca</a></span></li>
+    <li><b>Minimum-wage increases.</b> Ontario’s 21% jump to $14 in 2018 raised Loblaw’s labour costs by about $190 million; CIBC analysts estimated a 0.4% price increase could cover it. Real, but too small and spread out to spot in single-item prices. <span class="srcs"><a href="https://globalnews.ca/news/3625347/loblaw-warns-that-minimum-wage-hikes-in-ontario-alberta-will-hit-its-bottom-line" target="_blank" rel="noopener">Global News</a> · <a href="https://ca.finance.yahoo.com/news/loblaw-fourth-quarter-profit-falls-charges-114649364--sector.html" target="_blank" rel="noopener">Reuters</a></span></li>
+    <li><b>35% tariff on Russian goods, including fertilizer (March 2022).</b> It raised costs for Eastern Canadian farmers, but the federal government estimated the duties at about 1% of the region’s fertilizer spending; Western Canada makes its own. <span class="srcs"><a href="https://search.open.canada.ca/qpnotes/record/aafc-aac%2CAAFC-2023-QP-00092" target="_blank" rel="noopener">AAFC Question Period note</a> · <a href="https://www.cbc.ca/lite/story/1.6528857" target="_blank" rel="noopener">CBC</a></span></li>
+    <li><b>Competition rules.</b> The bread price-fixing case is on the charts. The Competition Bureau’s 2023 grocery study found margins up 1 to 2 points since 2017 and recommended more competition and clearer unit pricing; that is a slow, store-wide effect rather than a one-day price change. <span class="srcs"><a href="https://www.canada.ca/en/competition-bureau/news/2023/06/competition-bureau-makes-recommendations-to-promote-competition-in-canadas-grocery-industry.html" target="_blank" rel="noopener">Competition Bureau</a></span></li>
+   </ul></div>
   </div>
  </div>
  <div class="card tlw">
@@ -565,6 +581,21 @@ const EV=[
  {id:'rebound10',m:'2009-10',w:15,cat:'Markets & money',p:['gas',...FUEL],t:'Fuel rebounds after the recession',
   d:'After crashing in 2009, when fuel oil prices fell 29.9%, energy rebounded as the world economy recovered. StatCan said gasoline was the single biggest reason inflation sped up in 2010, with energy prices up 6.7% for the year.',
   s:[['Statistics Canada: Annual review of the 2010 CPI','https://www150.statcan.gc.ca/n1/pub/62-001-x/2010012/part-partie1-eng.htm'],['Statistics Canada: CPI 2009 annual','https://www150.statcan.gc.ca/n1/pub/62-001-x/2009012/part-partie1-eng.htm']]},
+ {id:'excise26',m:'2026-04',w:1,cat:'Government policy',p:['gas',...FUEL],t:'Ottawa suspends the federal fuel excise tax',
+  d:'From April 20, 2026, during the Iran-war price spike, the federal excise tax on fuel (10¢ a litre on gasoline since 1995, 4¢ on diesel since 1987) was set to zero. Gasoline fell about 11¢ on the first day. The pause was extended to January 31, 2027; half the tax returns February 1 and the full tax April 1, 2027, which will put up to 10¢ a litre back on gasoline.',
+  s:[['Prime Minister’s Office: Federal fuel excise tax suspended','https://www.pm.gc.ca/en/news/news-releases/2026/04/14/prime-minister-carney-suspends-federal-fuel-excise-tax-gasoline-and'],['Finance Canada: Legislation extends the fuel excise tax relief','https://www.canada.ca/en/department-finance/news/2026/10/legislation-passes-to-extend-the-federal-fuel-excise-tax-relief-for-canadians.html'],['Daily Hive: When the fuel tax break ends','https://dailyhive.com/calgary/excise-tax-canada-extended']]},
+ {id:'provfuel22',m:'2022-04',w:4,cat:'Government policy',p:['gas',...FUEL],t:'Provinces cut gas taxes during the 2022 spike',
+  d:'Alberta stopped collecting its 13¢-a-litre fuel tax on April 1, 2022, and kept it off through 2023. Ontario cut its gasoline tax by 5.7¢ and its diesel tax by 5.3¢ on July 1, 2022, extended the cut four times and moved to make it permanent in 2025. On the day Ontario’s cut began, Toronto pump prices fell about 11¢, only partly because of the tax.',
+  s:[['Alberta: Fuel Tax Relief Program fact sheet','https://Alberta.ca/system/files/custom_downloaded_images/fuel-tax-relief-program-fact-sheet.pdf'],['Ontario Budget 2025: Permanently reducing gasoline and fuel tax','https://budget.ontario.ca/2025/chapter-1b-costs.html'],['CTV News: Ontario’s gas tax cut starts','https://toronto.ctvnews.ca/every-dollar-counts-six-month-ontario-gas-tax-starts-today-1.5971213']]},
+ {id:'cleanfuel23',m:'2023-07',w:6,cat:'Government policy',p:['gas',...FUEL],t:'Clean Fuel Regulations take effect',
+  d:'From July 1, 2023, fuel producers and importers must steadily cut the carbon intensity of gasoline and diesel. The effect starts small and grows: the Parliamentary Budget Officer, using federal estimates, put the cost at up to 17¢ a litre for gasoline and 16¢ for diesel by 2030; some experts expect less. Unlike the consumer carbon tax, these rules were not removed in 2025.',
+  s:[['Parliamentary Budget Officer: Distributional analysis of the Clean Fuel Regulations','https://www.pbo-dpb.ca/en/publications/RP-2324-004-S-distributional-analysis-clean-fuel-regulations-analyse-distributive-reglement-combustibles-propres'],['CBC: What the clean fuel rules will cost at the pump','https://www.cbc.ca/lite/story/1.6891833']]},
+ {id:'carbon24',m:'2024-04',w:1,cat:'Government policy',p:['gas',...FUEL],t:'Carbon charge rises to 17.6¢ a litre',
+  d:'The federal fuel charge rose every April from 2019. The April 1, 2024 step added about 3¢ a litre to gasoline and taking the charge to 17.6¢, the level it stayed at until it was scrapped a year later.',
+  s:[['CBC: Ontario extending gas tax cut as carbon price rises','https://www.cbc.ca/1.7154397'],['Bank of Canada: Removing the consumer carbon tax','https://www.bankofcanada.ca/publications/mpr/mpr-2025-04-16/in-focus-1/']]},
+ {id:'cdc2326',m:'2023-02',w:12,cat:'Supply management',p:['milk','butter',...XDAIRY],t:'Smaller milk price changes after 2022',
+  d:'After 2022’s two hikes, the Canadian Dairy Commission raised the farm price of milk 2.2% in February 2023, delayed a 1.77% rise from February to May 2024 after pushback, cut it slightly in 2025, and raised it 2.33% for February 2026. Only the farm price is regulated: except for fluid milk in some provinces, stores set their own dairy prices.',
+  s:[['Globe and Mail: 2.2% farm-gate increase for 2023','https://www.theglobeandmail.com/business/article-canadian-dairy-commission-approves-milk-price-increase-for-2023-amid/'],['Canadian Dairy Commission: 2024 increase postponed to May','https://www.cdc-ccl.ca/en/adjustment-farmgate-price-milk-postponed-may-1-2024'],['Canadian Dairy Commission: Farm-gate milk price to decrease in 2025','https://www.cdc-ccl.ca/en/farmgate-milk-price-decrease-2025'],['Canadian Dairy Commission: 2026 increase','https://cdc-ccl.ca/en/2026-increase-farmgate-milk-price-aligned-inflation']]},
 ];
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -817,22 +848,28 @@ function drawPrice(svg,p,o){
  const hit=el('rect',{x:L,y:T,width:W-L-R,height:B-T,fill:'transparent'},svg);
  const str=el('line',{stroke:css('--ink'),'stroke-width':1,opacity:0},svg);
  const tag=el('g',{opacity:0,'pointer-events':'none'},svg),tp=el('path',{fill:css('--panel'),stroke:css('--ink'),'stroke-width':1.3},tag),th=el('circle',{r:3,fill:css('--bg'),stroke:css('--ink'),'stroke-width':1},tag);
- const t1=el('text',{style:'font-size:19px;font-weight:600;fill:var(--ink)'},tag),t2=el('text',{style:'font-size:12.5px;fill:var(--mute)'},tag),t3=el('text',{style:'font-size:12.5px;fill:var(--mute)'},tag),t4=el('text',{style:'font-size:12.5px;fill:var(--up)'},tag);
+ const t1=el('text',{style:'font-size:19px;font-weight:600;fill:var(--ink)'},tag),t2=el('text',{style:'font-size:12.5px;fill:var(--mute)'},tag),t3=el('text',{style:'font-size:12.5px;fill:var(--mute)'},tag),tev=el('g',{},tag);
+ const wrap=(txt,n)=>{const w=txt.split(' '),out=[];let l='';w.forEach(x=>{if((l+' '+x).trim().length>n&&l){out.push(l);l=x}else l=(l+' '+x).trim()});if(l)out.push(l);return out};
+ let hoverEv=[];
  const hover=e=>{const r=svg.getBoundingClientRect();let i=Math.round(i0+(e.clientX-r.left-L)/(W-L-R)*(N-1-i0));i=Math.max(i0,Math.min(li,i));if(p.q&&p.s[i]==null){const a=prevIdx(p.s,i),b=nextIdx(p.s,i,li);i=b<0||(a>=0&&i-a<=b-i)?a:b}const v=p.s[i];if(v==null)return;
   const px=x(i),py=y(v);ch.setAttribute('x1',px);ch.setAttribute('x2',px);ch.setAttribute('opacity',1);dot.setAttribute('cx',px);dot.setAttribute('cy',py);dot.setAttribute('opacity',1);
-  const during=evs.filter(ev=>{const rr=evChg(ev,p);return rr&&i>rr.i0&&i<=rr.i1});
+  hoverEv=evs.filter(ev=>{const rr=evChg(ev,p);return rr&&i>rr.i0&&i<=rr.i1});hit.style.cursor=hoverEv.length?'pointer':'crosshair';
   t1.textContent=money(v);t2.textContent=lab(i)+(showPub&&i<204&&p.pub[i]!=null?' · published '+money(p.pub[i]):'');t3.textContent='At CPI pace: '+money(pace[i]);
-  let t4s=during.length?'During: '+during.map(ev=>ev.t).join('; '):'';if(t4s.length>46)t4s=t4s.slice(0,44)+'…';t4.textContent=t4s;
-  const lines=t4s?4:3,h=lines===4?82:64,tw=Math.max(t1.getComputedTextLength(),t2.getComputedTextLength(),t3.getComputedTextLength(),t4s?t4.getComputedTextLength():0)+34;
-  const right=px+16+tw<W-R,tx=right?px+16:px-16-tw,ty=Math.max(T+2,Math.min(B-h-2,py-h/2)),cy=ty+h/2;
+  tev.innerHTML='';const narrow=W<520,cw=narrow?26:36;let lines=[];
+  hoverEv.forEach(ev=>{const k=evs.indexOf(ev)+1;wrap(k+'. '+ev.t,cw).forEach((l,j)=>lines.push([l,j===0]))});
+  if(hoverEv.length)lines.push([(matchMedia('(hover: none)').matches?'Tap again':'Click')+' to read why ↓',false,true]);
+  const evT=lines.map(([l,first,hint],j)=>{const t=el('text',{style:'font-size:12.5px;fill:'+(hint?'var(--mute)':'var(--up)')+(hint?';font-style:italic':'')},tev);t.textContent=l;return t});
+  const h=64+(lines.length?8+lines.length*16:0),tw=Math.max(t1.getComputedTextLength(),t2.getComputedTextLength(),t3.getComputedTextLength(),...evT.map(t=>t.getComputedTextLength()))+34;
+  const right=px+16+tw<W-R,tx=right?px+16:Math.max(2,px-16-tw),ty=Math.max(T+2,Math.min(B-h-2,py-h/2)),cy=ty+h/2;
   const d=right?`M${tx},${cy} L${tx+12},${ty} H${tx+tw-6} Q${tx+tw},${ty} ${tx+tw},${ty+6} V${ty+h-6} Q${tx+tw},${ty+h} ${tx+tw-6},${ty+h} H${tx+12} Z`
    :`M${tx+tw},${cy} L${tx+tw-12},${ty} H${tx+6} Q${tx},${ty} ${tx},${ty+6} V${ty+h-6} Q${tx},${ty+h} ${tx+6},${ty+h} H${tx+tw-12} Z`;
   tp.setAttribute('d',d);const hx=right?tx+11:tx+tw-11;th.setAttribute('cx',hx);th.setAttribute('cy',cy);
   str.setAttribute('x1',px);str.setAttribute('y1',py);str.setAttribute('x2',hx);str.setAttribute('y2',cy);str.setAttribute('opacity',.6);
-  const lx=right?tx+22:tx+10;[t1,t2,t3,t4].forEach(t=>t.setAttribute('x',lx));t1.setAttribute('y',ty+23);t2.setAttribute('y',ty+40);t3.setAttribute('y',ty+56);t4.setAttribute('y',ty+73);
+  const lx=right?tx+22:tx+10;[t1,t2,t3,...evT].forEach(t=>t.setAttribute('x',lx));t1.setAttribute('y',ty+23);t2.setAttribute('y',ty+40);t3.setAttribute('y',ty+56);evT.forEach((t,j)=>t.setAttribute('y',ty+78+j*16));
   tag.setAttribute('opacity',1);svg.appendChild(str);svg.appendChild(tag)};
- hit.addEventListener('pointermove',hover);hit.addEventListener('pointerdown',hover);
- hit.addEventListener('pointerleave',()=>{[ch,dot,tag,str].forEach(n=>n.setAttribute('opacity',0))});
+ hit.addEventListener('click',()=>{if(armed&&hoverEv.length&&o.onPick)o.onPick(hoverEv[hoverEv.length-1].id)});
+ let armed=true;hit.addEventListener('pointermove',hover);hit.addEventListener('pointerdown',e=>{const was=tag.getAttribute('opacity')==='1';hover(e);armed=e.pointerType!=='touch'||was});
+ hit.addEventListener('pointerleave',()=>{[ch,dot,tag,str].forEach(n=>n.setAttribute('opacity',0));hoverEv=[]});
  let lastC=-99;
  evs.forEach((e,k)=>{const xi=x(mi(e.m));const cx0=Math.max(xi,lastC+23);const off=cx0-xi;lastC=cx0;
   el('line',{x1:xi,x2:xi,y1:T-4,y2:B,stroke:css('--ink'),'stroke-dasharray':'2 3',opacity:.5},svg);
@@ -987,6 +1024,9 @@ function renderLens(){
   $('#lSum').innerHTML=`Typical change <b>${pct(m,1)}</b> vs overall inflation of ${pct(cc,1)} over the same months. ${fast} of ${rows.length} rose faster than inflation.`}else $('#lSum').textContent='';
  $('#lList').innerHTML=impactHTML(rows.map(o=>({r:o.r,num:null,attr:`data-id="${o.p.id}"`,title:esc(o.p.name)+(o.p.geo?' ('+esc(o.p.geo)+')':''),sub:esc(o.p.size)+' · '+lab(o.r.i0)+' → '+lab(o.r.i1)})));
 }
+const RULES=['carbon19','carbon24','carbon25','provfuel22','cleanfuel23','excise26','cdc22','cdc22b','cdc2326','tariff18','tariff19','tariff25','steel25','tariffoff25','bread07','bread11'];
+$('#rulesOn').innerHTML=RULES.map(id=>EV.find(e=>e.id===id)).filter(Boolean).map(e=>`<button class="pill" data-rule="${e.id}">${lab(mi(e.m)).replace(/^\w+ /,'')}: ${esc(e.t)}</button>`).join('');
+$('#rulesOn').addEventListener('click',e=>{const b=e.target.closest('[data-rule]');if(b){L=b.dataset.rule;renderLens();$('#tariffs').scrollIntoView({behavior:'smooth'})}});
 $('#lChips').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b){L=b.dataset.l;renderLens()}});
 $('#lAny').addEventListener('change',e=>{if(e.target.value){L=e.target.value;renderLens()}});
 $('#lList').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)openItem(b.dataset.id)});
