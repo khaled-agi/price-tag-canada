@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Price Tag Canada · “Inflation is down” doesn’t mean cheaper</title>
-<meta name="description" content="Inflation slowing down doesn’t mean prices are falling. See 26 years of real Canadian shelf prices for 113 products, and the disease, weather, war, tariffs and policy behind each jump.">
+<title>Price Tag Canada · What inflation really means for your wallet</title>
+<meta name="description" content="What inflation really means for your wallet: 26 years of real Canadian prices for 113 products, your own monthly bill compared with similar households, the stories behind each price change, and what every party proposes next.">
 <meta name="claude:search" content="An interactive explainer of Canadian inflation using Statistics Canada prices for everyday products from 2000 to 2026. Scrub a year slider over a shelf of illustrated groceries and gasoline, compare each price with overall inflation and with wages, try a calculator that shows what a percentage means at the till, see every year's price change for each item, and the documented events, such as bird flu, droughts, wars and the carbon tax, behind each item's biggest price moves. Warm editorial look with serif type, like a newspaper data story.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
@@ -69,11 +69,11 @@ nav.scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}nav 
 <div class="hero">
  <div class="hl">
   <div class="kicker">Canada’s prices · Statistics Canada data, 2000 to November 2026</div>
-  <h1>Inflation is cooling. So why is everything still so expensive?</h1>
-  <p class="lede">Because inflation measures how <em>fast</em> prices are rising, not how high they are. When the rate “falls” to 2.4%, prices are still climbing, just more slowly. And they almost never come back down: since 2000, Canada’s overall price level has been lower than a year earlier in only six months.</p>
+  <h1>Inflation is cooling. Here’s what that really means for your wallet.</h1>
+  <p class="lede">Inflation measures how <em>fast</em> prices rise, not how high they are. At 2.4%, prices are still climbing, just more slowly, and that slower pace gives paycheques room to catch up. On average, wages have outpaced prices since 2019. Once you see where each dollar goes, it gets much easier to see what you can change.</p>
   <div class="pw" aria-label="Inflation in plain words">
    <div><b>Inflation</b>How fast prices are rising. 2.4% means what cost $100 a year ago costs about $102.40 now.</div>
-   <div><b>“Inflation is falling”</b>Prices are still going up, just more slowly. Nothing got cheaper.</div>
+   <div><b>“Inflation is falling”</b>Prices are still rising, just more slowly. That calmer pace is what lets wages catch up.</div>
    <div><b>Deflation</b>Prices actually falling. In Canada since 2000 that happened for only six months, in 2009 and 2020.</div>
   </div>
   <h4 class="gkh">Did pay keep up?</h4>
@@ -97,15 +97,15 @@ nav.scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}nav 
 <section id="speed" style="padding-top:40px"><div class="wrap">
 <div class="card">
  <h3>The speed and the distance</h3>
- <p class="mute" style="font-size:15px;margin-top:4px">Top: what $100 of shopping in January 2000 costs now. Bottom: the inflation rate everyone quotes. The bars shrink; the line keeps climbing.</p>
+ <p class="mute" style="font-size:15px;margin-top:4px">Top: what $100 of shopping in January 2000 costs now. Bottom: the inflation rate everyone quotes. The bars shrink; the line keeps climbing. That’s normal: a steady 2% a year is the Bank of Canada’s goal, and wages climb too.</p>
  <div class="stats" id="stats"></div>
  <svg id="heroChart" width="100%" height="360" role="img" aria-label="Chart of the Canadian price level since 2000 rising steadily, above bars of the yearly inflation rate" style="margin-top:14px"></svg>
 </div>
 </div></section>
 <section id="month" class="chap"><div class="wrap">
  <div class="kicker"><span class="cn">1</span> Now your whole month</div>
- <h2>Groceries are one line. Here’s the whole month.</h2>
- <p class="lede" style="max-width:44em;margin-top:10px">A typical household’s bill, or yours: switch to <b>“My own bill”</b> and type over any line you know.</p>
+ <h2>Groceries are one line. Here’s your whole month.</h2>
+ <p class="lede" style="max-width:44em;margin-top:10px">See where every dollar goes, then make it yours: switch to <b>“My own bill”</b> and type over any line. Knowing which lines are rising fastest is the first step to doing something about them.</p>
  <div class="mgrid2">
  <div class="card rc" id="bill0">
   <div class="rch"><h3>Same life. Different year.</h3><div class="seg" id="bMode" role="group" aria-label="Whose bill"><button class="pill" data-bm="t">Typical household</button><button class="pill" data-bm="m">✎ My own bill</button></div><div class="seg" id="bYr" role="group" aria-label="Compare with year"></div></div>
@@ -202,7 +202,7 @@ select{border:1px solid var(--rule);background:var(--panel);border-radius:999px;
 </style>
 <section id="moved" class="chap"><div class="wrap">
  <div class="kicker"><span class="cn">2</span> What moved it</div>
- <h2>Disease, drought, war, tariffs, fraud: the stories behind the jumps</h2>
+ <h2>Every price change has a story. Knowing it takes the mystery out.</h2>
  <div class="subtabs" role="tablist" aria-label="What moved prices"><button role="tab" data-pane="why" aria-selected="true"><span>Item by item</span><small>events behind each price</small></button><button role="tab" data-pane="tl" aria-selected="false"><span>Timeline</span><small>65 events since 2000</small></button><button role="tab" data-pane="tariffs" aria-selected="false"><span>Tariffs & any event</span><small>before and after, item by item</small></button><button role="tab" data-pane="fraud" aria-selected="false"><span>Fraud & theft</span><small>the costs hidden in prices</small></button><button role="tab" data-pane="quiet" aria-selected="false"><span>Quiet forces</span><small>loonie, trucking, packaging</small></button></div>
  <div class="pane" id="why" role="tabpanel">
  <p class="mute" style="max-width:46em;margin-top:0">Pick an item. Numbered markers are documented events; the bars show what the price did after each one.</p>
@@ -273,8 +273,8 @@ select{border:1px solid var(--rule);background:var(--panel);border-radius:999px;
 </div></section>
 <section id="rules" class="chap"><div class="wrap">
  <div class="kicker"><span class="cn">3</span> Rules: passed and proposed</div>
- <h2>What governments did to your bill, and what they are proposing now</h2>
- <p class="lede" style="max-width:46em;margin-top:10px">Every party says it will make life cheaper. Here is what each decision did or would do, who decided, and the trade-off, side by side. We don’t score them.</p>
+ <h2>What’s been done, what worked, and what’s next</h2>
+ <p class="lede" style="max-width:46em;margin-top:10px">Some decisions really did bring bills down: child care fees were cut in half on average, and phone plans cost about a third less than in 2019. Others raised costs for a reason, like cutting emissions or cooling inflation. Here is each one, who decided and the trade-off, plus the ideas every party is putting forward now, so you can judge for yourself.</p>
  <div class="subtabs" role="tablist" aria-label="Rules"><button role="tab" data-pane="passed" aria-selected="true"><span>Passed</span><small>what already changed prices</small></button><button role="tab" data-pane="proposed" aria-selected="false"><span>Proposed</span><small>on the table now, every party</small></button><button role="tab" data-pane="checked" aria-selected="false"><span>Checked, no clear effect</span><small>rules we looked at</small></button></div>
  <div class="pane" id="passed" role="tabpanel">
 <h3 id="bRulesH" style="font-size:22px;scroll-margin-top:80px"><span id="rbCount"></span> decisions behind the lines on your bill</h3><p class="mute" style="max-width:48em;margin-top:6px">Tap a card to see the bill line it moved, the trade-off and the sources.</p><div class="rgrid" id="bRules"></div>
@@ -374,7 +374,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 6px;b
 </div></section>
 <section id="numbers" class="chap"><div class="wrap">
  <div class="kicker"><span class="cn">5</span> Your numbers</div>
- <h2>What a percentage means for you</h2>
+ <h2>Put the numbers to work for you</h2>
  <div class="subtabs" role="tablist" aria-label="Your numbers"><button role="tab" data-pane="till" aria-selected="true"><span>At the till</span><small>what 3% does to a price</small></button><button role="tab" data-pane="spread" aria-selected="false"><span>Your mix</span><small>rent vs own, drive vs bus</small></button><button role="tab" data-pane="pay" aria-selected="false"><span>Paycheques</span><small>wages vs prices</small></button></div>
  <div class="pane" id="till" role="tabpanel">
 
@@ -409,7 +409,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 6px;b
 </div>
  <div class="pane" id="pay" role="tabpanel" hidden>
 
-<h3 id="payTitle" style="font-size:24px">Wages grew faster than prices on average, but not for everything, or everyone</h3>
+<h3 id="payTitle" style="font-size:24px">On average, pay has outrun prices since 2000. Here’s where it hasn’t yet.</h3>
  <div class="pay">
   <div class="card">
    <div class="legend"><span><i class="sw" style="background:var(--down)"></i>Average hourly wage</span><span><i class="sw" style="background:var(--up)"></i>Prices (CPI)</span></div>
@@ -432,7 +432,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 6px;b
 </style>
 <section id="myths"><div class="wrap">
  <div class="kicker">Myths</div>
- <h2>Five things the headline number doesn't say</h2>
+ <h2>Five things worth knowing about the headline number</h2>
  <div class="myths" id="mythGrid"></div>
 </div></section>
 
